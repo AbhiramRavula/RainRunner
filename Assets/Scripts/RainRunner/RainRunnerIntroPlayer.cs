@@ -14,6 +14,7 @@ namespace RainRunner
     {
         [SerializeField] private GameObject introPanel;
         [SerializeField] private RawImage videoSurface;
+        [SerializeField] private AspectRatioFitter videoAspectFitter;
         [SerializeField] private VideoPlayer videoPlayer;
         [SerializeField] private Button skipButton;
 
@@ -81,6 +82,11 @@ namespace RainRunner
 
         private void OnVideoPrepared(VideoPlayer vp)
         {
+            if (videoAspectFitter != null && vp != null && vp.width > 0 && vp.height > 0)
+            {
+                videoAspectFitter.aspectRatio = (float)vp.width / vp.height;
+            }
+
             if (_playing && vp != null)
             {
                 vp.Play();

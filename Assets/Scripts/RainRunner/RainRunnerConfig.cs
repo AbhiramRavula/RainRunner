@@ -31,16 +31,17 @@ namespace RainRunner
 
         [Header("Flow & Choices")]
         public float maxFlow = 100f;
-        public float startingFlow = 55f;
+        public float startingFlow = 40f;
         public float choiceRowY = -14f;
         public float immediateWaterGain = 28f;
         public float bankInletStore = 40f;
         public float debrisDamage = 22f;
 
-        [Header("Dry Stretch & Bridge (Downhill Y)")]
+        [Header("Dry Stretch, Bridge & Ocean (Downhill Y)")]
         public float dryStretchStartY = -24f;
         public float dryStretchEndY = -56f;
         public float bridgeY = -64f;
+        public float oceanY = -96f;
         public float dryStretchDrainPerSecond = 16f;
         public int trickleDropletCount = 4;
 

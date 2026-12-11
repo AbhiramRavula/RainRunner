@@ -22,6 +22,7 @@ namespace RainRunner
         public enum PlayerPhase
         {
             LeafSteer,
+            SoilCutaway,
             ChuteAuto,
             RiverLane
         }
@@ -142,6 +143,8 @@ namespace RainRunner
                 case PlayerPhase.LeafSteer:
                     HandleLeafMovement();
                     break;
+                case PlayerPhase.SoilCutaway:
+                    break;
                 case PlayerPhase.ChuteAuto:
                     UpdateChuteTransition();
                     break;
@@ -215,8 +218,49 @@ namespace RainRunner
 
             if (LeafDropletsCollected >= DropletsToSpill)
             {
-                BeginChuteTransition();
+                if (_gameManager != null && _gameManager.HasSoilCutaway)
+                {
+                    BeginSoilCutaway();
+                }
+                else
+                {
+                    BeginChuteTransition();
+                }
             }
+        }
+
+        public void BeginSoilCutaway()
+        {
+            if (Phase != PlayerPhase.LeafSteer)
+            {
+                return;
+            }
+
+            Phase = PlayerPhase.SoilCutaway;
+            transform.localScale = _baseScale;
+            _gameManager?.OnLeafSpilledIntoSoil();
+        }
+
+        public void CompleteSoilCutawayToRiver()
+        {
+            Phase = PlayerPhase.RiverLane;
+            CurrentLane = 1;
+            _targetX = LaneToX(CurrentLane);
+            transform.position = new Vector3(_targetX, 0f, transform.position.z);
+            transform.localScale = _baseScale;
+
+            if (spriteAnimator != null && streamFrames != null && streamFrames.Length > 0)
+            {
+                spriteAnimator.SetFrames(streamFrames, 10f, true);
+            }
+            if (riverTrail != null)
+            {
+                riverTrail.Clear();
+                riverTrail.emitting = true;
+            }
+
+            _runnerCamera?.SetRiverMode(true);
+            _gameManager?.OnEnteredRiver();
         }
 
         public void BeginChuteTransition()

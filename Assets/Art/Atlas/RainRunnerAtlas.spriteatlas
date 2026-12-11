@@ -26,12 +26,13 @@ SpriteAtlas:
       padding: 4
       blockOffset: 1
       allowAlphaSplitting: 0
-      enableRotation: 1
-      enableTightPacking: 1
+      enableRotation: 0
+      enableTightPacking: 0
       enableAlphaDilation: 0
     secondaryTextureSettings: {}
     variantMultiplier: 1
     packables:
+    - {fileID: 102900000, guid: 17f08617bf7256746b828c492f294830, type: 3}
     - {fileID: 102900000, guid: 17f08617bf7256746b828c492f294830, type: 3}
     - {fileID: 102900000, guid: 17f08617bf7256746b828c492f294830, type: 3}
     - {fileID: 102900000, guid: 17f08617bf7256746b828c492f294830, type: 3}
@@ -59,6 +60,7 @@ SpriteAtlas:
     - 38f975c1a12259142902efcf1086ed46: 1897674063244199227
     - 38f975c1a12259142902efcf1086ed46: -3449673196494782067
     - 38f975c1a12259142902efcf1086ed46: 4826386003822438296
+    - 9e3edde136a85d44c8fbe2a000168e4a: -3530544084739020101
     - 132da2923a0dd434f8d5d889cd56a3ba: -2127008822
     - 132da2923a0dd434f8d5d889cd56a3ba: -4334285884355122143
     - 132da2923a0dd434f8d5d889cd56a3ba: -5635128808112804911
@@ -167,6 +169,7 @@ SpriteAtlas:
     - 1fe37084e8f11764f81d211a295c012d: -208069709318744427
     - 1fe37084e8f11764f81d211a295c012d: 8483703845501814387
     - 1b2a7f054b73fc84ab6c0ecaf5e863dc: -4382773894667090939
+    - e1f0cc952c5d2a14a8fee23c61b5726c: 657119284260245639
     - e6f70ec7e9a623d43b9e853871bfb3f2: -6139863218079065687
     - e6f70ec7e9a623d43b9e853871bfb3f2: 2546756237282638409
     - e6f70ec7e9a623d43b9e853871bfb3f2: 847802086549153838
@@ -246,6 +249,7 @@ SpriteAtlas:
     - 46dafa6be2dab6241b624b4123665701: -219465879368720549
     - 46dafa6be2dab6241b624b4123665701: 6711254257436128162
     - 46dafa6be2dab6241b624b4123665701: -4170766484668749908
+    - 75bdda7b862d3a847a7d2f8d080d43f4: 6413895486180605431
     - 8969724cde221204b9e787b97cd2d9a8: 2398901937056901013
     - 8969724cde221204b9e787b97cd2d9a8: 101544694255659622
     - 8969724cde221204b9e787b97cd2d9a8: 4587288407925542610
@@ -298,6 +302,7 @@ SpriteAtlas:
   - {fileID: 1897674063244199227, guid: 38f975c1a12259142902efcf1086ed46, type: 3}
   - {fileID: -3449673196494782067, guid: 38f975c1a12259142902efcf1086ed46, type: 3}
   - {fileID: 4826386003822438296, guid: 38f975c1a12259142902efcf1086ed46, type: 3}
+  - {fileID: -3530544084739020101, guid: 9e3edde136a85d44c8fbe2a000168e4a, type: 3}
   - {fileID: -2127008822, guid: 132da2923a0dd434f8d5d889cd56a3ba, type: 3}
   - {fileID: -4334285884355122143, guid: 132da2923a0dd434f8d5d889cd56a3ba, type: 3}
   - {fileID: -5635128808112804911, guid: 132da2923a0dd434f8d5d889cd56a3ba, type: 3}
@@ -406,6 +411,7 @@ SpriteAtlas:
   - {fileID: -208069709318744427, guid: 1fe37084e8f11764f81d211a295c012d, type: 3}
   - {fileID: 8483703845501814387, guid: 1fe37084e8f11764f81d211a295c012d, type: 3}
   - {fileID: -4382773894667090939, guid: 1b2a7f054b73fc84ab6c0ecaf5e863dc, type: 3}
+  - {fileID: 657119284260245639, guid: e1f0cc952c5d2a14a8fee23c61b5726c, type: 3}
   - {fileID: -6139863218079065687, guid: e6f70ec7e9a623d43b9e853871bfb3f2, type: 3}
   - {fileID: 2546756237282638409, guid: e6f70ec7e9a623d43b9e853871bfb3f2, type: 3}
   - {fileID: 847802086549153838, guid: e6f70ec7e9a623d43b9e853871bfb3f2, type: 3}
@@ -485,6 +491,7 @@ SpriteAtlas:
   - {fileID: -219465879368720549, guid: 46dafa6be2dab6241b624b4123665701, type: 3}
   - {fileID: 6711254257436128162, guid: 46dafa6be2dab6241b624b4123665701, type: 3}
   - {fileID: -4170766484668749908, guid: 46dafa6be2dab6241b624b4123665701, type: 3}
+  - {fileID: 6413895486180605431, guid: 75bdda7b862d3a847a7d2f8d080d43f4, type: 3}
   - {fileID: 2398901937056901013, guid: 8969724cde221204b9e787b97cd2d9a8, type: 3}
   - {fileID: 101544694255659622, guid: 8969724cde221204b9e787b97cd2d9a8, type: 3}
   - {fileID: 4587288407925542610, guid: 8969724cde221204b9e787b97cd2d9a8, type: 3}
@@ -536,6 +543,7 @@ SpriteAtlas:
   - Environment_River_Sheet_5
   - Environment_River_Sheet_6
   - Environment_River_Sheet_7
+  - SoilCutaway_Backdrop_0
   - Tile_RiverDry
   - Tile_RiverWet
   - Tile_BankWall_Left
@@ -644,6 +652,7 @@ SpriteAtlas:
   - Tile_Ground_Compacted
   - Prop_RootChannel
   - Epilogue_Sea_Backdrop_0
+  - UI_Menu_Backdrop_portrait_0
   - Pickups_Hazards_Sheet_18
   - Pickups_Hazards_Sheet_19
   - Pickups_Hazards_Sheet_45
@@ -723,6 +732,7 @@ SpriteAtlas:
   - UI_Icon_Resume
   - UI_FlowBar_Frame
   - UI_Btn_Retry
+  - Epilogue_Sea_Backdrop_portrait_0
   - Player_Water_Sheet1_4
   - Player_Water_Sheet1_5
   - Player_Water_Sheet1_6

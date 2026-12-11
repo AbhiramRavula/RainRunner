@@ -31,6 +31,8 @@ namespace RainRunner
         [SerializeField] private RainRunnerCamera runnerCamera;
         [SerializeField] private RainRunnerAudio audioManager;
         [SerializeField] private RainRunnerIntroPlayer introPlayer;
+        [SerializeField] private SoilCutawayController soilCutaway;
+        [SerializeField] private EpilogueController epilogueController;
         [SerializeField] private Transform trickleContainer;
         [SerializeField] private GameObject driedUpMarker;
 
@@ -44,6 +46,8 @@ namespace RainRunner
         [SerializeField] private float dryStretchStartY = -24f;
         [SerializeField] private float dryStretchEndY = -56f;
         [SerializeField] private float bridgeY = -64f;
+        [SerializeField] private float oceanY = -96f;
+        [SerializeField] private bool winAtBridge;
         [SerializeField] private float rightLaneX = 2.2f;
 
         [Header("Fallback Dry Stretch & Trickle")]
@@ -76,12 +80,17 @@ namespace RainRunner
         [SerializeField] private Button winHomeButton;
 
         private bool _trickleReleased;
+        private bool _bridgeCrossed;
         private bool _isPaused;
         private Sprite _dropletSprite;
+
+        public bool HasSoilCutaway => soilCutaway != null;
+        public bool BridgeCrossed => _bridgeCrossed;
 
         private float DryStartY => config != null ? config.dryStretchStartY : dryStretchStartY;
         private float DryEndY => config != null ? config.dryStretchEndY : dryStretchEndY;
         private float BridgeY => config != null ? config.bridgeY : bridgeY;
+        private float OceanY => config != null ? config.oceanY : oceanY;
         private float RightLaneX => config != null ? config.laneWidth : rightLaneX;
         private float DrainRate => config != null ? config.dryStretchDrainPerSecond : dryStretchDrainPerSecond;
         private int TrickleCount => config != null ? config.trickleDropletCount : trickleDropletCount;
@@ -250,17 +259,35 @@ namespace RainRunner
                 }
                 else if (beforeDryStretch)
                 {
-                    statusBannerText.text = "REACH THE BRIDGE";
+                    statusBannerText.text = winAtBridge ? "REACH THE BRIDGE" : "REACH THE OCEAN";
                     statusBannerText.color = new Color(0.85f, 0.94f, 1f, 1f);
+                }
+                else if (!_bridgeCrossed)
+                {
+                    statusBannerText.text = winAtBridge ? "HEAD FOR THE BRIDGE!" : "CROSS THE BRIDGE TO THE SEA!";
+                    statusBannerText.color = new Color(0.55f, 0.95f, 0.7f, 1f);
                 }
                 else
                 {
-                    statusBannerText.text = "HEAD FOR THE BRIDGE!";
-                    statusBannerText.color = new Color(0.55f, 0.95f, 0.7f, 1f);
+                    statusBannerText.text = "MUSI JOINS KRISHNA — REACH THE OCEAN!";
+                    statusBannerText.color = new Color(0.35f, 0.92f, 1f, 1f);
                 }
             }
 
             if (playerY <= BridgeY && player.CurrentFlow > 0f)
+            {
+                if (winAtBridge)
+                {
+                    player.TriggerWin();
+                }
+                else if (!_bridgeCrossed)
+                {
+                    _bridgeCrossed = true;
+                    audioManager?.PlayInlet();
+                }
+            }
+
+            if (!winAtBridge && playerY <= OceanY && player.CurrentFlow > 0f)
             {
                 player.TriggerWin();
             }
@@ -299,6 +326,21 @@ namespace RainRunner
             }
         }
 
+        public void OnLeafSpilledIntoSoil()
+        {
+            UpdatePhaseBanner();
+            if (soilCutaway != null)
+            {
+                soilCutaway.PlayCutaway(() =>
+                {
+                    if (player != null)
+                    {
+                        player.CompleteSoilCutawayToRiver();
+                    }
+                });
+            }
+        }
+
         public void OnEnteredChute()
         {
             UpdatePhaseBanner();
@@ -321,6 +363,11 @@ namespace RainRunner
                 int remaining = Mathf.Max(0, player.DropletsToSpill - player.LeafDropletsCollected);
                 statusBannerText.text = $"ABSORB {remaining} MORE DROPLETS ON THE LEAF";
                 statusBannerText.color = new Color(0.75f, 0.96f, 1f, 1f);
+            }
+            else if (player.Phase == RainRunnerController.PlayerPhase.SoilCutaway)
+            {
+                statusBannerText.text = "SOIL & GROUNDWATER RECHARGE";
+                statusBannerText.color = new Color(0.55f, 0.92f, 1f, 1f);
             }
             else if (player.Phase == RainRunnerController.PlayerPhase.ChuteAuto)
             {
@@ -448,19 +495,23 @@ namespace RainRunner
             RefreshHud();
             if (statusBannerText != null)
             {
-                statusBannerText.text = "BRIDGE REACHED!";
+                statusBannerText.text = winAtBridge ? "BRIDGE REACHED!" : "BAY OF BENGAL REACHED!";
                 statusBannerText.color = new Color(0.45f, 0.95f, 0.55f, 1f);
             }
 
             if (winDetailsText != null && player != null)
             {
-                winDetailsText.text = $"Passed under the bridge with {Mathf.CeilToInt(player.CurrentFlow)} Flow!";
+                winDetailsText.text = winAtBridge
+                    ? $"Passed under the bridge with {Mathf.CeilToInt(player.CurrentFlow)} Flow!"
+                    : $"Reached the Bay of Bengal with {Mathf.CeilToInt(player.CurrentFlow)} Flow!";
             }
 
             if (winPanel != null)
             {
                 winPanel.SetActive(true);
             }
+
+            epilogueController?.PlayEpilogue();
         }
 
         public void ResetScene()

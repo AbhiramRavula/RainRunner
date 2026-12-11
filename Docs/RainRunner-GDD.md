@@ -25,12 +25,14 @@ The following reflects what is **actually implemented** in the project right now
 
 - **World Orientation:** `+Y` is uphill (mountains/clouds/sky); `-Y` is downhill (gravity, falling rain, river flow toward Hyderabad and the sea). `RainRunnerConfig.downhillSign = -1` and `cameraLookAheadY = -3.5` keep movement, camera look-ahead, and course progress aligned in one place while the HUD stays upright.
 - **Scenes (`Assets/Scenes/`):**
-  - `RainRunnerMain.unity` *(Build index `0`, active main scene)*: Title screen (`UI_Menu_Backdrop_0`, `UI_Title_Logo`, `PLAY` button) → Skippable opening video (`Assets/Videos/rainfall_intro.mp4`) → Continuous 3-lane downhill river (`startInLeafPhase = false`, `startingFlow = 55`, `maxFlow = 100`, Ananthagiri source `Prop_Ananthagiri_Source` at `y = +4.5`, player stream rotated `180°` to point `-Y`, camera-attached `RainParticles` falling `-Y`) → Village/Farmland stretch (`Prop_CropFieldEdge` + `Hazard_FarmRunoff` `-18` at `y = -8`) → Choice row (`y = -14`: `ImmediateWater` left `+28`, `DebrisHazard` center `-22`, `BankInlet` right stores `40`) → Town/Peri-Urban stretch (`Hazard_SewageDrain` `-22` at `y = -22`, `Hazard_MunicipalWaste` `-20` at `y = -34`, `Hazard_Boulder` `-22` at `y = -40`) → Dry Stretch (`y = -24..-56`, drains `16/s`, releases `4` right-lane `TrickleDroplet`s from `StoredFlow`) → Industrial/City stretch (`Hazard_IndustrialToxic` `-30` at `y = -48`, `Hazard_LandEncroachment` `-25` at `y = -58`) → Bridge win (`y = -64`, `Flow > 0`) → `DriedUpMarker` + `Retry` / `Play Again` / `Home` + `Pause` (`Esc` / `||`) + `Mute` toggle.
-  - `RainRunnerGreybox.unity` *(Build index `1`, fallback greybox, also reoriented to `-Y` downhill)*.
+  - `RainRunnerMain.unity` *(Build index `0`, active main scene)*: Title screen (`TitleBackdrop` with `EnvelopeParent` `AspectRatioFitter`, `UI_Title_Logo`, `PLAY` button) → Skippable combined intro video (`Assets/Videos/combined_video.mp4` covering clouds → leaf → soil pores → groundwater → stream) → **3-Lane Downhill River** (`startInLeafPhase = false`, `y = 0`, center lane, `startingFlow = 55`, camera look-ahead `-3.5`, falling rain; `LeafSteer` & `SoilCutawayController` remain in code) → Choice row (`y = -14`) & Zone Hazards (`FarmRunoff`, `SewageDrain`, `MunicipalWaste`, `Boulder`, `IndustrialToxic`, `LandEncroachment`) → Dry Stretch (`y = -24..-56`, drains `16/s`, `4` right-lane trickle droplets) → **Hyderabad Bridge** (`y = -64`, crosses without ending run) → **Krishna Tributary** (`y = -76`) → **Bay of Bengal Ocean Win** (`y = -96`, `Flow > 0`) + **Epilogue** (`EpilogueController`: evaporation rising to cloud) / `DriedUpMarker` + `Retry` at `0` Flow.
+  - `RainRunnerGreybox.unity` *(Build index `1`, fallback greybox, `winAtBridge = true`)*.
   - `SampleScene.unity` *(default URP 2D template)*.
 - **Scripts (`Assets/Scripts/RainRunner/`):**
-  - `RainRunnerConfig.cs` (`Assets/Settings/RainRunnerConfig.asset`): Single source of truth for `downhillSign (-1)`, `cameraLookAheadY (-3.5)`, `leafGravityPull`, leaf, chute, river, Flow, hazards, dry stretch (`-24` to `-56`), bridge (`-64`), trail, and camera.
-  - `RainRunnerController.cs`: Contains `LeafSteer` (with downward `leafGravityPull`), `ChuteAuto`, and `RiverLane` (`-Y` downhill movement, `A`/`D`/Arrow keys + `Touchscreen` horizontal swipe lane switching); `TrailRenderer` width scales with `CurrentFlow / MaxFlow`.
+  - `RainRunnerConfig.cs` (`Assets/Settings/RainRunnerConfig.asset`): Single source of truth for `downhillSign (-1)`, `cameraLookAheadY (-3.5)`, `leafGravityPull`, leaf, chute, river, Flow, hazards, dry stretch (`-24` to `-56`), bridge (`-64`), `oceanY (-96)`, trail, and camera.
+  - `RainRunnerController.cs`: `LeafSteer` (with downward `leafGravityPull`), `SoilCutaway`, `ChuteAuto`, and `RiverLane` (`-Y` downhill movement, `A`/`D`/Arrow keys + `Touchscreen` horizontal swipe lane switching); `CompleteSoilCutawayToRiver()` hands off to center lane (`x = 0, y = 0`).
+  - `SoilCutawayController.cs`: Skippable in-engine soil & aquifer cutaway with storm-to-dry fade and groundwater recharge caption.
+  - `EpilogueController.cs`: Animates `FX_Evaporation_0..1` rising into `Prop_StormCloud` on the Ocean Win screen.
   - `RainRunnerCamera.cs`: 2D orthographic follow camera with `cameraLookAheadY (-3.5)` so more of the route below the player is visible ahead, plus leaf-to-river zoom interpolation and hazard hit shake.
   - `RiverPickup.cs`: Trigger handler for `LeafDroplet`, `ImmediateWater`, `BankInlet`, `TrickleDroplet`, and `DebrisHazard`.
   - `RainRunnerGameManager.cs`: Coordinates Title → Intro → River flow, Dry Stretch drain/trickle spawning, Pause (`GameplayActive`-guarded `Esc`), Mute, `DriedUpMarker`, Win/Retry overlays, `titlePanel` hiding inside `BeginGameplay()`, and `s_SkipTitleOnReload` (reset via `RuntimeInitializeOnLoadMethod`).
@@ -56,20 +58,17 @@ The following reflects what is **actually implemented** in the project right now
 
 ## 4. The Expanded 6-Chapter Journey
 
-### Chapter 1 — Rain and Leaf
-- A short storm opening (`rainfall_intro.mp4`) introduces monsoon rain over the Ananthagiri Hills and leads into free steering on a leaf *(or transitions directly when skipped)*.
-- The player steers across the leaf, merges with nearby water beads to grow, and spills onto the forest floor.
-- *Current build note:* `rainfall_intro.mp4` is **Implemented**; `LeafSteer` + `LeafDroplet` + `ChuteAuto` exist in `RainRunnerController.cs` (**Implemented in code**, currently bypassed in `RainRunnerMain.unity` via `startInLeafPhase = false`).
+### Chapter 1 — Rain and Leaf *(Implemented)*
+- A short storm opening (`rainfall_intro.mp4`) introduces monsoon rain over the Ananthagiri Hills and leads into free steering on `Prop_StartingLeaf` (`LeafSteer`, with gentle downward `leafGravityPull` toward the lower tip).
+- The player merges 3 water beads to grow and spills into the **in-engine Soil Cutaway** (`SoilCutawayController`: soil pores → worm burrow → saturated aquifer cracks → valley seep, storm-to-dry fade, caption, and `>>` skip) before entering the 3-lane river center lane.
 
-### Chapter 2 — Beneath the Soil *(Planned Next)*
-- A playable **2D cross-section** underground level.
-- **Size-based route choice:** Small drops fit through **narrow soil pores**; larger merged clusters cannot fit narrow pores and instead take wider paths such as **earthworm burrows** and **old root channels**.
-- **Compacted ground** blocks/redirects water sideways, forcing players to read pore size vs. droplet size.
+### Chapter 2 — Beneath the Soil *(Cutaway Implemented; Playable Cross-Section Planned Next)*
+- Currently represented by the skippable in-engine soil cutaway explaining how healthy soil absorbs rain.
+- Full playable 2D cross-section with size-based route choices (narrow pores vs. earthworm burrows / old root channels, compacted ground) remains **Planned Next**.
 
-### Chapter 3 — Groundwater *(Planned Next)*
-- Guide water through connected pores and cracks in **saturated material** toward a bank/valley seep.
-- Stores a **single `groundwaterRecharge` value** that carries directly into the river chapter.
-- A short visual **time jump** (e.g., storm clearing / seasonal passage) communicates that groundwater moves slowly before re-emerging.
+### Chapter 3 — Groundwater *(Cutaway Implemented; Playable Recharge Planned Next)*
+- Currently represented by the aquifer & dry-weather time-jump sequence in `SoilCutawayController`.
+- Full playable saturated-aquifer level storing a `groundwaterRecharge` value for the river's dry-season trickle remains **Planned Next**.
 
 ### Chapter 4 — Stream to Musi *(Implemented Core + Zone Hazards)*
 - Emerge as a trickle from the Ananthagiri hillside (`Prop_Ananthagiri_Source`) and grow into the **three-lane runner**.
@@ -80,15 +79,15 @@ The following reflects what is **actually implemented** in the project right now
   - **Industrial / City (Approaching Bridge):** `Hazard_IndustrialToxic` (`-30` Flow, factory toxic slick) and `Hazard_LandEncroachment` (`-25` Flow, concrete/rubble lane pinch).
   - **Eroded Banks (`Hazard_ErodedBank`):** *Planned Next* alongside `Prop_RestoredBank_Roots` silt reduction.
 
-### Chapter 5 — Dry-Season Bridge *(Implemented Core + Planned Groundwater Integration)*
+### Chapter 5 — Dry-Season Bridge & Ocean *(Implemented Core + Planned Groundwater Integration)*
 - After the rain stops, **Flow drains** continuously through the Dry Stretch (`y = -24..-56`).
 - **Groundwater vs. Bank Inlet:**
-  - In the **current build**, `BankInlet` (`Pickup_BankInlet`) stores `40` Flow into `StoredFlow` and releases it as `4` collectible `TrickleDroplet`s on the right lane.
-  - In the **expanded design**, **Groundwater** (`groundwaterRecharge` from Chapters 2–3) is what supplies the returning dry-season trickle, while the **restored bank / Bank Inlet** can **reduce silt at a specific eroded bend** (and/or supplement bank stabilization) so both mechanics have distinct, readable roles without adding a river fork.
-- **Win:** Pass under the Hyderabad bridge (`y = -64`) with `Flow > 0`.
+  - In the **current build**, `BankInlet` (`Pickup_BankInlet`) remains the source of the `4` collectible `TrickleDroplet`s on the right lane while the soil cutaway explains groundwater recharge.
+  - In the **next milestone**, **Groundwater** (`groundwaterRecharge` from playable Chapters 2–3) will supply the returning dry-season trickle, while the **restored bank / Bank Inlet** can reduce silt at a specific eroded bend.
+- **Bridge & Ocean Finish:** Passing under the Hyderabad bridge (`y = -64`) updates the objective and continues downstream past the **Krishna tributary** (`y = -76`) to the **Bay of Bengal** (`y = -96`), where `Flow > 0` wins!
 
-### Chapter 6 — Epilogue *(Later)*
-- Short visual sequence downstream of the bridge toward sea level: Musi → **Krishna River** → **Bay of Bengal** → **evaporation** (water rising into the sky) → **cloud formation**, ending on a **new drop landing on the leaf** (completing the water cycle).
+### Chapter 6 — Epilogue *(Implemented Sequence)*
+- Upon winning at the Bay of Bengal, `EpilogueController` animates evaporation (`FX_Evaporation_0..1`) rising into a raincloud (`Prop_StormCloud`) to close the water cycle.
 
 ---
 

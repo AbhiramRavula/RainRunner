@@ -208,6 +208,7 @@ namespace RainRunner.Editor
             SerializedObject gmSo = new SerializedObject(gm);
             gmSo.FindProperty("player").objectReferenceValue = controller;
             gmSo.FindProperty("trickleContainer").objectReferenceValue = trickleContainer.transform;
+            gmSo.FindProperty("winAtBridge").boolValue = true;
             gmSo.FindProperty("flowFillImage").objectReferenceValue = flowFill;
             gmSo.FindProperty("flowValueText").objectReferenceValue = flowValueText;
             gmSo.FindProperty("storedFlowText").objectReferenceValue = storedFlowText;

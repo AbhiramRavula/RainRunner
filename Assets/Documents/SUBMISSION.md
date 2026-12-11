@@ -43,16 +43,15 @@
 
 ### Core Mechanics (Playable in `RainRunnerMain.unity`)
 
-- **Intro Cutscene (`rainfall_intro.mp4`):** Clicking `PLAY` on the Title Screen plays the opening Ananthagiri rainfall cutscene (`SKIP >>` or `Space`/`Enter`/`Esc`), then drops straight into the 3-lane river (`startingFlow = 55`).
+- **Combined Intro Cutscene (`combined_video.mp4`):** Clicking `PLAY` on the Title Screen plays the combined opening video (`Assets/Videos/combined_video.mp4` — clouds → leaf → soil pores → groundwater → stream, skippable via `SKIP >>` or `Space`/`Enter`/`Esc`), then drops straight into the 3-lane river (`startingFlow = 55`).
 - **Single Continuous 3-Lane Downhill River:** Gravity-driven top-to-bottom (`-Y` at `6.5` units/sec) movement with falling rain particles, camera look-ahead (`-3.5` units), `A`/`D`/Arrow/Touch-Swipe lane switching along three lanes (`x = -2.2`, `0`, `+2.2`), dashed lane dividers, and a **Flow-scaled water trail** (`TrailRenderer`).
-- **Flow Meter:** Capped `0–100` Flow resource displayed on the HUD with color feedback and a separate `BANK STORED` reserve readout.
+- **Flow Meter:** Capped `0–100` Flow resource displayed on the HUD with `REACH THE OCEAN` objective banner and a separate `BANK STORED` reserve readout.
 - **Choice Row (`y = -14`) & Zone Hazards:**
   - **Villages / Farmland (`y = -8`):** Agricultural fertilizer & pesticide runoff (`Hazard_FarmRunoff`, `-18` Flow) beside `Prop_CropFieldEdge`.
   - **Choice Row (`y = -14`):** Left **Immediate Water** (`+28` Flow), Center **Log Debris** (`-22` Flow), Right **Bank Inlet** (stores `40` Flow).
   - **Town / Peri-Urban (`y = -22` to `-40`):** Open sewage drain (`Hazard_SewageDrain`, `-22`), municipal waste (`Hazard_MunicipalWaste`, `-20`), and boulder (`-22`).
   - **Industrial / City (`y = -48` to `-58`):** Industrial toxic slick (`Hazard_IndustrialToxic`, `-30`) and land encroachment (`Hazard_LandEncroachment`, `-25`).
-- **Dry Stretch (`y = -24` to `-56`):** Drains Flow continuously (`16/sec`). Upon entering the dry stretch, any Flow stored in the Bank Inlet is released as `4` collectible **Trickle Droplets** (`+10` Flow each) along the right lane from a visible bank seep channel.
-- **Bridge Win (`y = -64`) & Readable Failure:** Passing under the Hyderabad bridge with `Flow > 0` wins. `Esc` or `||` pauses gameplay. At `0` Flow, a **Dried-Up Marker** appears where the river ran out alongside a quick **Retry** button.
+- **Dry Stretch (`y = -24` to `-56`), Bridge (`y = -64`) & Ocean Win (`y = -96`):** Drains Flow continuously (`16/sec`) and releases Bank Inlet water as `4` collectible right-lane trickle droplets. Crossing the Hyderabad bridge continues downstream past the Krishna tributary (`y = -76`) to the **Bay of Bengal** (`y = -96`) where `Flow > 0` wins and triggers the evaporation-to-cloud epilogue (`EpilogueController`). At `0` Flow, a **Dried-Up Marker** appears with an instant **Retry** button.
 
 ### Controls
 
@@ -74,7 +73,7 @@
 - **Built During the Jam (Current):**
   - **Main Playable Scene:** `Assets/Scenes/RainRunnerMain.unity` (primary scene index `0` in Build Settings; `Assets/Scenes/RainRunnerGreybox.unity` preserved as fallback).
   - **Tuning & Rendering Assets:** `Assets/Settings/RainRunnerConfig.asset`, `Assets/Settings/RainRunnerVolumeProfile.asset` (URP 2D Bloom), `Assets/Art/Atlas/RainRunnerAtlas.spriteatlas`.
-  - **2D Art & Video:** Sliced 2D sprite sheets in `Assets/Sprites/` and opening cutscene `Assets/Videos/rainfall_intro.mp4`.
+  - **2D Art & Video:** Sliced 2D sprite sheets in `Assets/Sprites/` and combined opening cutscene `Assets/Videos/combined_video.mp4`.
   - **Runtime Scripts (`Assets/Scripts/RainRunner/`):**
     - `RainRunnerConfig.cs` — Exposed `ScriptableObject` for all movement, Flow, leaf/chute, and camera parameters.
     - `RainRunnerController.cs` — 3-phase state machine (`LeafSteer`, `ChuteAuto`, `RiverLane`), Flow & Bank Reserve state, animated leaf/stream sprites, Flow-scaled `TrailRenderer`, win/lose triggers.

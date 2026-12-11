@@ -21,7 +21,7 @@ namespace RainRunner.Editor
         private const string ConfigPath = "Assets/Settings/RainRunnerConfig.asset";
         private const string AtlasPath = "Assets/Art/Atlas/RainRunnerAtlas.spriteatlas";
         private const string VolumeProfilePath = "Assets/Settings/RainRunnerVolumeProfile.asset";
-        private const string IntroVideoPath = "Assets/Videos/rainfall_intro.mp4";
+        private const string IntroVideoPath = "Assets/Videos/combined_video.mp4";
 
         [MenuItem("RainRunner/Wire Phase 2 & 3 Art + Shell into Main")]
         public static void Build()
@@ -42,6 +42,7 @@ namespace RainRunner.Editor
             config.dryStretchStartY = -24f;
             config.dryStretchEndY = -56f;
             config.bridgeY = -64f;
+            config.oceanY = -96f;
             EditorUtility.SetDirty(config);
 
             CreateSpriteAtlas();
@@ -85,7 +86,19 @@ namespace RainRunner.Editor
             // World Root
             GameObject world = new GameObject("RainRunnerWorld");
 
+            // Leaf Opening Zone (uphill at y = +14)
+            GameObject leafZone = new GameObject("LeafOpeningZone");
+            leafZone.transform.SetParent(world.transform, false);
+            CreateWorldSprite("StartingLeaf", leafZone.transform, GetSprite(sprites, "Prop_StartingLeaf"),
+                new Vector3(config.leafCenter.x, config.leafCenter.y, 0.1f), 7.5f, Color.white, 0);
+
             Sprite miniDrop = GetSprite(sprites, "Pickup_TrickleDrop");
+            CreatePickup("LeafDroplet_1", leafZone.transform, miniDrop,
+                new Vector3(-1.4f, config.leafCenter.y + 0.9f, -0.2f), 0.7f, Color.white, RiverPickup.PickupKind.LeafDroplet, config.leafDropletFlowBonus);
+            CreatePickup("LeafDroplet_2", leafZone.transform, miniDrop,
+                new Vector3(1.5f, config.leafCenter.y + 0.6f, -0.2f), 0.7f, Color.white, RiverPickup.PickupKind.LeafDroplet, config.leafDropletFlowBonus);
+            CreatePickup("LeafDroplet_3", leafZone.transform, miniDrop,
+                new Vector3(0.15f, config.leafCenter.y - 0.5f, -0.2f), 0.7f, Color.white, RiverPickup.PickupKind.LeafDroplet, config.leafDropletFlowBonus);
 
             // Continuous 3-Lane River
             GameObject river = new GameObject("RiverChannel");
@@ -99,18 +112,18 @@ namespace RainRunner.Editor
             Sprite bushes = GetSprite(sprites, "Prop_BankBushes");
             Sprite pebbles = GetSprite(sprites, "Prop_RiverPebbles");
 
-            // Outer grassy riverbanks filling left & right screen edges
+            // Outer grassy riverbanks filling left & right screen edges down past Ocean
             Sprite dashSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Greybox/Square.png");
             CreateBox("LeftBankGround", river.transform, dashSprite,
-                new Vector3(-11.3f, -38f, 0.05f), new Vector3(16f, 110f, 1f),
+                new Vector3(-11.3f, -52f, 0.05f), new Vector3(16f, 140f, 1f),
                 new Color(0.19f, 0.33f, 0.17f, 1f), -1);
             CreateBox("RightBankGround", river.transform, dashSprite,
-                new Vector3(11.3f, -38f, 0.05f), new Vector3(16f, 110f, 1f),
+                new Vector3(11.3f, -52f, 0.05f), new Vector3(16f, 140f, 1f),
                 new Color(0.19f, 0.33f, 0.17f, 1f), -1);
 
-            // Tile wet river and bank walls from y = +8 (uphill) down to y = -82 (downstream)
+            // Tile wet river and bank walls from y = +8 (uphill) down to y = -108 (Bay of Bengal)
             float tileStep = 5.0f;
-            for (float y = 8f; y >= -82f; y -= tileStep)
+            for (float y = 8f; y >= -108f; y -= tileStep)
             {
                 CreateWorldSprite($"RiverWet_{y:F0}", river.transform, wetTile,
                     new Vector3(0f, y, 0f), 6.8f, Color.white, 0);
@@ -142,10 +155,10 @@ namespace RainRunner.Editor
                     new Vector3((Mathf.Abs(y) % 18f < 9f ? -1.4f : 1.5f), y - 1.5f, -0.02f), 1.1f, new Color(1f, 1f, 1f, 0.85f), 2);
             }
 
-            // Dashed lane dividers
+            // Dashed lane dividers down past Krishna to Ocean
             GameObject dividers = new GameObject("DashedLaneDividers");
             dividers.transform.SetParent(river.transform, false);
-            for (float y = 6f; y >= -82f; y -= 2.6f)
+            for (float y = 6f; y >= -98f; y -= 2.6f)
             {
                 CreateBox($"DashL_{y:F0}", dividers.transform, dashSprite,
                     new Vector3(-1.1f, y, -0.02f), new Vector3(0.08f, 1.3f, 1f),
@@ -211,9 +224,17 @@ namespace RainRunner.Editor
                 new Vector3(-config.laneWidth, -58f, -0.2f), 1.85f, Color.white,
                 RiverPickup.PickupKind.DebrisHazard, 25f);
 
-            // Bridge at Y = -64 (sortingOrder 8 > player 6)
+            // Bridge at Y = -64 (sortingOrder 8 > player 6; run continues past bridge!)
             CreateWorldSprite("Bridge", river.transform, GetSprite(sprites, "Prop_Bridge"),
                 new Vector3(0f, config.bridgeY, -0.6f), 10.4f, Color.white, 8);
+
+            // Krishna Tributary joining downstream of Bridge (y = -76)
+            CreateWorldSprite("KrishnaTributary", river.transform, GetSprite(sprites, "Prop_Tributary_Stream"),
+                new Vector3(-3.2f, -76f, -0.06f), 4.2f, Color.white, 3);
+
+            // Bay of Bengal Coast / Ocean Finish at Y = -96
+            CreateWorldSprite("BayOfBengalDelta", river.transform, GetSprite(sprites, "Prop_Coast_Delta"),
+                new Vector3(0f, config.oceanY - 4f, -0.03f), 18f, Color.white, 3);
 
             GameObject trickleContainer = new GameObject("TrickleContainer");
             trickleContainer.transform.SetParent(river.transform, false);
@@ -275,11 +296,13 @@ namespace RainRunner.Editor
             GameObject audioGo = new GameObject("AudioManager");
             RainRunnerAudio audioMgr = audioGo.AddComponent<RainRunnerAudio>();
 
-            // UI Canvas + Intro VideoPlayer + EventSystem
+            // UI Canvas + Intro VideoPlayer + Soil Cutaway + Epilogue + EventSystem
             BuildArtUI(
                 sprites,
                 introClip,
                 out RainRunnerIntroPlayer introPlayer,
+                out SoilCutawayController soilCutaway,
+                out EpilogueController epilogueController,
                 out GameObject titlePanel,
                 out Button playButton,
                 out GameObject hudRoot,
@@ -311,6 +334,8 @@ namespace RainRunner.Editor
             gmSo.FindProperty("runnerCamera").objectReferenceValue = runnerCam;
             gmSo.FindProperty("audioManager").objectReferenceValue = audioMgr;
             gmSo.FindProperty("introPlayer").objectReferenceValue = introPlayer;
+            gmSo.FindProperty("soilCutaway").objectReferenceValue = soilCutaway;
+            gmSo.FindProperty("epilogueController").objectReferenceValue = epilogueController;
             gmSo.FindProperty("trickleContainer").objectReferenceValue = trickleContainer.transform;
             gmSo.FindProperty("driedUpMarker").objectReferenceValue = driedMarker;
             gmSo.FindProperty("trickleSprite").objectReferenceValue = miniDrop;
@@ -483,6 +508,8 @@ namespace RainRunner.Editor
             Dictionary<string, Sprite> sprites,
             VideoClip introClip,
             out RainRunnerIntroPlayer introPlayer,
+            out SoilCutawayController soilCutaway,
+            out EpilogueController epilogueController,
             out GameObject titlePanel,
             out Button playButton,
             out GameObject hudRoot,
@@ -513,6 +540,7 @@ namespace RainRunner.Editor
             CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280f, 720f);
+            scaler.matchWidthOrHeight = 0.5f;
             canvasGo.AddComponent<GraphicRaycaster>();
 
             GameObject esGo = new GameObject("EventSystem");
@@ -568,7 +596,7 @@ namespace RainRunner.Editor
             bannerBgRt.anchoredPosition = new Vector2(0f, -18f);
             bannerBgRt.sizeDelta = new Vector2(460f, 48f);
 
-            statusBannerText = CreateUiText("StatusBannerText", bannerBg.transform, font, "REACH THE BRIDGE", 19, TextAnchor.MiddleCenter, Color.white);
+            statusBannerText = CreateUiText("StatusBannerText", bannerBg.transform, font, "REACH THE OCEAN", 19, TextAnchor.MiddleCenter, Color.white);
             Stretch(statusBannerText.GetComponent<RectTransform>());
 
             // Top-Right Pause & Mute Buttons
@@ -628,14 +656,76 @@ namespace RainRunner.Editor
                 out _, out retryButton, out retryHomeButton);
             retryPanel.SetActive(false);
 
+            // Epilogue Sea Backdrop (full-screen portrait backdrop behind WinPanel)
+            Sprite seaSprite = GetSprite(sprites, "Epilogue_Sea_Backdrop_portrait_0") ?? GetSprite(sprites, "Epilogue_Sea_Backdrop_0");
+            GameObject seaBgGo = CreateUiImage("EpilogueSeaBackdrop", canvasGo.transform, seaSprite, Color.white);
+            Stretch(seaBgGo.GetComponent<RectTransform>());
+            AspectRatioFitter seaFitter = seaBgGo.AddComponent<AspectRatioFitter>();
+            seaFitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            seaFitter.aspectRatio = seaSprite != null && seaSprite.rect.height > 0f
+                ? seaSprite.rect.width / seaSprite.rect.height
+                : (9f / 16f);
+            seaBgGo.SetActive(false);
+
             winPanel = CreateModalPanel("WinPanel", canvasGo.transform, modalSprite, playBtnSprite, homeSprite, font,
-                "BRIDGE REACHED!", "Passed under the bridge with Flow remaining!", "Play Again",
+                "BAY OF BENGAL REACHED!", "Reached the Bay of Bengal with Flow remaining!", "Play Again",
                 out winDetailsText, out playAgainButton, out winHomeButton);
+
+            // Epilogue water-cycle animation inside WinPanel
+            GameObject epilogueGo = new GameObject("EpilogueSequence");
+            epilogueGo.transform.SetParent(winPanel.transform, false);
+            RectTransform epRt = epilogueGo.AddComponent<RectTransform>();
+            Stretch(epRt);
+            GameObject cloudGo = CreateUiImage("EpilogueCloud", epilogueGo.transform, GetSprite(sprites, "Prop_StormCloud"), Color.white);
+            cloudGo.GetComponent<Image>().preserveAspect = true;
+            RectTransform cloudRt = cloudGo.GetComponent<RectTransform>();
+            cloudRt.anchorMin = new Vector2(0.5f, 1f);
+            cloudRt.anchorMax = new Vector2(0.5f, 1f);
+            cloudRt.anchoredPosition = new Vector2(0f, 38f);
+            cloudRt.sizeDelta = new Vector2(150f, 80f);
+
+            Sprite[] evapFrames = new[] { GetSprite(sprites, "FX_Evaporation_0"), GetSprite(sprites, "FX_Evaporation_1") };
+            GameObject evapGo = CreateUiImage("EpilogueEvaporation", epilogueGo.transform, evapFrames[0], Color.white);
+            evapGo.GetComponent<Image>().preserveAspect = true;
+            RectTransform evapRt = evapGo.GetComponent<RectTransform>();
+            evapRt.anchorMin = new Vector2(0.5f, 0.5f);
+            evapRt.anchorMax = new Vector2(0.5f, 0.5f);
+            evapRt.anchoredPosition = new Vector2(0f, -25f);
+            evapRt.sizeDelta = new Vector2(90f, 70f);
+
+            Text epLabel = CreateUiText("EpilogueLabel", epilogueGo.transform, font, "", 14, TextAnchor.MiddleCenter, new Color(0.75f, 0.95f, 1f, 1f));
+            RectTransform epLblRt = epLabel.GetComponent<RectTransform>();
+            epLblRt.anchorMin = new Vector2(0.5f, 0.5f);
+            epLblRt.anchorMax = new Vector2(0.5f, 0.5f);
+            epLblRt.anchoredPosition = new Vector2(0f, -20f);
+            epLblRt.sizeDelta = new Vector2(400f, 24f);
+
+            epilogueController = winPanel.AddComponent<EpilogueController>();
+            SerializedObject epSo = new SerializedObject(epilogueController);
+            epSo.FindProperty("seaBackdrop").objectReferenceValue = seaBgGo;
+            epSo.FindProperty("evaporationRect").objectReferenceValue = evapRt;
+            epSo.FindProperty("evaporationImage").objectReferenceValue = evapGo.GetComponent<Image>();
+            SetSpriteArray(epSo.FindProperty("evaporationFrames"), evapFrames);
+            epSo.FindProperty("cloudRect").objectReferenceValue = cloudRt;
+            epSo.FindProperty("epilogueLabel").objectReferenceValue = epLabel;
+            epSo.ApplyModifiedPropertiesWithoutUndo();
             winPanel.SetActive(false);
 
             // --- TITLE SCREEN ---
-            titlePanel = CreateUiImage("TitlePanel", canvasGo.transform, GetSprite(sprites, "UI_Menu_Backdrop_0"), Color.white);
-            Stretch(titlePanel.GetComponent<RectTransform>());
+            titlePanel = new GameObject("TitlePanel");
+            titlePanel.transform.SetParent(canvasGo.transform, false);
+            RectTransform titlePanelRt = titlePanel.AddComponent<RectTransform>();
+            Stretch(titlePanelRt);
+            titlePanel.AddComponent<RectMask2D>();
+
+            Sprite backdropSprite = GetSprite(sprites, "UI_Menu_Backdrop_portrait_0") ?? GetSprite(sprites, "UI_Menu_Backdrop_0");
+            GameObject backdropGo = CreateUiImage("TitleBackdrop", titlePanel.transform, backdropSprite, Color.white);
+            Stretch(backdropGo.GetComponent<RectTransform>());
+            AspectRatioFitter bgFitter = backdropGo.AddComponent<AspectRatioFitter>();
+            bgFitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            bgFitter.aspectRatio = backdropSprite != null && backdropSprite.rect.height > 0f
+                ? backdropSprite.rect.width / backdropSprite.rect.height
+                : (9f / 16f);
 
             GameObject logoGo = CreateUiImage("TitleLogo", titlePanel.transform, GetSprite(sprites, "UI_Title_Logo"), Color.white);
             logoGo.GetComponent<Image>().preserveAspect = true;
@@ -647,6 +737,7 @@ namespace RainRunner.Editor
             logoRt.localRotation = Quaternion.identity;
 
             GameObject playBtnGo = CreateUiImage("PlayButton", titlePanel.transform, playBtnSprite, Color.white);
+            playBtnGo.GetComponent<Image>().preserveAspect = true;
             RectTransform playBtnRt = playBtnGo.GetComponent<RectTransform>();
             playBtnRt.anchorMin = new Vector2(0.5f, 0.25f);
             playBtnRt.anchorMax = new Vector2(0.5f, 0.25f);
@@ -656,16 +747,20 @@ namespace RainRunner.Editor
             Stretch(playTxt.GetComponent<RectTransform>());
 
             // --- INTRO VIDEO CUTSCENE PANEL ---
-            GameObject introPanel = CreateUiImage("IntroPanel", canvasGo.transform, null, Color.black);
-            Stretch(introPanel.GetComponent<RectTransform>());
-            Object.DestroyImmediate(introPanel.GetComponent<Image>());
+            GameObject introPanel = new GameObject("IntroPanel");
+            introPanel.transform.SetParent(canvasGo.transform, false);
+            Stretch(introPanel.AddComponent<RectTransform>());
             Image blackBg = introPanel.AddComponent<Image>();
             blackBg.color = Color.black;
+            introPanel.AddComponent<RectMask2D>();
 
             GameObject rawGo = new GameObject("VideoSurface");
             rawGo.transform.SetParent(introPanel.transform, false);
             RawImage rawImg = rawGo.AddComponent<RawImage>();
             Stretch(rawGo.GetComponent<RectTransform>());
+            AspectRatioFitter vidFitter = rawGo.AddComponent<AspectRatioFitter>();
+            vidFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            vidFitter.aspectRatio = 16f / 9f;
 
             VideoPlayer vp = introPanel.AddComponent<VideoPlayer>();
             vp.playOnAwake = false;
@@ -687,10 +782,173 @@ namespace RainRunner.Editor
             SerializedObject introSo = new SerializedObject(introPlayer);
             introSo.FindProperty("introPanel").objectReferenceValue = introPanel;
             introSo.FindProperty("videoSurface").objectReferenceValue = rawImg;
+            introSo.FindProperty("videoAspectFitter").objectReferenceValue = vidFitter;
             introSo.FindProperty("videoPlayer").objectReferenceValue = vp;
             introSo.FindProperty("skipButton").objectReferenceValue = skipBtn;
             introSo.ApplyModifiedPropertiesWithoutUndo();
             introPanel.SetActive(false);
+
+            // --- IN-ENGINE SOIL CUTAWAY PANEL ---
+            soilCutaway = BuildSoilCutawayPanel(canvasGo.transform, sprites, playBtnSprite, font);
+        }
+
+        private static SoilCutawayController BuildSoilCutawayPanel(
+            Transform parent, Dictionary<string, Sprite> sprites, Sprite btnSprite, Font font)
+        {
+            GameObject panel = new GameObject("SoilCutawayPanel");
+            panel.transform.SetParent(parent, false);
+            Stretch(panel.AddComponent<RectTransform>());
+
+            // Soil Cutaway Backdrop (portrait cross-section)
+            Sprite cutSprite = GetSprite(sprites, "SoilCutaway_Backdrop_0");
+            GameObject skyGo = CreateUiImage("CutawaySky", panel.transform, cutSprite, Color.white);
+            Stretch(skyGo.GetComponent<RectTransform>());
+            AspectRatioFitter cutFitter = skyGo.AddComponent<AspectRatioFitter>();
+            cutFitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            cutFitter.aspectRatio = cutSprite != null && cutSprite.rect.height > 0f
+                ? cutSprite.rect.width / cutSprite.rect.height
+                : (9f / 16f);
+            Image skyImg = skyGo.GetComponent<Image>();
+
+            // Soil cross-section layers (topsoil -> narrow pores -> saturated aquifer)
+            GameObject topsoil = CreateUiImage("CutawayTopsoil", panel.transform, GetSprite(sprites, "Tile_Topsoil_Rich"), Color.white);
+            RectTransform topRt = topsoil.GetComponent<RectTransform>();
+            topRt.anchorMin = new Vector2(0f, 0.55f);
+            topRt.anchorMax = new Vector2(1f, 0.72f);
+            topRt.offsetMin = Vector2.zero;
+            topRt.offsetMax = Vector2.zero;
+
+            GameObject pores = CreateUiImage("CutawayPores", panel.transform, GetSprite(sprites, "Tile_Soil_NarrowPores"), Color.white);
+            RectTransform poresRt = pores.GetComponent<RectTransform>();
+            poresRt.anchorMin = new Vector2(0f, 0.28f);
+            poresRt.anchorMax = new Vector2(1f, 0.55f);
+            poresRt.offsetMin = Vector2.zero;
+            poresRt.offsetMax = Vector2.zero;
+
+            GameObject aquifer = CreateUiImage("CutawayAquifer", panel.transform, GetSprite(sprites, "Tile_Aquifer_Saturated"), Color.white);
+            RectTransform aqRt = aquifer.GetComponent<RectTransform>();
+            aqRt.anchorMin = new Vector2(0f, 0f);
+            aqRt.anchorMax = new Vector2(1f, 0.28f);
+            aqRt.offsetMin = Vector2.zero;
+            aqRt.offsetMax = Vector2.zero;
+
+            // Props: Leaf tip, Worm burrow, Aquifer crack, Valley seep
+            GameObject leafTip = CreateUiImage("CutawayLeaf", panel.transform, GetSprite(sprites, "Prop_StartingLeaf"), Color.white);
+            leafTip.GetComponent<Image>().preserveAspect = true;
+            RectTransform leafRt = leafTip.GetComponent<RectTransform>();
+            leafRt.anchorMin = new Vector2(0.15f, 0.8f);
+            leafRt.anchorMax = new Vector2(0.15f, 0.8f);
+            leafRt.sizeDelta = new Vector2(200f, 120f);
+
+            GameObject burrow = CreateUiImage("CutawayWormBurrow", panel.transform, GetSprite(sprites, "Prop_WormBurrow"), Color.white);
+            burrow.GetComponent<Image>().preserveAspect = true;
+            RectTransform burRt = burrow.GetComponent<RectTransform>();
+            burRt.anchorMin = new Vector2(0.45f, 0.42f);
+            burRt.anchorMax = new Vector2(0.45f, 0.42f);
+            burRt.sizeDelta = new Vector2(220f, 110f);
+
+            GameObject crack = CreateUiImage("CutawayCrack", panel.transform, GetSprite(sprites, "Prop_Aquifer_Crack"), Color.white);
+            crack.GetComponent<Image>().preserveAspect = true;
+            RectTransform crkRt = crack.GetComponent<RectTransform>();
+            crkRt.anchorMin = new Vector2(0.65f, 0.22f);
+            crkRt.anchorMax = new Vector2(0.65f, 0.22f);
+            crkRt.sizeDelta = new Vector2(200f, 110f);
+
+            GameObject seep = CreateUiImage("CutawaySeep", panel.transform, GetSprite(sprites, "Prop_Valley_Seep"), Color.white);
+            seep.GetComponent<Image>().preserveAspect = true;
+            RectTransform seepRt = seep.GetComponent<RectTransform>();
+            seepRt.anchorMin = new Vector2(0.85f, 0.16f);
+            seepRt.anchorMax = new Vector2(0.85f, 0.16f);
+            seepRt.sizeDelta = new Vector2(180f, 120f);
+
+            // Animated Drop traveling through waypoints
+            GameObject dropGo = CreateUiImage("CutawayDrop", panel.transform, GetSprite(sprites, "Player_UndergroundCluster"), Color.white);
+            dropGo.GetComponent<Image>().preserveAspect = true;
+            RectTransform dropRt = dropGo.GetComponent<RectTransform>();
+            dropRt.anchorMin = new Vector2(0.5f, 0.5f);
+            dropRt.anchorMax = new Vector2(0.5f, 0.5f);
+            dropRt.sizeDelta = new Vector2(54f, 54f);
+
+            RectTransform wp0 = CreateWaypoint("WP_Leaf", panel.transform, new Vector2(-380f, 200f));
+            RectTransform wp1 = CreateWaypoint("WP_Pores", panel.transform, new Vector2(-240f, 70f));
+            RectTransform wp2 = CreateWaypoint("WP_Burrow", panel.transform, new Vector2(-60f, -35f));
+            RectTransform wp3 = CreateWaypoint("WP_Aquifer", panel.transform, new Vector2(180f, -150f));
+            RectTransform wp4 = CreateWaypoint("WP_Seep", panel.transform, new Vector2(410f, -195f));
+
+            // Rain veil (fades to 0 during dry-weather time jump)
+            GameObject veilGo = CreateUiImage("CutawayRainVeil", panel.transform, null, new Color(0.15f, 0.28f, 0.42f, 0.45f));
+            Stretch(veilGo.GetComponent<RectTransform>());
+            Image veilImg = veilGo.GetComponent<Image>();
+
+            // Time-jump badge
+            Text timeLabel = CreateUiText("CutawayTimeLabel", panel.transform, font, "MONSOON RAIN SOAKING IN...", 20, TextAnchor.UpperLeft, Color.white);
+            RectTransform timeRt = timeLabel.GetComponent<RectTransform>();
+            timeRt.anchorMin = new Vector2(0f, 1f);
+            timeRt.anchorMax = new Vector2(0f, 1f);
+            timeRt.pivot = new Vector2(0f, 1f);
+            timeRt.anchoredPosition = new Vector2(28f, -24f);
+            timeRt.sizeDelta = new Vector2(500f, 36f);
+
+            // Caption bar at bottom
+            GameObject capBg = CreateUiImage("CutawayCaptionBg", panel.transform, null, new Color(0f, 0f, 0f, 0.72f));
+            RectTransform capBgRt = capBg.GetComponent<RectTransform>();
+            capBgRt.anchorMin = new Vector2(0f, 0f);
+            capBgRt.anchorMax = new Vector2(1f, 0f);
+            capBgRt.pivot = new Vector2(0.5f, 0f);
+            capBgRt.anchoredPosition = new Vector2(0f, 0f);
+            capBgRt.sizeDelta = new Vector2(0f, 84f);
+
+            Text capText = CreateUiText("CutawayCaptionText", capBg.transform, font, "", 19, TextAnchor.MiddleCenter, Color.white);
+            RectTransform capTxtRt = capText.GetComponent<RectTransform>();
+            capTxtRt.anchorMin = Vector2.zero;
+            capTxtRt.anchorMax = Vector2.one;
+            capTxtRt.offsetMin = new Vector2(36f, 8f);
+            capTxtRt.offsetMax = new Vector2(-36f, -8f);
+
+            // Top-right >> Skip button
+            GameObject skipGo = CreateUiImage("CutawaySkipButton", panel.transform, btnSprite, Color.white);
+            RectTransform skipRt = skipGo.GetComponent<RectTransform>();
+            skipRt.anchorMin = new Vector2(1f, 1f);
+            skipRt.anchorMax = new Vector2(1f, 1f);
+            skipRt.pivot = new Vector2(1f, 1f);
+            skipRt.anchoredPosition = new Vector2(-24f, -20f);
+            skipRt.sizeDelta = new Vector2(120f, 46f);
+            Button skipBtn = skipGo.AddComponent<Button>();
+            Text skipLbl = CreateUiText("Label", skipGo.transform, font, ">>", 22, TextAnchor.MiddleCenter, Color.white);
+            Stretch(skipLbl.GetComponent<RectTransform>());
+
+            SoilCutawayController ctrl = panel.AddComponent<SoilCutawayController>();
+            SerializedObject so = new SerializedObject(ctrl);
+            so.FindProperty("cutawayPanel").objectReferenceValue = panel;
+            so.FindProperty("skyBackdropImage").objectReferenceValue = skyImg;
+            so.FindProperty("rainVeilImage").objectReferenceValue = veilImg;
+            so.FindProperty("dropIconRect").objectReferenceValue = dropRt;
+            RectTransform[] wps = new[] { wp0, wp1, wp2, wp3, wp4 };
+            SerializedProperty wpProp = so.FindProperty("pathWaypoints");
+            wpProp.arraySize = wps.Length;
+            for (int i = 0; i < wps.Length; i++)
+            {
+                wpProp.GetArrayElementAtIndex(i).objectReferenceValue = wps[i];
+            }
+            so.FindProperty("captionText").objectReferenceValue = capText;
+            so.FindProperty("timeJumpLabel").objectReferenceValue = timeLabel;
+            so.FindProperty("skipButton").objectReferenceValue = skipBtn;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            panel.SetActive(false);
+            return ctrl;
+        }
+
+        private static RectTransform CreateWaypoint(string name, Transform parent, Vector2 anchoredPos)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = anchoredPos;
+            rt.sizeDelta = Vector2.zero;
+            return rt;
         }
 
         private static GameObject CreateModalPanel(
@@ -787,6 +1045,11 @@ namespace RainRunner.Editor
                 atlas = new SpriteAtlas();
                 AssetDatabase.CreateAsset(atlas, AtlasPath);
             }
+
+            SpriteAtlasPackingSettings packing = atlas.GetPackingSettings();
+            packing.enableRotation = false;
+            packing.enableTightPacking = false;
+            atlas.SetPackingSettings(packing);
 
             Object spritesFolder = AssetDatabase.LoadAssetAtPath<Object>("Assets/Sprites");
             if (spritesFolder != null)

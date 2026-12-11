@@ -35,6 +35,7 @@ MonoBehaviour:
   dryStretchStartY: -24
   dryStretchEndY: -56
   bridgeY: -64
+  oceanY: -96
   dryStretchDrainPerSecond: 16
   trickleDropletCount: 4
   minTrailWidth: 0.25
