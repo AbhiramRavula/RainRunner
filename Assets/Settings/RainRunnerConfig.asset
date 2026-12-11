@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dc84878f3efe1641a994fb591b8f01d, type: 3}
+  m_Name: RainRunnerConfig
+  m_EditorClassIdentifier: 
+  downhillSign: -1
+  cameraLookAheadY: -3.5
+  leafCameraLookAheadY: -0.5
+  leafMoveSpeed: 4.5
+  leafGravityPull: 0.65
+  leafCenter: {x: 0, y: 14}
+  leafBoundsHalfSize: {x: 2.3, y: 1.7}
+  dropletsToSpill: 3
+  leafDropletFlowBonus: 5
+  chuteDuration: 0.85
+  laneWidth: 2.2
+  laneSwitchSpeed: 14
+  forwardSpeed: 6.5
+  touchSwipeThresholdPx: 50
+  maxFlow: 100
+  startingFlow: 55
+  choiceRowY: -14
+  immediateWaterGain: 28
+  bankInletStore: 40
+  debrisDamage: 22
+  dryStretchStartY: -24
+  dryStretchEndY: -56
+  bridgeY: -64
+  dryStretchDrainPerSecond: 16
+  trickleDropletCount: 4
+  minTrailWidth: 0.25
+  maxTrailWidth: 1.45
+  leafCameraSize: 4.8
+  riverCameraSize: 7.5
+  cameraZoomSpeed: 4
+  shakeDuration: 0.18
+  shakeMagnitude: 0.22

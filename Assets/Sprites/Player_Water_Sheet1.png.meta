@@ -1,0 +1,490 @@
+fileFormatVersion: 2
+guid: 8969724cde221204b9e787b97cd2d9a8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 462625768377691140
+    second: Player_Water_Sheet1_0
+  - first:
+      213: 4837579161416619927
+    second: Player_Water_Sheet1_1
+  - first:
+      213: 2145754043070053597
+    second: Player_Water_Sheet1_2
+  - first:
+      213: -2106957549173350928
+    second: Player_Water_Sheet1_3
+  - first:
+      213: 2398901937056901013
+    second: Player_Water_Sheet1_4
+  - first:
+      213: 101544694255659622
+    second: Player_Water_Sheet1_5
+  - first:
+      213: 4587288407925542610
+    second: Player_Water_Sheet1_6
+  - first:
+      213: 7844818624543227087
+    second: Player_Water_Sheet1_7
+  - first:
+      213: -566690186535559475
+    second: Player_Water_Sheet1_8
+  - first:
+      213: -3267283246288248663
+    second: Player_Water_Sheet1_9
+  - first:
+      213: 5793349669632987307
+    second: Player_Water_Sheet1_10
+  - first:
+      213: -553044282615448266
+    second: Player_Water_Sheet1_11
+  - first:
+      213: 2076228214466814507
+    second: Player_Water_Sheet1_12
+  - first:
+      213: -92785038828441905
+    second: Player_Water_Sheet1_13
+  - first:
+      213: -4469884334431082368
+    second: Player_Water_Sheet1_14
+  - first:
+      213: 1548638323611429477
+    second: Player_Water_Sheet1_15
+  - first:
+      213: -4199073037994862276
+    second: Player_Water_Sheet1_16
+  - first:
+      213: -3915065518271912957
+    second: Player_Water_Sheet1_17
+  - first:
+      213: -1000064947370614221
+    second: Player_Water_Sheet1_18
+  - first:
+      213: -3308096396718684821
+    second: Player_Water_Sheet1_19
+  - first:
+      213: 8040441091972741818
+    second: Player_Water_Sheet1_20
+  - first:
+      213: 9198874027596009373
+    second: Player_Water_Sheet1_21
+  - first:
+      213: 4428096250997194351
+    second: Player_Water_Sheet1_22
+  - first:
+      213: 3902489902492706254
+    second: Player_Water_Sheet1_23
+  - first:
+      213: -8019894264904142492
+    second: Player_Water_Sheet1_24
+  - first:
+      213: -2860094235572986622
+    second: Player_Water_Sheet1_25
+  - first:
+      213: -8134681231261917209
+    second: Player_Water_Sheet1_26
+  - first:
+      213: 5186061116008446309
+    second: Player_Water_Sheet1_27
+  - first:
+      213: 7208890744510503562
+    second: Player_Water_Sheet1_28
+  - first:
+      213: 252563079065335923
+    second: Player_Water_Sheet1_29
+  - first:
+      213: -6239503849356239587
+    second: Player_Water_Sheet1_30
+  - first:
+      213: -7304333878682412471
+    second: Player_Water_Sheet1_31
+  - first:
+      213: 8413371100857773926
+    second: Player_Water_Sheet1_32
+  - first:
+      213: -6639554951006608828
+    second: Player_Water_Sheet1_33
+  - first:
+      213: -2678448386347260812
+    second: Player_Water_Sheet1_34
+  - first:
+      213: 5695261092355531937
+    second: Player_Water_Sheet1_35
+  - first:
+      213: -5007689171565461193
+    second: Player_Water_Sheet1_36
+  - first:
+      213: -5285726532257645936
+    second: Player_Water_Sheet1_37
+  - first:
+      213: 7994563928117426577
+    second: Player_Water_Sheet1_38
+  - first:
+      213: -566227661748181697
+    second: Player_Water_Sheet1_39
+  - first:
+      213: -3474263202734048768
+    second: Player_Water_Sheet1_40
+  - first:
+      213: 3092608820056988816
+    second: Player_Water_Sheet1_41
+  - first:
+      213: 8651735646312220104
+    second: Player_Water_Sheet1_42
+  - first:
+      213: 203333431451391937
+    second: Player_Water_Sheet1_43
+  - first:
+      213: 7304299982207746205
+    second: Player_Water_Sheet1_44
+  - first:
+      213: -3690722156313166031
+    second: Player_Water_Sheet1_45
+  - first:
+      213: -3208044852922441358
+    second: Player_Water_Sheet1_46
+  - first:
+      213: 8367569360846195373
+    second: Player_Water_Sheet1_47
+  - first:
+      213: 9051105960672895278
+    second: Player_Water_Sheet1_48
+  - first:
+      213: 8969836241269525091
+    second: Player_Water_Sheet1_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Player_Water_Sheet1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 444
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c281c6fa39b6600800000000000000
+      internalID: 462625768377691140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Water_Sheet1_1
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 444
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 797d111ed98822340800000000000000
+      internalID: 4837579161416619927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Water_Sheet1_2
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 444
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc7c88feef37cd10800000000000000
+      internalID: 2145754043070053597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Water_Sheet1_3
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 444
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fdd1bca54592c2e0800000000000000
+      internalID: -2106957549173350928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Water_Sheet1_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 597e5411a9c9a4120800000000000000
+      internalID: 2398901937056901013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Water_Sheet1_5
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 1
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66a2fe58c52c86100800000000000000
+      internalID: 101544694255659622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Water_Sheet1_6
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 1
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de4ba4a08259af30800000000000000
+      internalID: 4587288407925542610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Water_Sheet1_7
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 1
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc7443b9f46edc60800000000000000
+      internalID: 7844818624543227087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: eaaa5855fceb3684f9bb41f597187774
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Player_Water_Sheet1_0: 462625768377691140
+      Player_Water_Sheet1_1: 4837579161416619927
+      Player_Water_Sheet1_2: 2145754043070053597
+      Player_Water_Sheet1_3: -2106957549173350928
+      Player_Water_Sheet1_4: 2398901937056901013
+      Player_Water_Sheet1_5: 101544694255659622
+      Player_Water_Sheet1_6: 4587288407925542610
+      Player_Water_Sheet1_7: 7844818624543227087
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: 82356609ac051ad4a81c58ea9426f73c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1763426070441712481
+    second: Environment_Props_Sheet_0
+  - first:
+      213: -5999387429595391300
+    second: Environment_Props_Sheet_1
+  - first:
+      213: -7058645481190216302
+    second: Environment_Props_Sheet_2
+  - first:
+      213: -3965748440358252090
+    second: Environment_Props_Sheet_3
+  - first:
+      213: -5625626867273615539
+    second: Environment_Props_Sheet_4
+  - first:
+      213: 6549617303533636470
+    second: Environment_Props_Sheet_5
+  - first:
+      213: -1674578476371531797
+    second: Environment_Props_Sheet_6
+  - first:
+      213: -4576385869456043102
+    second: Environment_Props_Sheet_7
+  - first:
+      213: 4801862820033302139
+    second: Environment_Props_Sheet_8
+  - first:
+      213: -1213248604679372727
+    second: Environment_Props_Sheet_9
+  - first:
+      213: 8290356089375225250
+    second: Environment_Props_Sheet_10
+  - first:
+      213: 8715982597667554607
+    second: Environment_Props_Sheet_11
+  - first:
+      213: 2102682199197455898
+    second: Environment_Props_Sheet_12
+  - first:
+      213: -7467578017541625005
+    second: Environment_Props_Sheet_13
+  - first:
+      213: -3996536678558190860
+    second: Environment_Props_Sheet_14
+  - first:
+      213: -8354180502853560440
+    second: Environment_Props_Sheet_15
+  - first:
+      213: 4168191364489045034
+    second: Environment_Props_Sheet_16
+  - first:
+      213: -7633478067286635223
+    second: Environment_Props_Sheet_17
+  - first:
+      213: -672803205460711907
+    second: Environment_Props_Sheet_18
+  - first:
+      213: -2853944559684793308
+    second: Environment_Props_Sheet_19
+  - first:
+      213: 7531146171300427347
+    second: Environment_Props_Sheet_20
+  - first:
+      213: 4582428696655855848
+    second: Environment_Props_Sheet_21
+  - first:
+      213: -5735947558742856310
+    second: Environment_Props_Sheet_22
+  - first:
+      213: -8951403487849248512
+    second: Environment_Props_Sheet_23
+  - first:
+      213: 4981728336817318984
+    second: Environment_Props_Sheet_24
+  - first:
+      213: -8141449108590720846
+    second: Environment_Props_Sheet_25
+  - first:
+      213: 1471860395311514070
+    second: Environment_Props_Sheet_26
+  - first:
+      213: -8910301232730931604
+    second: Environment_Props_Sheet_27
+  - first:
+      213: -9210528046240956520
+    second: Environment_Props_Sheet_28
+  - first:
+      213: -6279741535732460861
+    second: Environment_Props_Sheet_29
+  - first:
+      213: -6957842050561124543
+    second: Environment_Props_Sheet_30
+  - first:
+      213: -2925652599177189723
+    second: Environment_Props_Sheet_31
+  - first:
+      213: -7432723602613718973
+    second: Environment_Props_Sheet_32
+  - first:
+      213: -1614421300951140941
+    second: Environment_Props_Sheet_33
+  - first:
+      213: -6216912128458659350
+    second: Environment_Props_Sheet_34
+  - first:
+      213: 2939121405002293656
+    second: Environment_Props_Sheet_35
+  - first:
+      213: 7506696582298268508
+    second: Environment_Props_Sheet_36
+  - first:
+      213: 3406754025489922608
+    second: Environment_Props_Sheet_37
+  - first:
+      213: 4243843133866434834
+    second: Environment_Props_Sheet_38
+  - first:
+      213: 6065762724314185813
+    second: Environment_Props_Sheet_39
+  - first:
+      213: 4014893790482884018
+    second: Environment_Props_Sheet_40
+  - first:
+      213: 9103802417757922873
+    second: Environment_Props_Sheet_41
+  - first:
+      213: 8938979089838822025
+    second: Environment_Props_Sheet_42
+  - first:
+      213: -8887173943059599495
+    second: Environment_Props_Sheet_43
+  - first:
+      213: -6799840434501630181
+    second: Environment_Props_Sheet_44
+  - first:
+      213: -417473365243872659
+    second: Environment_Props_Sheet_45
+  - first:
+      213: 6934126531037316331
+    second: Environment_Props_Sheet_46
+  - first:
+      213: 8404080946882005403
+    second: Environment_Props_Sheet_47
+  - first:
+      213: -2533795664386646269
+    second: Environment_Props_Sheet_48
+  - first:
+      213: -1347663549093100393
+    second: Environment_Props_Sheet_49
+  - first:
+      213: -5728835472962100977
+    second: Environment_Props_Sheet_50
+  - first:
+      213: -1569878323318132483
+    second: Environment_Props_Sheet_51
+  - first:
+      213: -4142209689508989509
+    second: Environment_Props_Sheet_52
+  - first:
+      213: 4382314229204929628
+    second: Environment_Props_Sheet_53
+  - first:
+      213: -2794751232308906249
+    second: Environment_Props_Sheet_54
+  - first:
+      213: 3137961450781295124
+    second: Environment_Props_Sheet_55
+  - first:
+      213: 8827592853107139314
+    second: Environment_Props_Sheet_56
+  - first:
+      213: -955789026116798770
+    second: Environment_Props_Sheet_57
+  - first:
+      213: -798161814746626500
+    second: Environment_Props_Sheet_58
+  - first:
+      213: -5467840316527795653
+    second: Environment_Props_Sheet_59
+  - first:
+      213: 268651811578465240
+    second: Environment_Props_Sheet_60
+  - first:
+      213: -5401844689685942991
+    second: Environment_Props_Sheet_61
+  - first:
+      213: 5723239318785692992
+    second: Environment_Props_Sheet_62
+  - first:
+      213: 6832268163014780128
+    second: Environment_Props_Sheet_63
+  - first:
+      213: 6603692953650562000
+    second: Environment_Props_Sheet_64
+  - first:
+      213: 3597974652207029553
+    second: Environment_Props_Sheet_65
+  - first:
+      213: 7415182099727509132
+    second: Environment_Props_Sheet_66
+  - first:
+      213: -6793296016064856865
+    second: Environment_Props_Sheet_67
+  - first:
+      213: -4640989323518397862
+    second: Environment_Props_Sheet_68
+  - first:
+      213: -6072457703863678332
+    second: Environment_Props_Sheet_69
+  - first:
+      213: 2585151981950429270
+    second: Environment_Props_Sheet_70
+  - first:
+      213: 8437628779054787087
+    second: Environment_Props_Sheet_71
+  - first:
+      213: -1986573847352398040
+    second: Environment_Props_Sheet_72
+  - first:
+      213: -563833452303274319
+    second: Environment_Props_Sheet_73
+  - first:
+      213: -5665003563614182321
+    second: Environment_Props_Sheet_74
+  - first:
+      213: 8938668612910194965
+    second: Environment_Props_Sheet_75
+  - first:
+      213: 2931930959906932434
+    second: Environment_Props_Sheet_76
+  - first:
+      213: -5448352289262432506
+    second: Environment_Props_Sheet_77
+  - first:
+      213: 3722713757875380958
+    second: Environment_Props_Sheet_78
+  - first:
+      213: -7988930309084096704
+    second: Environment_Props_Sheet_79
+  - first:
+      213: 6191893552359864308
+    second: Environment_Props_Sheet_80
+  - first:
+      213: 2508338819082726396
+    second: Environment_Props_Sheet_81
+  - first:
+      213: 8676197017163612036
+    second: Environment_Props_Sheet_82
+  - first:
+      213: 4097255310495872320
+    second: Environment_Props_Sheet_83
+  - first:
+      213: 4689916699678267027
+    second: Environment_Props_Sheet_84
+  - first:
+      213: -5866698408510701009
+    second: Environment_Props_Sheet_85
+  - first:
+      213: -1094617697698583561
+    second: Environment_Props_Sheet_86
+  - first:
+      213: 442269295300364580
+    second: Environment_Props_Sheet_87
+  - first:
+      213: 2900641609683611643
+    second: Environment_Props_Sheet_88
+  - first:
+      213: 8577578546286097518
+    second: Environment_Props_Sheet_89
+  - first:
+      213: -4463883107697848704
+    second: Environment_Props_Sheet_90
+  - first:
+      213: -2719045822560818297
+    second: Environment_Props_Sheet_91
+  - first:
+      213: 1701935102704830300
+    second: Environment_Props_Sheet_92
+  - first:
+      213: -8907837343672161674
+    second: Environment_Props_Sheet_93
+  - first:
+      213: 4061951982625668011
+    second: Environment_Props_Sheet_94
+  - first:
+      213: 6346396160573833781
+    second: Environment_Props_Sheet_95
+  - first:
+      213: -7399360041263286166
+    second: Environment_Props_Sheet_96
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Prop_StartingLeaf
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 449
+        height: 367
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94a8abf45d0787e0800000000000000
+      internalID: -1763426070441712481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Bridge
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 577
+        width: 595
+        height: 285
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbad50d3be4edbca0800000000000000
+      internalID: -5999387429595391300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_SeepInlet
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 566
+        width: 484
+        height: 310
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29dad3a4557aa0e90800000000000000
+      internalID: -7058645481190216302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_ReedsFlowers
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 421
+        height: 395
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c113ef0ec4d6f8c0800000000000000
+      internalID: -3965748440358252090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_BankBushes
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 126
+        width: 512
+        height: 336
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4733498b22cde1b0800000000000000
+      internalID: -5625626867273615539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_RiverPebbles
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 143
+        width: 434
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67bcfd77c3ae4ea50800000000000000
+      internalID: 6549617303533636470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4e6c440394fe2e34989b138f71be99c4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Prop_BankBushes: -5625626867273615539
+      Prop_Bridge: -5999387429595391300
+      Prop_ReedsFlowers: -3965748440358252090
+      Prop_RiverPebbles: 6549617303533636470
+      Prop_SeepInlet: -7058645481190216302
+      Prop_StartingLeaf: -1763426070441712481
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,496 @@
+fileFormatVersion: 2
+guid: 46dafa6be2dab6241b624b4123665701
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6711254257436128162
+    second: UI_Buttons_Icons_Sheet_0
+  - first:
+      213: -8322865697746806281
+    second: UI_Buttons_Icons_Sheet_1
+  - first:
+      213: 4933800036444582163
+    second: UI_Buttons_Icons_Sheet_2
+  - first:
+      213: -4170766484668749908
+    second: UI_Buttons_Icons_Sheet_3
+  - first:
+      213: -4136858723380515225
+    second: UI_Buttons_Icons_Sheet_4
+  - first:
+      213: -219465879368720549
+    second: UI_Buttons_Icons_Sheet_5
+  - first:
+      213: -7466848163878081970
+    second: UI_Buttons_Icons_Sheet_6
+  - first:
+      213: -7400393057658985641
+    second: UI_Buttons_Icons_Sheet_7
+  - first:
+      213: 6879850443103404310
+    second: UI_Buttons_Icons_Sheet_8
+  - first:
+      213: 1842727866768159939
+    second: UI_Buttons_Icons_Sheet_9
+  - first:
+      213: -1235705939518145736
+    second: UI_Buttons_Icons_Sheet_10
+  - first:
+      213: 3764384741809182980
+    second: UI_Buttons_Icons_Sheet_11
+  - first:
+      213: -1447149550869433280
+    second: UI_Buttons_Icons_Sheet_12
+  - first:
+      213: -1728363046271480492
+    second: UI_Buttons_Icons_Sheet_13
+  - first:
+      213: -1089971926449222201
+    second: UI_Buttons_Icons_Sheet_14
+  - first:
+      213: 7029014067996354364
+    second: UI_Buttons_Icons_Sheet_15
+  - first:
+      213: -6181913092466688446
+    second: UI_Buttons_Icons_Sheet_16
+  - first:
+      213: -7017614607009312918
+    second: UI_Buttons_Icons_Sheet_17
+  - first:
+      213: -1157911938034749599
+    second: UI_Buttons_Icons_Sheet_18
+  - first:
+      213: -9120291823107764894
+    second: UI_Buttons_Icons_Sheet_19
+  - first:
+      213: 8398895462108622121
+    second: UI_Buttons_Icons_Sheet_20
+  - first:
+      213: -405093040298512163
+    second: UI_Buttons_Icons_Sheet_21
+  - first:
+      213: 4311744297419549091
+    second: UI_Buttons_Icons_Sheet_22
+  - first:
+      213: -1085615734607884527
+    second: UI_Buttons_Icons_Sheet_23
+  - first:
+      213: -3342939145936312272
+    second: UI_Buttons_Icons_Sheet_24
+  - first:
+      213: 7373247466127721490
+    second: UI_Buttons_Icons_Sheet_25
+  - first:
+      213: -565467821684851115
+    second: UI_Buttons_Icons_Sheet_26
+  - first:
+      213: -8412242458255032338
+    second: UI_Buttons_Icons_Sheet_27
+  - first:
+      213: -1672937090864968911
+    second: UI_Buttons_Icons_Sheet_28
+  - first:
+      213: 4156341786260388089
+    second: UI_Buttons_Icons_Sheet_29
+  - first:
+      213: -7365598580852100488
+    second: UI_Buttons_Icons_Sheet_30
+  - first:
+      213: -7280480111420760290
+    second: UI_Buttons_Icons_Sheet_31
+  - first:
+      213: 37741758614509656
+    second: UI_Buttons_Icons_Sheet_32
+  - first:
+      213: 3792869501142897457
+    second: UI_Buttons_Icons_Sheet_33
+  - first:
+      213: 7553450946792248227
+    second: UI_Buttons_Icons_Sheet_34
+  - first:
+      213: -1402452565974315622
+    second: UI_Buttons_Icons_Sheet_35
+  - first:
+      213: 1515929043083071285
+    second: UI_Buttons_Icons_Sheet_36
+  - first:
+      213: 9101838046688199004
+    second: UI_Buttons_Icons_Sheet_37
+  - first:
+      213: -9211109363694630088
+    second: UI_Buttons_Icons_Sheet_38
+  - first:
+      213: 1054590187234662485
+    second: UI_Buttons_Icons_Sheet_39
+  - first:
+      213: -7720947403332103975
+    second: UI_Buttons_Icons_Sheet_40
+  - first:
+      213: 320184212962078185
+    second: UI_Buttons_Icons_Sheet_41
+  - first:
+      213: 6348571459732886274
+    second: UI_Buttons_Icons_Sheet_42
+  - first:
+      213: 435815207130988846
+    second: UI_Buttons_Icons_Sheet_43
+  - first:
+      213: 6533448054403543157
+    second: UI_Buttons_Icons_Sheet_44
+  - first:
+      213: 6053778545798359029
+    second: UI_Buttons_Icons_Sheet_45
+  - first:
+      213: -8277720225721246181
+    second: UI_Buttons_Icons_Sheet_46
+  - first:
+      213: -306439742866542400
+    second: UI_Buttons_Icons_Sheet_47
+  - first:
+      213: -7091550979910131856
+    second: UI_Buttons_Icons_Sheet_48
+  - first:
+      213: -6380920152340614790
+    second: UI_Buttons_Icons_Sheet_49
+  - first:
+      213: 5997686229147671873
+    second: UI_Buttons_Icons_Sheet_50
+  - first:
+      213: -1387285124485093634
+    second: UI_Buttons_Icons_Sheet_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_FlowBar_Frame
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 537
+        width: 463
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a3fecb703a232d50800000000000000
+      internalID: 6711254257436128162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_FlowBar_Fill
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 538
+        width: 430
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9948c8ebd3f7c80800000000000000
+      internalID: -8322865697746806281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Btn_Play
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 539
+        width: 430
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311b6152ef0687440800000000000000
+      internalID: 4933800036444582163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Btn_Retry
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 539
+        width: 430
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca7e638daf57e16c0800000000000000
+      internalID: -4170766484668749908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Icon_Pause
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76eadeab8ece696c0800000000000000
+      internalID: -4136858723380515225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Icon_Resume
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 1
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f98eb02fc44fcf0800000000000000
+      internalID: -219465879368720549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Icon_SoundOn
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 1
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ae440f72d606890800000000000000
+      internalID: -7466848163878081970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Icon_SoundOff
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 1
+        width: 443
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75328f719b58c4990800000000000000
+      internalID: -7400393057658985641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bf88d9d919da313449eddadbcfa9482e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      UI_Btn_Play: 4933800036444582163
+      UI_Btn_Retry: -4170766484668749908
+      UI_FlowBar_Fill: -8322865697746806281
+      UI_FlowBar_Frame: 6711254257436128162
+      UI_Icon_Pause: -4136858723380515225
+      UI_Icon_Resume: -219465879368720549
+      UI_Icon_SoundOff: -7400393057658985641
+      UI_Icon_SoundOn: -7466848163878081970
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

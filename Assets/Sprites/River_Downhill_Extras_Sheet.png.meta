@@ -1,0 +1,347 @@
+fileFormatVersion: 2
+guid: e2c8573a5c8011f469249117da75ba08
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6039702705190928857
+    second: River_Downhill_Extras_Sheet_0
+  - first:
+      213: 4526104247719146982
+    second: River_Downhill_Extras_Sheet_1
+  - first:
+      213: -825747588793325341
+    second: River_Downhill_Extras_Sheet_2
+  - first:
+      213: 433828713573442650
+    second: River_Downhill_Extras_Sheet_3
+  - first:
+      213: -5563174513741849368
+    second: River_Downhill_Extras_Sheet_4
+  - first:
+      213: -5902054744370257765
+    second: River_Downhill_Extras_Sheet_5
+  - first:
+      213: 4072150306877436054
+    second: River_Downhill_Extras_Sheet_6
+  - first:
+      213: -8230808478800130528
+    second: River_Downhill_Extras_Sheet_7
+  - first:
+      213: 2811099463482633417
+    second: River_Downhill_Extras_Sheet_8
+  - first:
+      213: 1954227621554059972
+    second: River_Downhill_Extras_Sheet_9
+  - first:
+      213: 4220495519054324503
+    second: River_Downhill_Extras_Sheet_10
+  - first:
+      213: -782224112662533460
+    second: River_Downhill_Extras_Sheet_11
+  - first:
+      213: -8557022923191293938
+    second: River_Downhill_Extras_Sheet_12
+  - first:
+      213: -2085757619620148393
+    second: River_Downhill_Extras_Sheet_13
+  - first:
+      213: 1478504024044642951
+    second: River_Downhill_Extras_Sheet_14
+  - first:
+      213: -7796676742001052438
+    second: River_Downhill_Extras_Sheet_15
+  - first:
+      213: -3396144299889484561
+    second: River_Downhill_Extras_Sheet_16
+  - first:
+      213: 5444485437400970226
+    second: River_Downhill_Extras_Sheet_17
+  - first:
+      213: 6146308973298848863
+    second: River_Downhill_Extras_Sheet_18
+  - first:
+      213: -3191370889168643713
+    second: River_Downhill_Extras_Sheet_19
+  - first:
+      213: -8730280620184382018
+    second: River_Downhill_Extras_Sheet_20
+  - first:
+      213: 4863217779681112734
+    second: River_Downhill_Extras_Sheet_21
+  - first:
+      213: -1605176670551587255
+    second: River_Downhill_Extras_Sheet_22
+  - first:
+      213: -82650765478486725
+    second: River_Downhill_Extras_Sheet_23
+  - first:
+      213: -1699423531945758209
+    second: River_Downhill_Extras_Sheet_24
+  - first:
+      213: -8651089652363896054
+    second: River_Downhill_Extras_Sheet_25
+  - first:
+      213: -9185338093303581396
+    second: River_Downhill_Extras_Sheet_26
+  - first:
+      213: 8687514446778040515
+    second: River_Downhill_Extras_Sheet_27
+  - first:
+      213: 2349152166409985135
+    second: River_Downhill_Extras_Sheet_28
+  - first:
+      213: 7410340357692923782
+    second: River_Downhill_Extras_Sheet_29
+  - first:
+      213: 8006020862282055701
+    second: River_Downhill_Extras_Sheet_30
+  - first:
+      213: -5551216146274383571
+    second: River_Downhill_Extras_Sheet_31
+  - first:
+      213: -2469135051929094324
+    second: River_Downhill_Extras_Sheet_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Prop_Ananthagiri_Source
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 512
+        width: 692
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ef02ca36aae2ca0800000000000000
+      internalID: -6039702705190928857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Tributary_Stream
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 512
+        width: 788
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e5bfad35d3ffce30800000000000000
+      internalID: 4526104247719146982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hazard_ErodedBank
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 768
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e8a6d761fa5a84f0800000000000000
+      internalID: -825747588793325341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_RestoredBank_Roots
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 0
+        width: 768
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54e8ed9ae4450600800000000000000
+      internalID: 433828713573442650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e311be0e3687ea048a29b7c82d076b63
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hazard_ErodedBank: -825747588793325341
+      Prop_Ananthagiri_Source: -6039702705190928857
+      Prop_RestoredBank_Roots: 433828713573442650
+      Prop_Tributary_Stream: 4526104247719146982
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

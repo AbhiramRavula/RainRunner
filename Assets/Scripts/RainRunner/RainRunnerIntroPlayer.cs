@@ -1,0 +1,149 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using UnityEngine.Video;
+
+namespace RainRunner
+{
+    /// <summary>
+    /// Plays the opening rainfall_intro.mp4 cutscene in a full-screen RawImage
+    /// with a Skip button and keyboard skip (Space/Enter/Esc).
+    /// </summary>
+    public class RainRunnerIntroPlayer : MonoBehaviour
+    {
+        [SerializeField] private GameObject introPanel;
+        [SerializeField] private RawImage videoSurface;
+        [SerializeField] private VideoPlayer videoPlayer;
+        [SerializeField] private Button skipButton;
+
+        private Action _onFinished;
+        private RenderTexture _rt;
+        private bool _playing;
+
+        private void Awake()
+        {
+            if (skipButton != null)
+            {
+                skipButton.onClick.AddListener(FinishIntro);
+            }
+        }
+
+        public void PlayIntro(Action onFinished)
+        {
+            _onFinished = onFinished;
+
+            if (videoPlayer == null || videoPlayer.clip == null)
+            {
+                FinishIntro();
+                return;
+            }
+
+            if (introPanel != null)
+            {
+                introPanel.SetActive(true);
+            }
+
+            videoPlayer.enabled = true;
+
+            if (_rt == null)
+            {
+                _rt = new RenderTexture(1280, 720, 0);
+                videoPlayer.renderMode = VideoRenderMode.RenderTexture;
+                videoPlayer.targetTexture = _rt;
+                if (videoSurface != null)
+                {
+                    videoSurface.texture = _rt;
+                }
+            }
+
+            _playing = true;
+            StopAllCoroutines();
+            StartCoroutine(PrepareAndPlayNextFrame());
+        }
+
+        private System.Collections.IEnumerator PrepareAndPlayNextFrame()
+        {
+            yield return null;
+
+            if (!_playing || videoPlayer == null)
+            {
+                yield break;
+            }
+
+            videoPlayer.enabled = true;
+            videoPlayer.loopPointReached -= OnVideoEnded;
+            videoPlayer.loopPointReached += OnVideoEnded;
+            videoPlayer.prepareCompleted -= OnVideoPrepared;
+            videoPlayer.prepareCompleted += OnVideoPrepared;
+            videoPlayer.Prepare();
+        }
+
+        private void OnVideoPrepared(VideoPlayer vp)
+        {
+            if (_playing && vp != null)
+            {
+                vp.Play();
+            }
+        }
+
+        private void Update()
+        {
+            if (!_playing)
+            {
+                return;
+            }
+
+            Keyboard kb = Keyboard.current;
+            bool skipKey = kb != null
+                ? (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)
+                : (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Escape));
+
+            if (skipKey)
+            {
+                FinishIntro();
+            }
+        }
+
+        private void OnVideoEnded(VideoPlayer vp)
+        {
+            FinishIntro();
+        }
+
+        public void FinishIntro()
+        {
+            if (!_playing && introPanel != null && !introPanel.activeSelf)
+            {
+                _onFinished?.Invoke();
+                _onFinished = null;
+                return;
+            }
+
+            _playing = false;
+            if (videoPlayer != null)
+            {
+                videoPlayer.loopPointReached -= OnVideoEnded;
+                videoPlayer.prepareCompleted -= OnVideoPrepared;
+                videoPlayer.Stop();
+            }
+
+            if (introPanel != null)
+            {
+                introPanel.SetActive(false);
+            }
+
+            Action cb = _onFinished;
+            _onFinished = null;
+            cb?.Invoke();
+        }
+
+        private void OnDestroy()
+        {
+            if (_rt != null)
+            {
+                _rt.Release();
+                Destroy(_rt);
+            }
+        }
+    }
+}

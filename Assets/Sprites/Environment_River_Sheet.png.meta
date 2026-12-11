@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 38f975c1a12259142902efcf1086ed46
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4347117308057214900
+    second: Environment_River_Sheet_0
+  - first:
+      213: 7852007069478446026
+    second: Environment_River_Sheet_1
+  - first:
+      213: 3077138441295992589
+    second: Environment_River_Sheet_2
+  - first:
+      213: 4431181207064935129
+    second: Environment_River_Sheet_3
+  - first:
+      213: 6048279183950766444
+    second: Environment_River_Sheet_4
+  - first:
+      213: 1897674063244199227
+    second: Environment_River_Sheet_5
+  - first:
+      213: -3449673196494782067
+    second: Environment_River_Sheet_6
+  - first:
+      213: 4826386003822438296
+    second: Environment_River_Sheet_7
+  - first:
+      213: 6310302366440472420
+    second: Environment_River_Sheet_8
+  - first:
+      213: -9219302141634717882
+    second: Environment_River_Sheet_9
+  - first:
+      213: 5407425883181682109
+    second: Environment_River_Sheet_10
+  - first:
+      213: 8590916715198278478
+    second: Environment_River_Sheet_11
+  - first:
+      213: -7703422963014254354
+    second: Environment_River_Sheet_12
+  - first:
+      213: 1620323572110048181
+    second: Environment_River_Sheet_13
+  - first:
+      213: 2176445649241422540
+    second: Environment_River_Sheet_14
+  - first:
+      213: -8989818409384362493
+    second: Environment_River_Sheet_15
+  - first:
+      213: -2840204269954898650
+    second: Environment_River_Sheet_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Environment_River_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 501
+        width: 655
+        height: 504
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bfd3bfd820145c30800000000000000
+      internalID: 4347117308057214900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 937
+        width: 19
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac36e16f3dee7fc60800000000000000
+      internalID: 7852007069478446026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 944
+        width: 23
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d079526eb1134ba20800000000000000
+      internalID: 3077138441295992589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 589
+        width: 789
+        height: 401
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dafd7694d7be7d30800000000000000
+      internalID: 4431181207064935129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 611
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6166c56fddcfe350800000000000000
+      internalID: 6048279183950766444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 573
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3584279184e55a10800000000000000
+      internalID: 1897674063244199227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 559
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d810eb3418c4020d0800000000000000
+      internalID: -3449673196494782067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 541
+        width: 31
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897e0cacf74caf240800000000000000
+      internalID: 4826386003822438296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 545
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46fbdf0a192b29750800000000000000
+      internalID: 6310302366440472420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 546
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6475dd25c857e0080800000000000000
+      internalID: -9219302141634717882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 543
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbd0c44e0390b0b40800000000000000
+      internalID: 5407425883181682109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 547
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4beb506c31193770800000000000000
+      internalID: 8590916715198278478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 529
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0c2fe21a1f71590800000000000000
+      internalID: -7703422963014254354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 63
+        width: 713
+        height: 473
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bbbfc834bb8c7610800000000000000
+      internalID: 1620323572110048181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 495
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccabaf369c9443e10800000000000000
+      internalID: 2176445649241422540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 477
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30eb06969cfbd3380800000000000000
+      internalID: -8989818409384362493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_River_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 77
+        width: 693
+        height: 417
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6256ac7b3419598d0800000000000000
+      internalID: -2840204269954898650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Environment_River_Sheet_0: 4347117308057214900
+      Environment_River_Sheet_1: 7852007069478446026
+      Environment_River_Sheet_10: 5407425883181682109
+      Environment_River_Sheet_11: 8590916715198278478
+      Environment_River_Sheet_12: -7703422963014254354
+      Environment_River_Sheet_13: 1620323572110048181
+      Environment_River_Sheet_14: 2176445649241422540
+      Environment_River_Sheet_15: -8989818409384362493
+      Environment_River_Sheet_16: -2840204269954898650
+      Environment_River_Sheet_2: 3077138441295992589
+      Environment_River_Sheet_3: 4431181207064935129
+      Environment_River_Sheet_4: 6048279183950766444
+      Environment_River_Sheet_5: 1897674063244199227
+      Environment_River_Sheet_6: -3449673196494782067
+      Environment_River_Sheet_7: 4826386003822438296
+      Environment_River_Sheet_8: 6310302366440472420
+      Environment_River_Sheet_9: -9219302141634717882
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

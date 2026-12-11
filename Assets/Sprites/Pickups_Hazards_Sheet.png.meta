@@ -1,0 +1,1352 @@
+fileFormatVersion: 2
+guid: e6f70ec7e9a623d43b9e853871bfb3f2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3243423746672226729
+    second: Pickups_Hazards_Sheet_0
+  - first:
+      213: 9177631078611663372
+    second: Pickups_Hazards_Sheet_1
+  - first:
+      213: 3494179528362735475
+    second: Pickups_Hazards_Sheet_2
+  - first:
+      213: -5132154583167641659
+    second: Pickups_Hazards_Sheet_3
+  - first:
+      213: 563955640463429085
+    second: Pickups_Hazards_Sheet_4
+  - first:
+      213: -7274355284137284532
+    second: Pickups_Hazards_Sheet_5
+  - first:
+      213: 4007812867076247027
+    second: Pickups_Hazards_Sheet_6
+  - first:
+      213: -4264210321088602980
+    second: Pickups_Hazards_Sheet_7
+  - first:
+      213: 970276740103200087
+    second: Pickups_Hazards_Sheet_8
+  - first:
+      213: -8515360139014167650
+    second: Pickups_Hazards_Sheet_9
+  - first:
+      213: 4414502949842339459
+    second: Pickups_Hazards_Sheet_10
+  - first:
+      213: -5214162056075412358
+    second: Pickups_Hazards_Sheet_11
+  - first:
+      213: -7269858286087901115
+    second: Pickups_Hazards_Sheet_12
+  - first:
+      213: 6265747250937853829
+    second: Pickups_Hazards_Sheet_13
+  - first:
+      213: -3820613101564833186
+    second: Pickups_Hazards_Sheet_14
+  - first:
+      213: 2443464936776720476
+    second: Pickups_Hazards_Sheet_15
+  - first:
+      213: 6296286611380962877
+    second: Pickups_Hazards_Sheet_16
+  - first:
+      213: 9125415652042215092
+    second: Pickups_Hazards_Sheet_17
+  - first:
+      213: -6139863218079065687
+    second: Pickups_Hazards_Sheet_18
+  - first:
+      213: 2546756237282638409
+    second: Pickups_Hazards_Sheet_19
+  - first:
+      213: -8557360829188113202
+    second: Pickups_Hazards_Sheet_20
+  - first:
+      213: 427659733367679319
+    second: Pickups_Hazards_Sheet_21
+  - first:
+      213: -3596557589285032042
+    second: Pickups_Hazards_Sheet_22
+  - first:
+      213: 4073353831844462369
+    second: Pickups_Hazards_Sheet_23
+  - first:
+      213: -6515770100457970475
+    second: Pickups_Hazards_Sheet_24
+  - first:
+      213: -2005004568727399434
+    second: Pickups_Hazards_Sheet_25
+  - first:
+      213: 6851952879665490155
+    second: Pickups_Hazards_Sheet_26
+  - first:
+      213: -7867266841716325169
+    second: Pickups_Hazards_Sheet_27
+  - first:
+      213: -3075338004336717103
+    second: Pickups_Hazards_Sheet_28
+  - first:
+      213: 6709367221367975622
+    second: Pickups_Hazards_Sheet_29
+  - first:
+      213: 5963973888102625081
+    second: Pickups_Hazards_Sheet_30
+  - first:
+      213: -8267726260320517349
+    second: Pickups_Hazards_Sheet_31
+  - first:
+      213: 1303359398171922992
+    second: Pickups_Hazards_Sheet_32
+  - first:
+      213: 1825097903470910529
+    second: Pickups_Hazards_Sheet_33
+  - first:
+      213: -5328337527664904624
+    second: Pickups_Hazards_Sheet_34
+  - first:
+      213: 8661612007778572576
+    second: Pickups_Hazards_Sheet_35
+  - first:
+      213: -5537133043128585523
+    second: Pickups_Hazards_Sheet_36
+  - first:
+      213: 5543061109568315807
+    second: Pickups_Hazards_Sheet_37
+  - first:
+      213: 6650968012694511934
+    second: Pickups_Hazards_Sheet_38
+  - first:
+      213: 8725430592395132419
+    second: Pickups_Hazards_Sheet_39
+  - first:
+      213: 7434613018771090770
+    second: Pickups_Hazards_Sheet_40
+  - first:
+      213: 5517680568404335926
+    second: Pickups_Hazards_Sheet_41
+  - first:
+      213: -3876948523671959483
+    second: Pickups_Hazards_Sheet_42
+  - first:
+      213: -5085979150657837689
+    second: Pickups_Hazards_Sheet_43
+  - first:
+      213: 4900075427281151158
+    second: Pickups_Hazards_Sheet_44
+  - first:
+      213: 847802086549153838
+    second: Pickups_Hazards_Sheet_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1513
+        height: 718
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1f67496b4f20d20800000000000000
+      internalID: 3243423746672226729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 677
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0abb3047de7d5f70800000000000000
+      internalID: 9177631078611663372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 675
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377b081a4c1dd7030800000000000000
+      internalID: 3494179528362735475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 683
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c756e1199ce6c8b0800000000000000
+      internalID: -5132154583167641659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 608
+        width: 122
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd86e2caa293d700800000000000000
+      internalID: 563955640463429085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 574
+        width: 190
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ce207096c4c0b90800000000000000
+      internalID: -7274355284137284532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 618
+        width: 107
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fdc15c719c9e9730800000000000000
+      internalID: 4007812867076247027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 1908
+        y: 570
+        width: 249
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c95f34e4b72d4c0800000000000000
+      internalID: -4264210321088602980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 651
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ddcabed8d177d00800000000000000
+      internalID: 970276740103200087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 615
+        width: 20
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e932a83e11d53d980800000000000000
+      internalID: -8515360139014167650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 636
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38644493b07734d30800000000000000
+      internalID: 4414502949842339459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 594
+        width: 35
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7cfd4e5c3393a7b0800000000000000
+      internalID: -5214162056075412358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 622
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 540fc4af7664c1b90800000000000000
+      internalID: -7269858286087901115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 618
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 587f7886de764f650800000000000000
+      internalID: 6265747250937853829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 618
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52560960a47afac0800000000000000
+      internalID: -3820613101564833186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 618
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c50e2b9f96ee8e120800000000000000
+      internalID: 2443464936776720476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 618
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36096b5057e06750800000000000000
+      internalID: 6296286611380962877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 622
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4be04cfdf2df3ae70800000000000000
+      internalID: 9125415652042215092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 610
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a919ecfee2dacaa0800000000000000
+      internalID: -6139863218079065687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 598
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94afdb4fd45e75320800000000000000
+      internalID: 2546756237282638409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 612
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc76692aa52e3980800000000000000
+      internalID: -8557360829188113202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 596
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7596e1cf24a5fe500800000000000000
+      internalID: 427659733367679319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 613
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f2e6c8de5761ec0800000000000000
+      internalID: -3596557589285032042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 2051
+        y: 590
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12fb09f7ab5778830800000000000000
+      internalID: 4073353831844462369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1546
+        y: 578
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4671c9d955395a0800000000000000
+      internalID: -6515770100457970475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 57
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3d7fbb7facc24e0800000000000000
+      internalID: -2005004568727399434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 62
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be82d2247d6071f50800000000000000
+      internalID: 6851952879665490155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 69
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc40a427d7ad1d290800000000000000
+      internalID: -7867266841716325169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d2504ff0643255d0800000000000000
+      internalID: -3075338004336717103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 35
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cea949a0f57c1d50800000000000000
+      internalID: 6709367221367975622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 14
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93fef0a17aa44c250800000000000000
+      internalID: 5963973888102625081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 29
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b134d6145c2234d80800000000000000
+      internalID: -8267726260320517349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 31
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03254b69776761210800000000000000
+      internalID: 1303359398171922992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 33
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14c91b89fdc045910800000000000000
+      internalID: 1825097903470910529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 80
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0567624df31fd06b0800000000000000
+      internalID: -5328337527664904624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_35
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 71
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02956e9da3a343870800000000000000
+      internalID: 8661612007778572576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_36
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 45
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc23e3295d62823b0800000000000000
+      internalID: -5537133043128585523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_37
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 90
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f912a14f5b8ecec40800000000000000
+      internalID: 5543061109568315807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_38
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 25
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3164215b2cfc4c50800000000000000
+      internalID: 6650968012694511934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_39
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 63
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30eb90cf4e4f61970800000000000000
+      internalID: 8725430592395132419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d685a762d0d2760800000000000000
+      internalID: 7434613018771090770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 17
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63dd0d73e3db29c40800000000000000
+      internalID: 5517680568404335926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_42
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 25
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 548ce02dbdf423ac0800000000000000
+      internalID: -3876948523671959483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_43
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 17
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7852ffdb8e8fa69b0800000000000000
+      internalID: -5085979150657837689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_44
+      rect:
+        serializedVersion: 2
+        x: 1505
+        y: 25
+        width: 654
+        height: 548
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4a6bfa3a0900440800000000000000
+      internalID: 4900075427281151158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pickups_Hazards_Sheet_45
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 90
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28e890818ff3cb00800000000000000
+      internalID: 847802086549153838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pickups_Hazards_Sheet_0: 3243423746672226729
+      Pickups_Hazards_Sheet_1: 9177631078611663372
+      Pickups_Hazards_Sheet_10: 4414502949842339459
+      Pickups_Hazards_Sheet_11: -5214162056075412358
+      Pickups_Hazards_Sheet_12: -7269858286087901115
+      Pickups_Hazards_Sheet_13: 6265747250937853829
+      Pickups_Hazards_Sheet_14: -3820613101564833186
+      Pickups_Hazards_Sheet_15: 2443464936776720476
+      Pickups_Hazards_Sheet_16: 6296286611380962877
+      Pickups_Hazards_Sheet_17: 9125415652042215092
+      Pickups_Hazards_Sheet_18: -6139863218079065687
+      Pickups_Hazards_Sheet_19: 2546756237282638409
+      Pickups_Hazards_Sheet_2: 3494179528362735475
+      Pickups_Hazards_Sheet_20: -8557360829188113202
+      Pickups_Hazards_Sheet_21: 427659733367679319
+      Pickups_Hazards_Sheet_22: -3596557589285032042
+      Pickups_Hazards_Sheet_23: 4073353831844462369
+      Pickups_Hazards_Sheet_24: -6515770100457970475
+      Pickups_Hazards_Sheet_25: -2005004568727399434
+      Pickups_Hazards_Sheet_26: 6851952879665490155
+      Pickups_Hazards_Sheet_27: -7867266841716325169
+      Pickups_Hazards_Sheet_28: -3075338004336717103
+      Pickups_Hazards_Sheet_29: 6709367221367975622
+      Pickups_Hazards_Sheet_3: -5132154583167641659
+      Pickups_Hazards_Sheet_30: 5963973888102625081
+      Pickups_Hazards_Sheet_31: -8267726260320517349
+      Pickups_Hazards_Sheet_32: 1303359398171922992
+      Pickups_Hazards_Sheet_33: 1825097903470910529
+      Pickups_Hazards_Sheet_34: -5328337527664904624
+      Pickups_Hazards_Sheet_35: 8661612007778572576
+      Pickups_Hazards_Sheet_36: -5537133043128585523
+      Pickups_Hazards_Sheet_37: 5543061109568315807
+      Pickups_Hazards_Sheet_38: 6650968012694511934
+      Pickups_Hazards_Sheet_39: 8725430592395132419
+      Pickups_Hazards_Sheet_4: 563955640463429085
+      Pickups_Hazards_Sheet_40: 7434613018771090770
+      Pickups_Hazards_Sheet_41: 5517680568404335926
+      Pickups_Hazards_Sheet_42: -3876948523671959483
+      Pickups_Hazards_Sheet_43: -5085979150657837689
+      Pickups_Hazards_Sheet_44: 4900075427281151158
+      Pickups_Hazards_Sheet_45: 847802086549153838
+      Pickups_Hazards_Sheet_5: -7274355284137284532
+      Pickups_Hazards_Sheet_6: 4007812867076247027
+      Pickups_Hazards_Sheet_7: -4264210321088602980
+      Pickups_Hazards_Sheet_8: 970276740103200087
+      Pickups_Hazards_Sheet_9: -8515360139014167650
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
