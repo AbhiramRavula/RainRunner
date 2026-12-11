@@ -37,12 +37,18 @@ namespace RainRunner.Editor
             config.cameraLookAheadY = -3.5f;
             config.leafCameraLookAheadY = -0.5f;
             config.leafCenter = new Vector2(0f, 14f);
+            config.forwardSpeed = 7.0f;
             config.startingFlow = 55f;
-            config.choiceRowY = -14f;
-            config.dryStretchStartY = -24f;
-            config.dryStretchEndY = -56f;
-            config.bridgeY = -64f;
-            config.oceanY = -96f;
+            config.choiceRowY = -80f;
+            config.immediateWaterGain = 28f;
+            config.bankInletStore = 45f;
+            config.debrisDamage = 20f;
+            config.dryStretchStartY = -165f;
+            config.dryStretchEndY = -215f;
+            config.bridgeY = -225f;
+            config.oceanY = -320f;
+            config.dryStretchDrainPerSecond = 11f;
+            config.trickleDropletCount = 5;
             EditorUtility.SetDirty(config);
 
             CreateSpriteAtlas();
@@ -68,9 +74,6 @@ namespace RainRunner.Editor
             UniversalAdditionalCameraData camData = camGo.AddComponent<UniversalAdditionalCameraData>();
             camData.renderPostProcessing = true;
             RainRunnerCamera runnerCam = camGo.AddComponent<RainRunnerCamera>();
-
-            // Falling rain streaks attached to camera so gravity is visible from top to bottom
-            CreateFallingRainParticles(camGo.transform);
 
             // Global 2D Light + URP Bloom Volume
             GameObject lightGo = new GameObject("Global Light 2D");
@@ -100,7 +103,7 @@ namespace RainRunner.Editor
             CreatePickup("LeafDroplet_3", leafZone.transform, miniDrop,
                 new Vector3(0.15f, config.leafCenter.y - 0.5f, -0.2f), 0.7f, Color.white, RiverPickup.PickupKind.LeafDroplet, config.leafDropletFlowBonus);
 
-            // Continuous 3-Lane River
+            // Continuous 3-Lane River (320-unit 6-zone journey down to Bay of Bengal)
             GameObject river = new GameObject("RiverChannel");
             river.transform.SetParent(world.transform, false);
 
@@ -111,54 +114,75 @@ namespace RainRunner.Editor
             Sprite reeds = GetSprite(sprites, "Prop_ReedsFlowers");
             Sprite bushes = GetSprite(sprites, "Prop_BankBushes");
             Sprite pebbles = GetSprite(sprites, "Prop_RiverPebbles");
-
-            // Outer grassy riverbanks filling left & right screen edges down past Ocean
             Sprite dashSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Greybox/Square.png");
-            CreateBox("LeftBankGround", river.transform, dashSprite,
-                new Vector3(-11.3f, -52f, 0.05f), new Vector3(16f, 140f, 1f),
-                new Color(0.19f, 0.33f, 0.17f, 1f), -1);
-            CreateBox("RightBankGround", river.transform, dashSprite,
-                new Vector3(11.3f, -52f, 0.05f), new Vector3(16f, 140f, 1f),
-                new Color(0.19f, 0.33f, 0.17f, 1f), -1);
 
-            // Tile wet river and bank walls from y = +8 (uphill) down to y = -108 (Bay of Bengal)
+            // 6 Zone Bank Ground Strips (changing background colors as player descends)
+            BuildZoneBankStrips(river.transform, dashSprite);
+
+            // Tile wet river and zone-specific bank walls from y = +8 (uphill) down to y = -332 (Bay of Bengal)
+            Sprite edgeForest = GetSprite(sprites, "BankEdge_Forest");
+            Sprite edgeVillage = GetSprite(sprites, "BankEdge_Village");
+            Sprite edgeTown = GetSprite(sprites, "BankEdge_Town");
+            Sprite edgeHills = GetSprite(sprites, "BankEdge_Hills");
+            Sprite edgeCoast = GetSprite(sprites, "BankEdge_Coast");
+
             float tileStep = 5.0f;
-            for (float y = 8f; y >= -108f; y -= tileStep)
+            for (float y = 8f; y >= -332f; y -= tileStep)
             {
                 CreateWorldSprite($"RiverWet_{y:F0}", river.transform, wetTile,
                     new Vector3(0f, y, 0f), 6.8f, Color.white, 0);
 
-                GameObject bL = CreateWorldSprite($"BankL_{y:F0}", river.transform, bankL,
-                    new Vector3(-4.1f, y, -0.05f), 5.2f, Color.white, 2);
-                bL.transform.rotation = Quaternion.Euler(0f, 0f, -90f);
+                bool isCity = y <= -160f && y > -225f;
+                if (isCity)
+                {
+                    GameObject bL = CreateWorldSprite($"BankL_{y:F0}", river.transform, bankL,
+                        new Vector3(-4.1f, y, -0.05f), 5.2f, Color.white, 2);
+                    bL.transform.rotation = Quaternion.Euler(0f, 0f, -90f);
 
-                GameObject bR = CreateWorldSprite($"BankR_{y:F0}", river.transform, bankR,
-                    new Vector3(4.1f, y, -0.05f), 5.2f, Color.white, 2);
-                bR.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+                    GameObject bR = CreateWorldSprite($"BankR_{y:F0}", river.transform, bankR,
+                        new Vector3(4.1f, y, -0.05f), 5.2f, Color.white, 2);
+                    bR.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+                }
+                else
+                {
+                    Sprite zoneEdge = y > -50f ? edgeForest
+                        : (y > -105f ? edgeVillage
+                        : (y > -160f ? edgeTown
+                        : (y > -280f ? edgeHills : edgeCoast)));
+
+                    CreateWorldSprite($"BankL_{y:F0}", river.transform, zoneEdge,
+                        new Vector3(-4.2f, y, -0.05f), 5.2f, Color.white, 2);
+
+                    GameObject bR = CreateWorldSprite($"BankR_{y:F0}", river.transform, zoneEdge,
+                        new Vector3(4.2f, y, -0.05f), 5.2f, Color.white, 2);
+                    bR.GetComponent<SpriteRenderer>().flipX = true;
+                }
             }
 
-            // Tile Dry Stretch over river from y = -24 down to -56
-            for (float y = -26.5f; y >= -53.5f; y -= 5.0f)
+            // Tile Dry Stretch over river from y = -165 down to -215
+            for (float y = -167.5f; y >= -212.5f; y -= 5.0f)
             {
                 CreateWorldSprite($"RiverDry_{y:F0}", river.transform, dryTile,
                     new Vector3(0f, y, -0.01f), 6.7f, Color.white, 1);
             }
 
-            // Decorative bank reeds, bushes, and riverbed pebbles
-            for (float y = 2f; y >= -76f; y -= 9f)
+            // Decorative bank reeds, bushes, riverbed pebbles, and zone-specific side scenery
+            for (float y = 2f; y >= -312f; y -= 12f)
             {
                 CreateWorldSprite($"ReedsL_{y:F0}", river.transform, reeds,
                     new Vector3(-3.65f, y, -0.1f), 1.6f, Color.white, 3);
                 CreateWorldSprite($"BushesR_{y:F0}", river.transform, bushes,
-                    new Vector3(3.7f, y - 3.5f, -0.1f), 1.7f, Color.white, 3);
+                    new Vector3(3.7f, y - 4f, -0.1f), 1.7f, Color.white, 3);
                 CreateWorldSprite($"Pebbles_{y:F0}", river.transform, pebbles,
-                    new Vector3((Mathf.Abs(y) % 18f < 9f ? -1.4f : 1.5f), y - 1.5f, -0.02f), 1.1f, new Color(1f, 1f, 1f, 0.85f), 2);
+                    new Vector3((Mathf.Abs(y) % 24f < 12f ? -1.4f : 1.5f), y - 2f, -0.02f), 1.1f, new Color(1f, 1f, 1f, 0.85f), 2);
             }
+
+            PlaceZoneSideScenery(river.transform, sprites);
 
             // Dashed lane dividers down past Krishna to Ocean
             GameObject dividers = new GameObject("DashedLaneDividers");
             dividers.transform.SetParent(river.transform, false);
-            for (float y = 6f; y >= -98f; y -= 2.6f)
+            for (float y = 6f; y >= -316f; y -= 2.6f)
             {
                 CreateBox($"DashL_{y:F0}", dividers.transform, dashSprite,
                     new Vector3(-1.1f, y, -0.02f), new Vector3(0.08f, 1.3f, 1f),
@@ -172,67 +196,81 @@ namespace RainRunner.Editor
             CreateWorldSprite("AnanthagiriSource", river.transform, GetSprite(sprites, "Prop_Ananthagiri_Source"),
                 new Vector3(0f, 4.5f, -0.08f), 6.8f, Color.white, 3);
 
-            // Visible right-bank seep inlet prop entering the dry stretch
+            // Restored bank roots & visible right-bank seep inlet entering Dry Stretch
+            CreateWorldSprite("RestoredBankRoots", river.transform, GetSprite(sprites, "Prop_RestoredBank_Roots"),
+                new Vector3(3.7f, config.choiceRowY, -0.08f), 2.8f, Color.white, 3);
             CreateWorldSprite("RightBankSeepChannel", river.transform, GetSprite(sprites, "Prop_SeepInlet"),
-                new Vector3(3.15f, -29f, -0.08f), 2.4f, Color.white, 3);
+                new Vector3(3.15f, -170f, -0.08f), 2.4f, Color.white, 3);
 
             // Village crop field edge prop on left bank
             CreateWorldSprite("VillageCropField", river.transform, GetSprite(sprites, "Prop_CropFieldEdge"),
-                new Vector3(-3.8f, -8f, -0.08f), 2.4f, Color.white, 3);
+                new Vector3(-3.8f, -62f, -0.08f), 2.6f, Color.white, 3);
 
-            // Hazards & Choice Row along the downhill Musi journey
+            // Hazards & Pickups across all 6 zones
             GameObject choiceRow = new GameObject("ChoiceRow");
             choiceRow.transform.SetParent(river.transform, false);
 
-            // 1. Villages / Farmland: Fertilizer & pesticide runoff
+            // Zone 1: Ananthagiri Forest (y = 0 to -50)
+            CreatePickup("ForestWater_1", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
+                new Vector3(-config.laneWidth, -18f, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, 20f);
+            CreatePickup("ForestDebris_1", choiceRow.transform, GetSprite(sprites, "Hazard_LogDebris"),
+                new Vector3(0f, -18f, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreateWorldSprite("ForestTributary", river.transform, GetSprite(sprites, "Prop_Tributary_Stream"),
+                new Vector3(-3.2f, -36f, -0.06f), 4.0f, Color.white, 3);
+            CreatePickup("ForestWater_2", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
+                new Vector3(0f, -36f, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, 18f);
+
+            // Zone 2: Rural Villages & Farmland (y = -50 to -105)
             CreatePickup("FarmRunoff_Left", choiceRow.transform, GetSprite(sprites, "Hazard_FarmRunoff"),
-                new Vector3(-config.laneWidth, -8f, -0.2f), 1.75f, Color.white,
-                RiverPickup.PickupKind.DebrisHazard, 18f);
+                new Vector3(-config.laneWidth, -62f, -0.2f), 1.75f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
 
-            // 2. Choice Row at Y = -14
             CreatePickup("ImmediateWater_Left", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
-                new Vector3(-config.laneWidth, config.choiceRowY, -0.2f), 1.6f, Color.white,
-                RiverPickup.PickupKind.ImmediateWater, config.immediateWaterGain);
-
-            CreatePickup("DebrisHazard_Center", choiceRow.transform, GetSprite(sprites, "Hazard_LogDebris"),
-                new Vector3(0f, config.choiceRowY, -0.2f), 1.85f, Color.white,
-                RiverPickup.PickupKind.DebrisHazard, config.debrisDamage);
-
+                new Vector3(-config.laneWidth, config.choiceRowY, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, config.immediateWaterGain);
+            CreatePickup("ErodedBank_Center", choiceRow.transform, GetSprite(sprites, "Hazard_ErodedBank"),
+                new Vector3(0f, config.choiceRowY, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, config.debrisDamage);
             CreatePickup("BankInlet_Right", choiceRow.transform, GetSprite(sprites, "Pickup_BankInlet"),
-                new Vector3(config.laneWidth, config.choiceRowY, -0.2f), 1.6f, Color.white,
-                RiverPickup.PickupKind.BankInlet, config.bankInletStore);
+                new Vector3(config.laneWidth, config.choiceRowY, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.BankInlet, config.bankInletStore);
 
-            // 3. Town / Peri-Urban: Open sewage, municipal waste, and boulder
+            CreatePickup("VillageBoulder_Left", choiceRow.transform, GetSprite(sprites, "Hazard_Boulder"),
+                new Vector3(-config.laneWidth, -96f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
+
+            // Zone 3: Growing Towns (y = -105 to -160)
             CreatePickup("SewageDrain_Left", choiceRow.transform, GetSprite(sprites, "Hazard_SewageDrain"),
-                new Vector3(-config.laneWidth, -22f, -0.2f), 1.8f, Color.white,
-                RiverPickup.PickupKind.DebrisHazard, 22f);
-
+                new Vector3(-config.laneWidth, -118f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
+            CreatePickup("TownWater_Right", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
+                new Vector3(config.laneWidth, -118f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 15f);
             CreatePickup("MunicipalWaste_Center", choiceRow.transform, GetSprite(sprites, "Hazard_MunicipalWaste"),
-                new Vector3(0f, -34f, -0.2f), 1.8f, Color.white,
-                RiverPickup.PickupKind.DebrisHazard, 20f);
+                new Vector3(0f, -138f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
+            CreatePickup("TownSiltBar_Left", choiceRow.transform, GetSprite(sprites, "Hazard_SiltBar"),
+                new Vector3(-config.laneWidth, -152f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
 
-            CreatePickup("BoulderHazard_Left", choiceRow.transform, GetSprite(sprites, "Hazard_Boulder"),
-                new Vector3(-config.laneWidth, -40f, -0.2f), 1.55f, Color.white,
-                RiverPickup.PickupKind.DebrisHazard, config.debrisDamage);
-
-            // 4. Industrial / City: Toxic waste & land encroachment before the bridge
+            // Zone 4: Hyderabad City & Dry Stretch (y = -165 to -215; Right lane stays clear for trickle!)
             CreatePickup("IndustrialToxic_Center", choiceRow.transform, GetSprite(sprites, "Hazard_IndustrialToxic"),
-                new Vector3(0f, -48f, -0.2f), 1.85f, Color.white,
-                RiverPickup.PickupKind.DebrisHazard, 30f);
-
+                new Vector3(0f, -178f, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, 28f);
             CreatePickup("LandEncroachment_Left", choiceRow.transform, GetSprite(sprites, "Hazard_LandEncroachment"),
-                new Vector3(-config.laneWidth, -58f, -0.2f), 1.85f, Color.white,
-                RiverPickup.PickupKind.DebrisHazard, 25f);
+                new Vector3(-config.laneWidth, -196f, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, 22f);
+            CreatePickup("CityWater_Center", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
+                new Vector3(0f, -208f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 15f);
 
-            // Bridge at Y = -64 (sortingOrder 8 > player 6; run continues past bridge!)
+            // Bridge at Y = -225 (run continues downstream!)
             CreateWorldSprite("Bridge", river.transform, GetSprite(sprites, "Prop_Bridge"),
                 new Vector3(0f, config.bridgeY, -0.6f), 10.4f, Color.white, 8);
 
-            // Krishna Tributary joining downstream of Bridge (y = -76)
+            // Zone 5: Downstream Villages & Eastern Ghats (y = -225 to -280)
             CreateWorldSprite("KrishnaTributary", river.transform, GetSprite(sprites, "Prop_Tributary_Stream"),
-                new Vector3(-3.2f, -76f, -0.06f), 4.2f, Color.white, 3);
+                new Vector3(-3.2f, -242f, -0.06f), 4.2f, Color.white, 3);
+            CreatePickup("KrishnaWater_Left", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
+                new Vector3(-config.laneWidth, -242f, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, 20f);
+            CreatePickup("GhatsEroded_Center", choiceRow.transform, GetSprite(sprites, "Hazard_ErodedBank"),
+                new Vector3(0f, -258f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreatePickup("GhatsBoulder_Right", choiceRow.transform, GetSprite(sprites, "Hazard_Boulder"),
+                new Vector3(config.laneWidth, -258f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreatePickup("GhatsWater_Right", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
+                new Vector3(config.laneWidth, -272f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 15f);
 
-            // Bay of Bengal Coast / Ocean Finish at Y = -96
+            // Zone 6: Bay of Bengal Coast (y = -280 to -320)
+            CreatePickup("CoastSiltBar_Left", choiceRow.transform, GetSprite(sprites, "Hazard_SiltBar"),
+                new Vector3(-config.laneWidth, -295f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 15f);
             CreateWorldSprite("BayOfBengalDelta", river.transform, GetSprite(sprites, "Prop_Coast_Delta"),
                 new Vector3(0f, config.oceanY - 4f, -0.03f), 18f, Color.white, 3);
 
@@ -328,6 +366,8 @@ namespace RainRunner.Editor
             // Game Manager
             GameObject gmGo = new GameObject("GameManager");
             RainRunnerGameManager gm = gmGo.AddComponent<RainRunnerGameManager>();
+            SeasonAtmosphereController seasonCtrl = gmGo.AddComponent<SeasonAtmosphereController>();
+            seasonCtrl.Configure(playerGo.transform, light2D);
             SerializedObject gmSo = new SerializedObject(gm);
             gmSo.FindProperty("config").objectReferenceValue = config;
             gmSo.FindProperty("player").objectReferenceValue = controller;
@@ -369,6 +409,54 @@ namespace RainRunner.Editor
             SetMainSceneFirstInBuild(ScenePath);
             AssetDatabase.SaveAssets();
             Debug.Log($"RainRunnerMain Phase 2 & 3 wired and saved to {ScenePath}");
+        }
+
+        private static void BuildZoneBankStrips(Transform parent, Sprite squareSprite)
+        {
+            var zones = new (string name, float startY, float endY, Color color)[]
+            {
+                ("Zone1_Forest", 12f, -50f, new Color(0.14f, 0.30f, 0.14f, 1f)),
+                ("Zone2_Villages", -50f, -105f, new Color(0.28f, 0.36f, 0.16f, 1f)),
+                ("Zone3_Towns", -105f, -160f, new Color(0.34f, 0.32f, 0.25f, 1f)),
+                ("Zone4_Hyderabad", -160f, -225f, new Color(0.36f, 0.34f, 0.32f, 1f)),
+                ("Zone5_HillsVillages", -225f, -280f, new Color(0.18f, 0.34f, 0.23f, 1f)),
+                ("Zone6_Coast", -280f, -340f, new Color(0.54f, 0.48f, 0.32f, 1f)),
+            };
+
+            foreach (var z in zones)
+            {
+                float height = Mathf.Abs(z.startY - z.endY) + 0.5f;
+                float centerY = (z.startY + z.endY) * 0.5f;
+                CreateBox($"{z.name}_L", parent, squareSprite, new Vector3(-11.3f, centerY, 0.05f), new Vector3(16f, height, 1f), z.color, -1);
+                CreateBox($"{z.name}_R", parent, squareSprite, new Vector3(11.3f, centerY, 0.05f), new Vector3(16f, height, 1f), z.color, -1);
+            }
+        }
+
+        private static void PlaceZoneSideScenery(Transform parent, Dictionary<string, Sprite> sprites)
+        {
+            Sprite forest = GetSprite(sprites, "Bank_Forest_Trees");
+            Sprite village = GetSprite(sprites, "Bank_Village_Huts");
+            Sprite town = sprites.ContainsKey("Bank_Town_Buildings") ? sprites["Bank_Town_Buildings"] : GetSprite(sprites, "Zone_Banks_Sheet_2");
+            Sprite city = GetSprite(sprites, "Bank_City_Hyderabad");
+            Sprite hills = GetSprite(sprites, "Bank_Hills_Ghats");
+            Sprite coast = GetSprite(sprites, "Bank_Coastal_Palms");
+
+            PlacePair(parent, "ForestProps", forest, new[] { -10f, -28f, -44f }, 3.4f);
+            PlacePair(parent, "VillageProps", village, new[] { -58f, -76f, -94f }, 3.4f);
+            PlacePair(parent, "TownProps", town, new[] { -114f, -132f, -150f }, 3.4f);
+            PlacePair(parent, "CityProps", city, new[] { -170f, -190f, -210f }, 3.6f);
+            PlacePair(parent, "HillsProps", hills, new[] { -236f, -254f, -272f }, 3.6f);
+            PlacePair(parent, "CoastProps", coast, new[] { -288f, -304f }, 3.6f);
+        }
+
+        private static void PlacePair(Transform parent, string prefix, Sprite sprite, float[] yPositions, float size)
+        {
+            if (sprite == null) return;
+            foreach (float y in yPositions)
+            {
+                CreateWorldSprite($"{prefix}_L_{y:F0}", parent, sprite, new Vector3(-4.15f, y, -0.06f), size, Color.white, 4);
+                CreateWorldSprite($"{prefix}_R_{y:F0}", parent, sprite, new Vector3(4.15f, y - 3f, -0.06f), size, Color.white, 4);
+            }
         }
 
         private static void CreateFallingRainParticles(Transform parent)
@@ -551,19 +639,17 @@ namespace RainRunner.Editor
             hudRoot = new GameObject("HUDRoot");
             RectTransform hudRt = hudRoot.AddComponent<RectTransform>();
             hudRt.SetParent(canvasGo.transform, false);
-            hudRt.anchorMin = Vector2.zero;
-            hudRt.anchorMax = Vector2.one;
-            hudRt.offsetMin = Vector2.zero;
-            hudRt.offsetMax = Vector2.zero;
+            Stretch(hudRt);
+            hudRoot.AddComponent<SafeAreaFitter>();
 
-            // Flow Meter (Top-Left)
+            // Flow Meter (Top-Left, Row 1)
             GameObject meterBg = CreateUiImage("FlowMeterBg", hudRoot.transform, GetSprite(sprites, "UI_FlowBar_Frame"), Color.white);
             RectTransform meterBgRt = meterBg.GetComponent<RectTransform>();
             meterBgRt.anchorMin = new Vector2(0f, 1f);
             meterBgRt.anchorMax = new Vector2(0f, 1f);
             meterBgRt.pivot = new Vector2(0f, 1f);
-            meterBgRt.anchoredPosition = new Vector2(24f, -20f);
-            meterBgRt.sizeDelta = new Vector2(320f, 44f);
+            meterBgRt.anchoredPosition = new Vector2(16f, -12f);
+            meterBgRt.sizeDelta = new Vector2(260f, 40f);
 
             GameObject meterFillGo = CreateUiImage("FlowMeterFill", meterBg.transform, GetSprite(sprites, "UI_FlowBar_Fill"), new Color(0.2f, 0.82f, 1f, 1f));
             flowFill = meterFillGo.GetComponent<Image>();
@@ -576,37 +662,37 @@ namespace RainRunner.Editor
             fillRt.offsetMin = new Vector2(10f, 8f);
             fillRt.offsetMax = new Vector2(-10f, -8f);
 
-            flowValueText = CreateUiText("FlowValueText", meterBg.transform, font, "FLOW: 40 / 100", 17, TextAnchor.MiddleCenter, Color.white);
+            flowValueText = CreateUiText("FlowValueText", meterBg.transform, font, "FLOW: 55 / 100", 16, TextAnchor.MiddleCenter, Color.white);
             Stretch(flowValueText.GetComponent<RectTransform>());
 
-            storedFlowText = CreateUiText("StoredFlowText", hudRoot.transform, font, "BANK STORED: 0", 17, TextAnchor.UpperLeft, new Color(0.98f, 0.85f, 0.35f, 1f));
+            storedFlowText = CreateUiText("StoredFlowText", hudRoot.transform, font, "BANK STORED: 0", 16, TextAnchor.UpperLeft, new Color(0.98f, 0.85f, 0.35f, 1f));
             RectTransform storedRt = storedFlowText.GetComponent<RectTransform>();
             storedRt.anchorMin = new Vector2(0f, 1f);
             storedRt.anchorMax = new Vector2(0f, 1f);
             storedRt.pivot = new Vector2(0f, 1f);
-            storedRt.anchoredPosition = new Vector2(28f, -68f);
-            storedRt.sizeDelta = new Vector2(300f, 28f);
+            storedRt.anchoredPosition = new Vector2(20f, -56f);
+            storedRt.sizeDelta = new Vector2(260f, 24f);
 
-            // Top-Center Banner Pill
+            // Top-Center Banner Pill (Row 2 so it never overlaps notch or Flow/Pause in portrait)
             GameObject bannerBg = CreateUiImage("StatusBannerBg", hudRoot.transform, GetSprite(sprites, "UI_Banner_Pill"), Color.white);
             RectTransform bannerBgRt = bannerBg.GetComponent<RectTransform>();
             bannerBgRt.anchorMin = new Vector2(0.5f, 1f);
             bannerBgRt.anchorMax = new Vector2(0.5f, 1f);
             bannerBgRt.pivot = new Vector2(0.5f, 1f);
-            bannerBgRt.anchoredPosition = new Vector2(0f, -18f);
-            bannerBgRt.sizeDelta = new Vector2(460f, 48f);
+            bannerBgRt.anchoredPosition = new Vector2(0f, -84f);
+            bannerBgRt.sizeDelta = new Vector2(400f, 40f);
 
-            statusBannerText = CreateUiText("StatusBannerText", bannerBg.transform, font, "REACH THE OCEAN", 19, TextAnchor.MiddleCenter, Color.white);
+            statusBannerText = CreateUiText("StatusBannerText", bannerBg.transform, font, "REACH THE OCEAN", 16, TextAnchor.MiddleCenter, Color.white);
             Stretch(statusBannerText.GetComponent<RectTransform>());
 
-            // Top-Right Pause & Mute Buttons
+            // Top-Right Pause & Mute Buttons (Row 1)
             GameObject pauseBtnGo = CreateUiImage("PauseButton", hudRoot.transform, GetSprite(sprites, "UI_Icon_Pause"), Color.white);
             RectTransform pauseBtnRt = pauseBtnGo.GetComponent<RectTransform>();
             pauseBtnRt.anchorMin = new Vector2(1f, 1f);
             pauseBtnRt.anchorMax = new Vector2(1f, 1f);
             pauseBtnRt.pivot = new Vector2(1f, 1f);
-            pauseBtnRt.anchoredPosition = new Vector2(-22f, -20f);
-            pauseBtnRt.sizeDelta = new Vector2(52f, 52f);
+            pauseBtnRt.anchoredPosition = new Vector2(-16f, -12f);
+            pauseBtnRt.sizeDelta = new Vector2(44f, 44f);
             pauseButton = pauseBtnGo.AddComponent<Button>();
 
             GameObject muteBtnGo = CreateUiImage("MuteButton", hudRoot.transform, GetSprite(sprites, "UI_Icon_SoundOn"), Color.white);
@@ -614,8 +700,8 @@ namespace RainRunner.Editor
             muteBtnRt.anchorMin = new Vector2(1f, 1f);
             muteBtnRt.anchorMax = new Vector2(1f, 1f);
             muteBtnRt.pivot = new Vector2(1f, 1f);
-            muteBtnRt.anchoredPosition = new Vector2(-84f, -20f);
-            muteBtnRt.sizeDelta = new Vector2(52f, 52f);
+            muteBtnRt.anchoredPosition = new Vector2(-68f, -12f);
+            muteBtnRt.sizeDelta = new Vector2(44f, 44f);
             muteButton = muteBtnGo.AddComponent<Button>();
             muteButtonImage = muteBtnGo.GetComponent<Image>();
 
@@ -656,8 +742,10 @@ namespace RainRunner.Editor
                 out _, out retryButton, out retryHomeButton);
             retryPanel.SetActive(false);
 
-            // Epilogue Sea Backdrop (full-screen portrait backdrop behind WinPanel)
-            Sprite seaSprite = GetSprite(sprites, "Epilogue_Sea_Backdrop_portrait_0") ?? GetSprite(sprites, "Epilogue_Sea_Backdrop_0");
+            // Epilogue Sea Backdrop (responsive portrait/landscape backdrop behind WinPanel)
+            Sprite seaLand = GetSprite(sprites, "Epilogue_Sea_Backdrop_0");
+            Sprite seaPort = GetSprite(sprites, "Epilogue_Sea_Backdrop_portrait_0");
+            Sprite seaSprite = seaPort ?? seaLand;
             GameObject seaBgGo = CreateUiImage("EpilogueSeaBackdrop", canvasGo.transform, seaSprite, Color.white);
             Stretch(seaBgGo.GetComponent<RectTransform>());
             AspectRatioFitter seaFitter = seaBgGo.AddComponent<AspectRatioFitter>();
@@ -665,6 +753,8 @@ namespace RainRunner.Editor
             seaFitter.aspectRatio = seaSprite != null && seaSprite.rect.height > 0f
                 ? seaSprite.rect.width / seaSprite.rect.height
                 : (9f / 16f);
+            ResponsiveBackdrop seaResp = seaBgGo.AddComponent<ResponsiveBackdrop>();
+            seaResp.Configure(seaLand, seaPort);
             seaBgGo.SetActive(false);
 
             winPanel = CreateModalPanel("WinPanel", canvasGo.transform, modalSprite, playBtnSprite, homeSprite, font,
@@ -718,7 +808,9 @@ namespace RainRunner.Editor
             Stretch(titlePanelRt);
             titlePanel.AddComponent<RectMask2D>();
 
-            Sprite backdropSprite = GetSprite(sprites, "UI_Menu_Backdrop_portrait_0") ?? GetSprite(sprites, "UI_Menu_Backdrop_0");
+            Sprite menuLand = GetSprite(sprites, "UI_Menu_Backdrop_0");
+            Sprite menuPort = GetSprite(sprites, "UI_Menu_Backdrop_portrait_0");
+            Sprite backdropSprite = menuPort ?? menuLand;
             GameObject backdropGo = CreateUiImage("TitleBackdrop", titlePanel.transform, backdropSprite, Color.white);
             Stretch(backdropGo.GetComponent<RectTransform>());
             AspectRatioFitter bgFitter = backdropGo.AddComponent<AspectRatioFitter>();
@@ -726,6 +818,8 @@ namespace RainRunner.Editor
             bgFitter.aspectRatio = backdropSprite != null && backdropSprite.rect.height > 0f
                 ? backdropSprite.rect.width / backdropSprite.rect.height
                 : (9f / 16f);
+            ResponsiveBackdrop titleResp = backdropGo.AddComponent<ResponsiveBackdrop>();
+            titleResp.Configure(menuLand, menuPort);
 
             GameObject logoGo = CreateUiImage("TitleLogo", titlePanel.transform, GetSprite(sprites, "UI_Title_Logo"), Color.white);
             logoGo.GetComponent<Image>().preserveAspect = true;
@@ -962,7 +1056,7 @@ namespace RainRunner.Editor
             panelRt.anchorMax = new Vector2(0.5f, 0.5f);
             panelRt.sizeDelta = new Vector2(480f, 250f);
 
-            Text titleTxt = CreateUiText("Title", panel.transform, font, title, 30, TextAnchor.MiddleCenter, Color.white);
+            Text titleTxt = CreateUiText("Title", panel.transform, font, title, 24, TextAnchor.MiddleCenter, Color.white);
             RectTransform titleRt = titleTxt.GetComponent<RectTransform>();
             titleRt.anchorMin = new Vector2(0.5f, 1f);
             titleRt.anchorMax = new Vector2(0.5f, 1f);

@@ -44,14 +44,13 @@
 ### Core Mechanics (Playable in `RainRunnerMain.unity`)
 
 - **Combined Intro Cutscene (`combined_video.mp4`):** Clicking `PLAY` on the Title Screen plays the combined opening video (`Assets/Videos/combined_video.mp4` — clouds → leaf → soil pores → groundwater → stream, skippable via `SKIP >>` or `Space`/`Enter`/`Esc`), then drops straight into the 3-lane river (`startingFlow = 55`).
-- **Single Continuous 3-Lane Downhill River:** Gravity-driven top-to-bottom (`-Y` at `6.5` units/sec) movement with falling rain particles, camera look-ahead (`-3.5` units), `A`/`D`/Arrow/Touch-Swipe lane switching along three lanes (`x = -2.2`, `0`, `+2.2`), dashed lane dividers, and a **Flow-scaled water trail** (`TrailRenderer`).
-- **Flow Meter:** Capped `0–100` Flow resource displayed on the HUD with `REACH THE OCEAN` objective banner and a separate `BANK STORED` reserve readout.
-- **Choice Row (`y = -14`) & Zone Hazards:**
-  - **Villages / Farmland (`y = -8`):** Agricultural fertilizer & pesticide runoff (`Hazard_FarmRunoff`, `-18` Flow) beside `Prop_CropFieldEdge`.
-  - **Choice Row (`y = -14`):** Left **Immediate Water** (`+28` Flow), Center **Log Debris** (`-22` Flow), Right **Bank Inlet** (stores `40` Flow).
-  - **Town / Peri-Urban (`y = -22` to `-40`):** Open sewage drain (`Hazard_SewageDrain`, `-22`), municipal waste (`Hazard_MunicipalWaste`, `-20`), and boulder (`-22`).
-  - **Industrial / City (`y = -48` to `-58`):** Industrial toxic slick (`Hazard_IndustrialToxic`, `-30`) and land encroachment (`Hazard_LandEncroachment`, `-25`).
-- **Dry Stretch (`y = -24` to `-56`), Bridge (`y = -64`) & Ocean Win (`y = -96`):** Drains Flow continuously (`16/sec`) and releases Bank Inlet water as `4` collectible right-lane trickle droplets. Crossing the Hyderabad bridge continues downstream past the Krishna tributary (`y = -76`) to the **Bay of Bengal** (`y = -96`) where `Flow > 0` wins and triggers the evaporation-to-cloud epilogue (`EpilogueController`). At `0` Flow, a **Dried-Up Marker** appears with an instant **Retry** button.
+- **6-Zone, 320-Unit Downhill River (`y = 0` to `-320`):** Gravity-driven `-Y` movement (`7.0` u/s) with falling rain particles, camera look-ahead (`-3.5`), `A`/`D`/Arrow/Touch-Swipe lane switching, Flow-scaled `TrailRenderer`, and changing bank terrain/props/banners across **Ananthagiri Forest → Rural Villages → Towns → Hyderabad City & Dry Stretch → Downstream Villages & Eastern Ghats → Bay of Bengal Coast**.
+- **Choice Row (`y = -80`) & Zone Hazards:**
+  - **Forest (`0` to `-50`):** `Hazard_LogDebris`, tributary & water clusters.
+  - **Villages (`-50` to `-105`):** `Hazard_FarmRunoff`, Choice Row (`ImmediateWater` `+28`, `Hazard_ErodedBank`, `BankInlet` `45` stored with `Prop_RestoredBank_Roots`), `Hazard_Boulder`.
+  - **Towns (`-105` to `-160`):** `Hazard_SewageDrain`, `Hazard_MunicipalWaste`, `Hazard_SiltBar`.
+  - **Hyderabad City & Dry Stretch (`-165` to `-215`):** Drains `11/sec` and releases `5` right-lane trickle droplets from `Prop_SeepInlet`, alongside `Hazard_IndustrialToxic` and `Hazard_LandEncroachment`.
+  - **Bridge (`-225`) → Eastern Ghats & Krishna (`-225` to `-280`) → Bay of Bengal (`-320`):** Crossing the Hyderabad bridge continues downstream to the Bay of Bengal (`Flow > 0` wins with `EpilogueController` + responsive `EpilogueSeaBackdrop`), or shows `DriedUpMarker` + instant `Retry` at `0` Flow.
 
 ### Controls
 

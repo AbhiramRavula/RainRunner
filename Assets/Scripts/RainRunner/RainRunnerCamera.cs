@@ -83,6 +83,11 @@ namespace RainRunner
             if (_cam != null && config != null)
             {
                 float desiredSize = _riverMode ? config.riverCameraSize : config.leafCameraSize;
+                if (_riverMode && _cam.aspect > 0.01f && _cam.aspect < 1f)
+                {
+                    // Ensure portrait phones still frame ~4.7 units half-width so bank scenery is visible
+                    desiredSize = Mathf.Clamp(4.7f / _cam.aspect, config.riverCameraSize, 10.5f);
+                }
                 _cam.orthographicSize = Mathf.Lerp(_cam.orthographicSize, desiredSize, config.cameraZoomSpeed * Time.deltaTime);
             }
         }

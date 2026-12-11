@@ -26,24 +26,24 @@ namespace RainRunner
         [Header("River Movement & Lanes")]
         public float laneWidth = 2.2f;
         public float laneSwitchSpeed = 14f;
-        public float forwardSpeed = 6.5f;
+        public float forwardSpeed = 7.0f;
         public float touchSwipeThresholdPx = 50f;
 
         [Header("Flow & Choices")]
         public float maxFlow = 100f;
-        public float startingFlow = 40f;
-        public float choiceRowY = -14f;
+        public float startingFlow = 55f;
+        public float choiceRowY = -80f;
         public float immediateWaterGain = 28f;
-        public float bankInletStore = 40f;
-        public float debrisDamage = 22f;
+        public float bankInletStore = 45f;
+        public float debrisDamage = 20f;
 
         [Header("Dry Stretch, Bridge & Ocean (Downhill Y)")]
-        public float dryStretchStartY = -24f;
-        public float dryStretchEndY = -56f;
-        public float bridgeY = -64f;
-        public float oceanY = -96f;
-        public float dryStretchDrainPerSecond = 16f;
-        public int trickleDropletCount = 4;
+        public float dryStretchStartY = -165f;
+        public float dryStretchEndY = -215f;
+        public float bridgeY = -225f;
+        public float oceanY = -320f;
+        public float dryStretchDrainPerSecond = 11f;
+        public int trickleDropletCount = 5;
 
         [Header("Trail & Camera")]
         public float minTrailWidth = 0.25f;

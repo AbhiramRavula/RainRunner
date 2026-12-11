@@ -252,24 +252,48 @@ namespace RainRunner
 
             if (statusBannerText != null && player.State == RainRunnerController.RunState.Playing)
             {
-                if (inDryStretch)
+                if (winAtBridge)
                 {
-                    statusBannerText.text = "DRY STRETCH — CATCH THE RIGHT TRICKLE!";
+                    statusBannerText.text = inDryStretch
+                        ? "DRY STRETCH — CATCH THE RIGHT TRICKLE!"
+                        : (beforeDryStretch ? "REACH THE BRIDGE" : "HEAD FOR THE BRIDGE!");
+                    statusBannerText.color = inDryStretch
+                        ? new Color(0.95f, 0.55f, 0.25f, 1f)
+                        : new Color(0.85f, 0.94f, 1f, 1f);
+                }
+                else if (inDryStretch)
+                {
+                    statusBannerText.text = "SUMMER DRY — CATCH TRICKLE!";
                     statusBannerText.color = new Color(0.95f, 0.55f, 0.25f, 1f);
                 }
-                else if (beforeDryStretch)
+                else if (playerY > -50f)
                 {
-                    statusBannerText.text = winAtBridge ? "REACH THE BRIDGE" : "REACH THE OCEAN";
-                    statusBannerText.color = new Color(0.85f, 0.94f, 1f, 1f);
+                    statusBannerText.text = "FOREST · MONSOON";
+                    statusBannerText.color = new Color(0.75f, 0.96f, 0.8f, 1f);
+                }
+                else if (playerY > -105f)
+                {
+                    statusBannerText.text = "VILLAGES · AUTUMN";
+                    statusBannerText.color = new Color(0.95f, 0.92f, 0.65f, 1f);
+                }
+                else if (playerY > -160f)
+                {
+                    statusBannerText.text = "TOWNS · WINTER";
+                    statusBannerText.color = new Color(0.82f, 0.90f, 1.00f, 1f);
                 }
                 else if (!_bridgeCrossed)
                 {
-                    statusBannerText.text = winAtBridge ? "HEAD FOR THE BRIDGE!" : "CROSS THE BRIDGE TO THE SEA!";
-                    statusBannerText.color = new Color(0.55f, 0.95f, 0.7f, 1f);
+                    statusBannerText.text = "HYDERABAD · SUMMER BRIDGE";
+                    statusBannerText.color = new Color(1.00f, 0.82f, 0.55f, 1f);
+                }
+                else if (playerY > -280f)
+                {
+                    statusBannerText.text = "GHATS · SPRING KRISHNA";
+                    statusBannerText.color = new Color(0.55f, 0.95f, 0.78f, 1f);
                 }
                 else
                 {
-                    statusBannerText.text = "MUSI JOINS KRISHNA — REACH THE OCEAN!";
+                    statusBannerText.text = "BAY OF BENGAL COAST";
                     statusBannerText.color = new Color(0.35f, 0.92f, 1f, 1f);
                 }
             }

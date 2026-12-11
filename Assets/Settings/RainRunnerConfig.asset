@@ -24,20 +24,20 @@ MonoBehaviour:
   chuteDuration: 0.85
   laneWidth: 2.2
   laneSwitchSpeed: 14
-  forwardSpeed: 6.5
+  forwardSpeed: 7
   touchSwipeThresholdPx: 50
   maxFlow: 100
   startingFlow: 55
-  choiceRowY: -14
+  choiceRowY: -80
   immediateWaterGain: 28
-  bankInletStore: 40
-  debrisDamage: 22
-  dryStretchStartY: -24
-  dryStretchEndY: -56
-  bridgeY: -64
-  oceanY: -96
-  dryStretchDrainPerSecond: 16
-  trickleDropletCount: 4
+  bankInletStore: 45
+  debrisDamage: 20
+  dryStretchStartY: -165
+  dryStretchEndY: -215
+  bridgeY: -225
+  oceanY: -320
+  dryStretchDrainPerSecond: 11
+  trickleDropletCount: 5
   minTrailWidth: 0.25
   maxTrailWidth: 1.45
   leafCameraSize: 4.8

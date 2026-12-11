@@ -46,17 +46,7 @@ namespace RainRunner
             }
 
             videoPlayer.enabled = true;
-
-            if (_rt == null)
-            {
-                _rt = new RenderTexture(1280, 720, 0);
-                videoPlayer.renderMode = VideoRenderMode.RenderTexture;
-                videoPlayer.targetTexture = _rt;
-                if (videoSurface != null)
-                {
-                    videoSurface.texture = _rt;
-                }
-            }
+            videoPlayer.renderMode = VideoRenderMode.RenderTexture;
 
             _playing = true;
             StopAllCoroutines();
@@ -82,9 +72,30 @@ namespace RainRunner
 
         private void OnVideoPrepared(VideoPlayer vp)
         {
-            if (videoAspectFitter != null && vp != null && vp.width > 0 && vp.height > 0)
+            if (vp != null)
             {
-                videoAspectFitter.aspectRatio = (float)vp.width / vp.height;
+                int w = vp.width > 0 ? (int)vp.width : 1280;
+                int h = vp.height > 0 ? (int)vp.height : 720;
+
+                if (_rt == null || _rt.width != w || _rt.height != h)
+                {
+                    if (_rt != null)
+                    {
+                        _rt.Release();
+                        Destroy(_rt);
+                    }
+                    _rt = new RenderTexture(w, h, 0);
+                    vp.targetTexture = _rt;
+                    if (videoSurface != null)
+                    {
+                        videoSurface.texture = _rt;
+                    }
+                }
+
+                if (videoAspectFitter != null && h > 0)
+                {
+                    videoAspectFitter.aspectRatio = (float)w / h;
+                }
             }
 
             if (_playing && vp != null)

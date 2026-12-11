@@ -1,0 +1,465 @@
+fileFormatVersion: 2
+guid: 42d14f26b9432a34ab8da311de2e5720
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6728900977661632764
+    second: Zone_BankEdges_Sheet_0
+  - first:
+      213: 3261192057828522410
+    second: Zone_BankEdges_Sheet_1
+  - first:
+      213: 3282857603819923464
+    second: Zone_BankEdges_Sheet_2
+  - first:
+      213: 5056565604422810681
+    second: Zone_BankEdges_Sheet_3
+  - first:
+      213: 516547834530550862
+    second: Zone_BankEdges_Sheet_4
+  - first:
+      213: -4918582425400301154
+    second: Zone_BankEdges_Sheet_5
+  - first:
+      213: -8918483680816197563
+    second: Zone_BankEdges_Sheet_6
+  - first:
+      213: 2928178650238265952
+    second: Zone_BankEdges_Sheet_7
+  - first:
+      213: -6924210766184232032
+    second: Zone_BankEdges_Sheet_8
+  - first:
+      213: 7225256941502244920
+    second: Zone_BankEdges_Sheet_9
+  - first:
+      213: 765009382915305311
+    second: Zone_BankEdges_Sheet_10
+  - first:
+      213: -7223955948093238097
+    second: Zone_BankEdges_Sheet_11
+  - first:
+      213: -595164692419653148
+    second: Zone_BankEdges_Sheet_12
+  - first:
+      213: -8644255304633124475
+    second: Zone_BankEdges_Sheet_13
+  - first:
+      213: -8751494465842121208
+    second: Zone_BankEdges_Sheet_14
+  - first:
+      213: 6077180898994322428
+    second: Zone_BankEdges_Sheet_15
+  - first:
+      213: 1507273824734626801
+    second: Zone_BankEdges_Sheet_16
+  - first:
+      213: 1259263596913177717
+    second: Zone_BankEdges_Sheet_17
+  - first:
+      213: -3807329115657387146
+    second: Zone_BankEdges_Sheet_18
+  - first:
+      213: -5574043592469701200
+    second: Zone_BankEdges_Sheet_19
+  - first:
+      213: 6759281221202999770
+    second: Zone_BankEdges_Sheet_20
+  - first:
+      213: 8880002879159636997
+    second: Zone_BankEdges_Sheet_21
+  - first:
+      213: -5569441047700471016
+    second: Zone_BankEdges_Sheet_22
+  - first:
+      213: -2899451999852432347
+    second: Zone_BankEdges_Sheet_23
+  - first:
+      213: -6532779181807913366
+    second: Zone_BankEdges_Sheet_24
+  - first:
+      213: 6069051290939890764
+    second: Zone_BankEdges_Sheet_25
+  - first:
+      213: -8993058980758937254
+    second: Zone_BankEdges_Sheet_26
+  - first:
+      213: -8003746990755314754
+    second: Zone_BankEdges_Sheet_27
+  - first:
+      213: 6997120638332971363
+    second: Zone_BankEdges_Sheet_28
+  - first:
+      213: 5630877103294540539
+    second: Zone_BankEdges_Sheet_29
+  - first:
+      213: -1293245337334313607
+    second: Zone_BankEdges_Sheet_30
+  - first:
+      213: -9000492113299504519
+    second: Zone_BankEdges_Sheet_31
+  - first:
+      213: 6446724464852357725
+    second: Zone_BankEdges_Sheet_32
+  - first:
+      213: -1796199267667993947
+    second: Zone_BankEdges_Sheet_33
+  - first:
+      213: -701170908256818295
+    second: Zone_BankEdges_Sheet_34
+  - first:
+      213: 651035462023542990
+    second: Zone_BankEdges_Sheet_35
+  - first:
+      213: -4943676880111049366
+    second: Zone_BankEdges_Sheet_36
+  - first:
+      213: 9175513976378736113
+    second: Zone_BankEdges_Sheet_37
+  - first:
+      213: -3870387284706216212
+    second: Zone_BankEdges_Sheet_38
+  - first:
+      213: 3966517907810613073
+    second: Zone_BankEdges_Sheet_39
+  - first:
+      213: 3959173758496056450
+    second: Zone_BankEdges_Sheet_40
+  - first:
+      213: 7331463541971113942
+    second: Zone_BankEdges_Sheet_41
+  - first:
+      213: 1924828433740005077
+    second: Zone_BankEdges_Sheet_42
+  - first:
+      213: 6824074121951415415
+    second: Zone_BankEdges_Sheet_43
+  - first:
+      213: 6503213397929382071
+    second: Zone_BankEdges_Sheet_44
+  - first:
+      213: 5653774899106780057
+    second: Zone_BankEdges_Sheet_45
+  - first:
+      213: 5812245019244807453
+    second: Zone_BankEdges_Sheet_46
+  - first:
+      213: 2549843443354657969
+    second: Zone_BankEdges_Sheet_47
+  - first:
+      213: -8981343783203172736
+    second: Zone_BankEdges_Sheet_48
+  - first:
+      213: -9035634299308716078
+    second: Zone_BankEdges_Sheet_49
+  - first:
+      213: 8213014454084960589
+    second: Zone_BankEdges_Sheet_50
+  - first:
+      213: 1964430887936587792
+    second: Zone_BankEdges_Sheet_51
+  - first:
+      213: 2714779765646141064
+    second: Zone_BankEdges_Sheet_52
+  - first:
+      213: -1412107817865680136
+    second: Zone_BankEdges_Sheet_53
+  - first:
+      213: -3903773441717379295
+    second: Zone_BankEdges_Sheet_54
+  - first:
+      213: 3244102088795900156
+    second: Zone_BankEdges_Sheet_55
+  - first:
+      213: 2279319866023152316
+    second: Zone_BankEdges_Sheet_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BankEdge_Forest
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40f13b946342e92a0800000000000000
+      internalID: -6728900977661632764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BankEdge_Village
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa9b137e5e4124d20800000000000000
+      internalID: 3261192057828522410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BankEdge_Town
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80860ebe89d0f8d20800000000000000
+      internalID: 3282857603819923464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BankEdge_Hills
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c741b50a78c2640800000000000000
+      internalID: 5056565604422810681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BankEdge_Coast
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e44d0bac4852b2700800000000000000
+      internalID: 516547834530550862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BankEdge_Forest_Alt
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e992987085fadbbb0800000000000000
+      internalID: -4918582425400301154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c12a9f1ee5be00742806255b48eb5a0f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BankEdge_Coast: 516547834530550862
+      BankEdge_Forest: -6728900977661632764
+      BankEdge_Forest_Alt: -4918582425400301154
+      BankEdge_Hills: 5056565604422810681
+      BankEdge_Town: 3282857603819923464
+      BankEdge_Village: 3261192057828522410
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
