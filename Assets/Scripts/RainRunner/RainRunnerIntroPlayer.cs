@@ -19,8 +19,10 @@ namespace RainRunner
         [SerializeField] private Button skipButton;
 
         private Action _onFinished;
+        private RainRunnerAudio _audioManager;
         private RenderTexture _rt;
         private bool _playing;
+        private bool _waitingForNarration;
 
         private void Awake()
         {
@@ -30,9 +32,11 @@ namespace RainRunner
             }
         }
 
-        public void PlayIntro(Action onFinished)
+        public void PlayIntro(Action onFinished, RainRunnerAudio audioManager = null)
         {
             _onFinished = onFinished;
+            _audioManager = audioManager;
+            _waitingForNarration = false;
 
             if (videoPlayer == null || videoPlayer.clip == null)
             {
@@ -119,17 +123,37 @@ namespace RainRunner
             if (skipKey)
             {
                 FinishIntro();
+                return;
+            }
+
+            // Wait until the intro narration audio finishes completely before starting gameplay
+            if (_waitingForNarration && (_audioManager == null || !_audioManager.IsNarrationPlaying))
+            {
+                CompleteIntro();
             }
         }
 
         private void OnVideoEnded(VideoPlayer vp)
         {
-            FinishIntro();
+            if (_audioManager != null && _audioManager.IsNarrationPlaying)
+            {
+                _waitingForNarration = true;
+                return;
+            }
+
+            CompleteIntro();
         }
 
         public void FinishIntro()
         {
-            if (!_playing && introPanel != null && !introPanel.activeSelf)
+            // Explicit skip stops narration immediately
+            _audioManager?.StopNarration();
+            CompleteIntro();
+        }
+
+        private void CompleteIntro()
+        {
+            if (!_playing && !_waitingForNarration && introPanel != null && !introPanel.activeSelf)
             {
                 _onFinished?.Invoke();
                 _onFinished = null;
@@ -137,6 +161,7 @@ namespace RainRunner
             }
 
             _playing = false;
+            _waitingForNarration = false;
             if (videoPlayer != null)
             {
                 videoPlayer.loopPointReached -= OnVideoEnded;

@@ -63,6 +63,10 @@ namespace RainRunner
         [SerializeField] private Button pauseButton;
         [SerializeField] private Button muteButton;
         [SerializeField] private Image muteButtonImage;
+        [SerializeField] private Button titleMuteButton;
+        [SerializeField] private Image titleMuteButtonImage;
+        [SerializeField] private Button pauseMuteButton;
+        [SerializeField] private Image pauseMuteButtonImage;
 
         [Header("Title, End & Pause Panels")]
         [SerializeField] private GameObject titlePanel;
@@ -120,6 +124,8 @@ namespace RainRunner
             if (retryHomeButton != null) retryHomeButton.onClick.AddListener(ReturnToTitle);
             if (winHomeButton != null) winHomeButton.onClick.AddListener(ReturnToTitle);
             if (muteButton != null) muteButton.onClick.AddListener(OnMuteClicked);
+            if (titleMuteButton != null) titleMuteButton.onClick.AddListener(OnMuteClicked);
+            if (pauseMuteButton != null) pauseMuteButton.onClick.AddListener(OnMuteClicked);
 
             if (retryPanel != null) retryPanel.SetActive(false);
             if (winPanel != null) winPanel.SetActive(false);
@@ -156,7 +162,9 @@ namespace RainRunner
 
             if (introPlayer != null)
             {
-                introPlayer.PlayIntro(BeginGameplay);
+                audioManager?.StopMusic();
+                audioManager?.PlayIntroNarration();
+                introPlayer.PlayIntro(BeginGameplay, audioManager);
             }
             else
             {
@@ -169,6 +177,9 @@ namespace RainRunner
             if (titlePanel != null) titlePanel.SetActive(false);
             if (hudRoot != null) hudRoot.SetActive(true);
             if (player != null) player.SetGameplayActive(true);
+            audioManager?.StopNarration();
+            audioManager?.StartMusic();
+            audioManager?.SetMusicPausedDuck(false);
             audioManager?.StartAmbience();
             UpdatePhaseBanner();
         }
@@ -182,9 +193,12 @@ namespace RainRunner
 
         private void UpdateMuteIcon()
         {
-            if (muteButtonImage == null || audioManager == null) return;
+            if (audioManager == null) return;
             Sprite target = audioManager.IsMuted ? soundOffSprite : soundOnSprite;
-            if (target != null) muteButtonImage.sprite = target;
+            if (target == null) return;
+            if (muteButtonImage != null) muteButtonImage.sprite = target;
+            if (titleMuteButtonImage != null) titleMuteButtonImage.sprite = target;
+            if (pauseMuteButtonImage != null) pauseMuteButtonImage.sprite = target;
         }
 
         public void NotifyPickupCollected(Vector3 position, bool isBankInlet)
@@ -245,6 +259,7 @@ namespace RainRunner
                 {
                     _trickleReleased = true;
                     ReleaseStoredTrickle();
+                    audioManager?.PlayDryStretchTip();
                 }
 
                 player.DrainFlow(DrainRate * Time.deltaTime);
@@ -308,6 +323,7 @@ namespace RainRunner
                 {
                     _bridgeCrossed = true;
                     audioManager?.PlayInlet();
+                    audioManager?.PlayBridgeCrossed();
                 }
             }
 
@@ -343,6 +359,7 @@ namespace RainRunner
 
             _isPaused = !_isPaused;
             Time.timeScale = _isPaused ? 0f : 1f;
+            audioManager?.SetMusicPausedDuck(_isPaused);
 
             if (pausePanel != null)
             {
@@ -492,6 +509,7 @@ namespace RainRunner
         public void OnOutOfFlow(Vector3 dryPosition)
         {
             audioManager?.PlayDryUp();
+            audioManager?.PlayRetryEncouragement();
             audioManager?.StopAmbience();
             RefreshHud();
             if (statusBannerText != null)
@@ -515,6 +533,7 @@ namespace RainRunner
         public void OnPlayerWon()
         {
             audioManager?.PlayWin();
+            audioManager?.PlayOutroNarration();
             audioManager?.StopAmbience();
             RefreshHud();
             if (statusBannerText != null)

@@ -44,8 +44,9 @@ namespace RainRunner
 
         [Header("Visuals & Trail (Optional)")]
         [SerializeField] private TrailRenderer riverTrail;
-        [SerializeField] private float minTrailWidth = 0.25f;
-        [SerializeField] private float maxTrailWidth = 1.45f;
+        [SerializeField] private TrailRenderer fullChannelTrail;
+        [SerializeField] private float minTrailWidth = 0.35f;
+        [SerializeField] private float maxTrailWidth = 1.65f;
         [SerializeField] private SpriteFrameAnimator spriteAnimator;
         [SerializeField] private Sprite[] leafDropFrames;
         [SerializeField] private Sprite[] streamFrames;
@@ -258,6 +259,12 @@ namespace RainRunner
                 riverTrail.Clear();
                 riverTrail.emitting = true;
             }
+            if (fullChannelTrail != null)
+            {
+                fullChannelTrail.transform.position = new Vector3(0f, 0f, transform.position.z + 0.15f);
+                fullChannelTrail.Clear();
+                fullChannelTrail.emitting = true;
+            }
 
             _runnerCamera?.SetRiverMode(true);
             _gameManager?.OnEnteredRiver();
@@ -279,6 +286,12 @@ namespace RainRunner
             {
                 riverTrail.Clear();
                 riverTrail.emitting = true;
+            }
+            if (fullChannelTrail != null)
+            {
+                fullChannelTrail.transform.position = new Vector3(0f, 0f, transform.position.z + 0.15f);
+                fullChannelTrail.Clear();
+                fullChannelTrail.emitting = true;
             }
 
             if (spriteAnimator != null && streamFrames != null && streamFrames.Length > 0)
@@ -388,6 +401,12 @@ namespace RainRunner
             pos.x = Mathf.MoveTowards(pos.x, _targetX, switchSpeed * Time.deltaTime);
             pos.y += sign * fwdSpeed * Time.deltaTime;
             transform.position = pos;
+
+            if (fullChannelTrail != null)
+            {
+                // Keep the expanding river surge centered on x=0 while trailing downhill behind the player
+                fullChannelTrail.transform.position = new Vector3(0f, pos.y, pos.z + 0.15f);
+            }
         }
 
         public void AddFlow(float amount)
@@ -462,20 +481,31 @@ namespace RainRunner
             {
                 riverTrail.emitting = false;
             }
+            if (fullChannelTrail != null)
+            {
+                fullChannelTrail.emitting = false;
+            }
             _gameManager?.OnOutOfFlow(transform.position);
         }
 
         private void UpdateTrailWidth()
         {
-            if (riverTrail == null)
+            float ratio = MaxFlow > 0f ? Mathf.Clamp01(CurrentFlow / MaxFlow) : 0f;
+
+            if (riverTrail != null)
             {
-                return;
+                float minW = config != null ? config.minTrailWidth : minTrailWidth;
+                float maxW = config != null ? config.maxTrailWidth : maxTrailWidth;
+                riverTrail.widthMultiplier = Mathf.Lerp(minW, maxW, ratio);
             }
 
-            float minW = config != null ? config.minTrailWidth : minTrailWidth;
-            float maxW = config != null ? config.maxTrailWidth : maxTrailWidth;
-            float ratio = MaxFlow > 0f ? Mathf.Clamp01(CurrentFlow / MaxFlow) : 0f;
-            riverTrail.widthMultiplier = Mathf.Lerp(minW, maxW, ratio);
+            if (fullChannelTrail != null)
+            {
+                float cMin = config != null ? config.fullChannelMinWidth : 0.8f;
+                float cMax = config != null ? config.fullChannelMaxWidth : 6.5f;
+                // Smoothly spread across all 3 lanes as Flow approaches MaxFlow
+                fullChannelTrail.widthMultiplier = Mathf.Lerp(cMin, cMax, ratio);
+            }
         }
     }
 }

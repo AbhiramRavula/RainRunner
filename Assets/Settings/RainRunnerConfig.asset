@@ -40,6 +40,8 @@ MonoBehaviour:
   trickleDropletCount: 5
   minTrailWidth: 0.25
   maxTrailWidth: 1.45
+  fullChannelMinWidth: 0.8
+  fullChannelMaxWidth: 6.5
   leafCameraSize: 4.8
   riverCameraSize: 7.5
   cameraZoomSpeed: 4

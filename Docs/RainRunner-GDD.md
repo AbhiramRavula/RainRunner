@@ -42,8 +42,10 @@ The following reflects what is **actually implemented** in the project right now
   - `RainRunnerCamera.cs`: 2D orthographic follow camera with `cameraLookAheadY (-3.5)` so more of the route below the player is visible ahead, plus leaf-to-river zoom interpolation and hazard hit shake.
   - `RiverPickup.cs`: Trigger handler for `LeafDroplet`, `ImmediateWater`, `BankInlet`, `TrickleDroplet`, and `DebrisHazard`.
   - `RainRunnerGameManager.cs`: Coordinates Title → Intro → River flow, Dry Stretch drain/trickle spawning, Pause (`GameplayActive`-guarded `Esc`), Mute, `DriedUpMarker`, Win/Retry overlays, `titlePanel` hiding inside `BeginGameplay()`, and `s_SkipTitleOnReload` (reset via `RuntimeInitializeOnLoadMethod`).
-  - `RainRunnerIntroPlayer.cs`: Plays `Assets/Videos/rainfall_intro.mp4` via `VideoPlayer` onto a `RawImage` with `SKIP >>` and `Space`/`Enter`/`Esc` skip.
-  - `RainRunnerAudio.cs`: Procedural rain ambience and SFX (pickup, inlet, hazard thud, win chord, dry-up) with mute toggle.
+  - `RainRunnerIntroPlayer.cs`: Plays `Assets/Videos/combined_video.mp4` via `VideoPlayer` at native `720×1280` (`FitInParent`), waits for `intro_narration.mp3` to finish before entering gameplay, and supports instant skip (`SKIP >>` / `Space`/`Enter`/`Esc`).
+  - `RainRunnerAudio.cs`: Looping procedural pentatonic background music (plays on Menu/Gameplay, ducks on Pause), rain ambience, SFX, optional custom `AudioClip` overrides, and 5 `edge-tts` narration clips (`Assets/Audio/`) obeying synced Mute/Unmute icons.
+  - `SeasonAtmosphereController.cs`: Transitions `Global Light 2D` tint/intensity and soft procedural weather particles across Monsoon, Autumn, Winter, Summer (Dry Stretch), Spring, and Coastal Breeze.
+  - `ResponsiveBackdrop.cs` & `SafeAreaFitter.cs`: Automatic landscape/portrait backdrop swapping (`UI_Menu_Backdrop_portrait`, `Epilogue_Sea_Backdrop_portrait`) and `Screen.safeArea` insets for notched phones.
   - `SpriteFrameAnimator.cs`: Frame-by-frame sprite animator for `Player_LeafDrop_0..3`, `Player_Stream_0..3`, `FX_Splash_0..3`, and `FX_DryRing_0..3`.
 - **Rendering & Art:** URP 2D (`17.0.4`), `RainRunnerVolumeProfile.asset` (Bloom), `RainRunnerAtlas.spriteatlas`, sliced sheets in `Assets/Sprites/`.
 

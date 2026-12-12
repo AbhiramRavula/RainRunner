@@ -206,71 +206,126 @@ namespace RainRunner.Editor
             CreateWorldSprite("VillageCropField", river.transform, GetSprite(sprites, "Prop_CropFieldEdge"),
                 new Vector3(-3.8f, -62f, -0.08f), 2.6f, Color.white, 3);
 
-            // Hazards & Pickups across all 6 zones
+            // Hazards & Pickups across all 6 zones (uses ALL 9 hazard sprites + generous powerups)
             GameObject choiceRow = new GameObject("ChoiceRow");
             choiceRow.transform.SetParent(river.transform, false);
 
-            // Zone 1: Ananthagiri Forest (y = 0 to -50)
-            CreatePickup("ForestWater_1", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
-                new Vector3(-config.laneWidth, -18f, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, 20f);
-            CreatePickup("ForestDebris_1", choiceRow.transform, GetSprite(sprites, "Hazard_LogDebris"),
-                new Vector3(0f, -18f, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            Sprite waterCluster = GetSprite(sprites, "Pickup_WaterCluster");
+            Sprite bankInletSp = GetSprite(sprites, "Pickup_BankInlet");
+            Sprite trickleSp = GetSprite(sprites, "Pickup_TrickleDrop");
+            Sprite logSp = GetSprite(sprites, "Hazard_LogDebris");
+            Sprite boulderSp = GetSprite(sprites, "Hazard_Boulder");
+            Sprite siltSp = GetSprite(sprites, "Hazard_SiltBar");
+            Sprite erodedSp = GetSprite(sprites, "Hazard_ErodedBank");
+            Sprite farmSp = GetSprite(sprites, "Hazard_FarmRunoff");
+            Sprite sewageSp = GetSprite(sprites, "Hazard_SewageDrain");
+            Sprite wasteSp = GetSprite(sprites, "Hazard_MunicipalWaste");
+            Sprite toxicSp = GetSprite(sprites, "Hazard_IndustrialToxic");
+            Sprite encroachSp = GetSprite(sprites, "Hazard_LandEncroachment");
+
+            // Zone 1: Ananthagiri Forest (y = 0 to -50) — Monsoon
+            CreatePickup("ForestWater_1", choiceRow.transform, waterCluster,
+                new Vector3(-config.laneWidth, -14f, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, 18f);
+            CreatePickup("ForestDebris_1", choiceRow.transform, logSp,
+                new Vector3(0f, -14f, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreatePickup("ForestDrop_1", choiceRow.transform, trickleSp,
+                new Vector3(config.laneWidth, -24f, -0.2f), 1.1f, Color.white, RiverPickup.PickupKind.ImmediateWater, 10f);
+            CreatePickup("ForestBoulder_1", choiceRow.transform, boulderSp,
+                new Vector3(-config.laneWidth, -24f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.DebrisHazard, 16f);
             CreateWorldSprite("ForestTributary", river.transform, GetSprite(sprites, "Prop_Tributary_Stream"),
                 new Vector3(-3.2f, -36f, -0.06f), 4.0f, Color.white, 3);
-            CreatePickup("ForestWater_2", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
+            CreatePickup("ForestWater_2", choiceRow.transform, waterCluster,
                 new Vector3(0f, -36f, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, 18f);
+            CreatePickup("ForestDebris_2", choiceRow.transform, logSp,
+                new Vector3(config.laneWidth, -44f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 16f);
 
-            // Zone 2: Rural Villages & Farmland (y = -50 to -105)
-            CreatePickup("FarmRunoff_Left", choiceRow.transform, GetSprite(sprites, "Hazard_FarmRunoff"),
-                new Vector3(-config.laneWidth, -62f, -0.2f), 1.75f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            // Zone 2: Rural Villages & Farmland (y = -50 to -105) — Autumn
+            CreatePickup("FarmRunoff_Left", choiceRow.transform, farmSp,
+                new Vector3(-config.laneWidth, -58f, -0.2f), 1.75f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreatePickup("VillageWater_1", choiceRow.transform, waterCluster,
+                new Vector3(config.laneWidth, -58f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 16f);
+            CreatePickup("VillageSilt_Center", choiceRow.transform, siltSp,
+                new Vector3(0f, -68f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 16f);
+            CreatePickup("VillageDrop_Left", choiceRow.transform, trickleSp,
+                new Vector3(-config.laneWidth, -68f, -0.2f), 1.1f, Color.white, RiverPickup.PickupKind.ImmediateWater, 10f);
 
-            CreatePickup("ImmediateWater_Left", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
+            CreatePickup("ImmediateWater_Left", choiceRow.transform, waterCluster,
                 new Vector3(-config.laneWidth, config.choiceRowY, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, config.immediateWaterGain);
-            CreatePickup("ErodedBank_Center", choiceRow.transform, GetSprite(sprites, "Hazard_ErodedBank"),
+            CreatePickup("ErodedBank_Center", choiceRow.transform, erodedSp,
                 new Vector3(0f, config.choiceRowY, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, config.debrisDamage);
-            CreatePickup("BankInlet_Right", choiceRow.transform, GetSprite(sprites, "Pickup_BankInlet"),
+            CreatePickup("BankInlet_Right", choiceRow.transform, bankInletSp,
                 new Vector3(config.laneWidth, config.choiceRowY, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.BankInlet, config.bankInletStore);
 
-            CreatePickup("VillageBoulder_Left", choiceRow.transform, GetSprite(sprites, "Hazard_Boulder"),
-                new Vector3(-config.laneWidth, -96f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
+            CreatePickup("VillageFarmRunoff_Right", choiceRow.transform, farmSp,
+                new Vector3(config.laneWidth, -94f, -0.2f), 1.75f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreatePickup("VillageBoulder_Left", choiceRow.transform, boulderSp,
+                new Vector3(-config.laneWidth, -94f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
+            CreatePickup("VillageWater_Center", choiceRow.transform, waterCluster,
+                new Vector3(0f, -100f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 16f);
 
-            // Zone 3: Growing Towns (y = -105 to -160)
-            CreatePickup("SewageDrain_Left", choiceRow.transform, GetSprite(sprites, "Hazard_SewageDrain"),
-                new Vector3(-config.laneWidth, -118f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
-            CreatePickup("TownWater_Right", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
-                new Vector3(config.laneWidth, -118f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 15f);
-            CreatePickup("MunicipalWaste_Center", choiceRow.transform, GetSprite(sprites, "Hazard_MunicipalWaste"),
+            // Zone 3: Growing Towns (y = -105 to -160) — Winter
+            CreatePickup("SewageDrain_Left", choiceRow.transform, sewageSp,
+                new Vector3(-config.laneWidth, -114f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
+            CreatePickup("TownWater_Right", choiceRow.transform, waterCluster,
+                new Vector3(config.laneWidth, -114f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 18f);
+            CreatePickup("TownDrop_Center", choiceRow.transform, trickleSp,
+                new Vector3(0f, -126f, -0.2f), 1.1f, Color.white, RiverPickup.PickupKind.ImmediateWater, 10f);
+            CreatePickup("TownSewage_Right", choiceRow.transform, sewageSp,
+                new Vector3(config.laneWidth, -126f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
+            CreatePickup("MunicipalWaste_Center", choiceRow.transform, wasteSp,
                 new Vector3(0f, -138f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
-            CreatePickup("TownSiltBar_Left", choiceRow.transform, GetSprite(sprites, "Hazard_SiltBar"),
+            CreatePickup("TownWater_Left", choiceRow.transform, waterCluster,
+                new Vector3(-config.laneWidth, -138f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 16f);
+            CreatePickup("TownSiltBar_Left", choiceRow.transform, siltSp,
                 new Vector3(-config.laneWidth, -152f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreatePickup("TownWaste_Right", choiceRow.transform, wasteSp,
+                new Vector3(config.laneWidth, -152f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
 
             // Zone 4: Hyderabad City & Dry Stretch (y = -165 to -215; Right lane stays clear for trickle!)
-            CreatePickup("IndustrialToxic_Center", choiceRow.transform, GetSprite(sprites, "Hazard_IndustrialToxic"),
-                new Vector3(0f, -178f, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, 28f);
-            CreatePickup("LandEncroachment_Left", choiceRow.transform, GetSprite(sprites, "Hazard_LandEncroachment"),
+            CreatePickup("IndustrialToxic_Center", choiceRow.transform, toxicSp,
+                new Vector3(0f, -174f, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, 28f);
+            CreatePickup("CitySewage_Left", choiceRow.transform, sewageSp,
+                new Vector3(-config.laneWidth, -184f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 22f);
+            CreatePickup("LandEncroachment_Left", choiceRow.transform, encroachSp,
                 new Vector3(-config.laneWidth, -196f, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, 22f);
-            CreatePickup("CityWater_Center", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
-                new Vector3(0f, -208f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 15f);
+            CreatePickup("CityWater_Center", choiceRow.transform, waterCluster,
+                new Vector3(0f, -196f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 18f);
+            CreatePickup("CityToxic_Left", choiceRow.transform, toxicSp,
+                new Vector3(-config.laneWidth, -208f, -0.2f), 1.85f, Color.white, RiverPickup.PickupKind.DebrisHazard, 26f);
+            CreatePickup("CityWater_Center2", choiceRow.transform, waterCluster,
+                new Vector3(0f, -208f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 16f);
 
             // Bridge at Y = -225 (run continues downstream!)
             CreateWorldSprite("Bridge", river.transform, GetSprite(sprites, "Prop_Bridge"),
                 new Vector3(0f, config.bridgeY, -0.6f), 10.4f, Color.white, 8);
 
-            // Zone 5: Downstream Villages & Eastern Ghats (y = -225 to -280)
+            // Zone 5: Downstream Villages & Eastern Ghats (y = -225 to -280) — Spring
             CreateWorldSprite("KrishnaTributary", river.transform, GetSprite(sprites, "Prop_Tributary_Stream"),
-                new Vector3(-3.2f, -242f, -0.06f), 4.2f, Color.white, 3);
-            CreatePickup("KrishnaWater_Left", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
-                new Vector3(-config.laneWidth, -242f, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, 20f);
-            CreatePickup("GhatsEroded_Center", choiceRow.transform, GetSprite(sprites, "Hazard_ErodedBank"),
-                new Vector3(0f, -258f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
-            CreatePickup("GhatsBoulder_Right", choiceRow.transform, GetSprite(sprites, "Hazard_Boulder"),
-                new Vector3(config.laneWidth, -258f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
-            CreatePickup("GhatsWater_Right", choiceRow.transform, GetSprite(sprites, "Pickup_WaterCluster"),
-                new Vector3(config.laneWidth, -272f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 15f);
+                new Vector3(-3.2f, -238f, -0.06f), 4.2f, Color.white, 3);
+            CreatePickup("KrishnaWater_Left", choiceRow.transform, waterCluster,
+                new Vector3(-config.laneWidth, -238f, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, 20f);
+            CreatePickup("GhatsLog_Right", choiceRow.transform, logSp,
+                new Vector3(config.laneWidth, -238f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreatePickup("GhatsEroded_Center", choiceRow.transform, erodedSp,
+                new Vector3(0f, -252f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreatePickup("GhatsWater_Left", choiceRow.transform, waterCluster,
+                new Vector3(-config.laneWidth, -252f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 18f);
+            CreatePickup("GhatsBoulder_Right", choiceRow.transform, boulderSp,
+                new Vector3(config.laneWidth, -264f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreatePickup("GhatsEncroach_Left", choiceRow.transform, encroachSp,
+                new Vector3(-config.laneWidth, -264f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 20f);
+            CreatePickup("GhatsWater_Center", choiceRow.transform, waterCluster,
+                new Vector3(0f, -274f, -0.2f), 1.55f, Color.white, RiverPickup.PickupKind.ImmediateWater, 18f);
 
             // Zone 6: Bay of Bengal Coast (y = -280 to -320)
-            CreatePickup("CoastSiltBar_Left", choiceRow.transform, GetSprite(sprites, "Hazard_SiltBar"),
-                new Vector3(-config.laneWidth, -295f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 15f);
+            CreatePickup("CoastSiltBar_Left", choiceRow.transform, siltSp,
+                new Vector3(-config.laneWidth, -290f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 15f);
+            CreatePickup("CoastWater_Right", choiceRow.transform, waterCluster,
+                new Vector3(config.laneWidth, -290f, -0.2f), 1.6f, Color.white, RiverPickup.PickupKind.ImmediateWater, 18f);
+            CreatePickup("CoastWaste_Center", choiceRow.transform, wasteSp,
+                new Vector3(0f, -304f, -0.2f), 1.8f, Color.white, RiverPickup.PickupKind.DebrisHazard, 18f);
+            CreatePickup("CoastDrop_Left", choiceRow.transform, trickleSp,
+                new Vector3(-config.laneWidth, -304f, -0.2f), 1.1f, Color.white, RiverPickup.PickupKind.ImmediateWater, 12f);
             CreateWorldSprite("BayOfBengalDelta", river.transform, GetSprite(sprites, "Prop_Coast_Delta"),
                 new Vector3(0f, config.oceanY - 4f, -0.03f), 18f, Color.white, 3);
 
@@ -317,11 +372,23 @@ namespace RainRunner.Editor
             BoxCollider2D playerCol = playerGo.AddComponent<BoxCollider2D>();
             playerCol.size = new Vector2(0.85f, 0.85f);
 
+            // Centered full-channel river surge trail (grows up to 6.5 units wide to cover all 3 lanes at max Flow)
+            GameObject channelTrailGo = new GameObject("FullChannelFlowTrail");
+            channelTrailGo.transform.position = new Vector3(0f, 0f, -0.25f);
+            TrailRenderer fullTrail = channelTrailGo.AddComponent<TrailRenderer>();
+            fullTrail.time = 2.6f;
+            fullTrail.minVertexDistance = 0.15f;
+            fullTrail.sortingOrder = 1;
+            fullTrail.material = new Material(Shader.Find("Sprites/Default"));
+            fullTrail.startColor = new Color(0.14f, 0.78f, 0.96f, 0.42f);
+            fullTrail.endColor = new Color(0.10f, 0.50f, 0.80f, 0f);
+
             RainRunnerController controller = playerGo.AddComponent<RainRunnerController>();
             SerializedObject ctrlSo = new SerializedObject(controller);
             ctrlSo.FindProperty("config").objectReferenceValue = config;
             ctrlSo.FindProperty("startInLeafPhase").boolValue = false;
             ctrlSo.FindProperty("riverTrail").objectReferenceValue = trail;
+            ctrlSo.FindProperty("fullChannelTrail").objectReferenceValue = fullTrail;
             ctrlSo.FindProperty("spriteAnimator").objectReferenceValue = playerAnim;
             SetSpriteArray(ctrlSo.FindProperty("leafDropFrames"), leafDropFrames);
             SetSpriteArray(ctrlSo.FindProperty("streamFrames"), streamFrames);

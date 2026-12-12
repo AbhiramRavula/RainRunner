@@ -46,8 +46,10 @@ namespace RainRunner
         public int trickleDropletCount = 5;
 
         [Header("Trail & Camera")]
-        public float minTrailWidth = 0.25f;
-        public float maxTrailWidth = 1.45f;
+        public float minTrailWidth = 0.35f;
+        public float maxTrailWidth = 1.65f;
+        public float fullChannelMinWidth = 0.8f;
+        public float fullChannelMaxWidth = 6.5f;
         public float leafCameraSize = 4.8f;
         public float riverCameraSize = 7.5f;
         public float cameraZoomSpeed = 4f;

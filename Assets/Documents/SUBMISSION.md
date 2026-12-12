@@ -3,7 +3,7 @@
 **Event:** Game Jam Hyderabad 2026 (11–13 December 2026 · Bharat Future City, Hyderabad)  
 **Organised by:** Outlook Respawn  
 **Theme:** SMALL BEGINNINGS  
-**Document Version:** Downhill River + Zone Hazards Build (`RainRunnerMain.unity`, Last updated: 2026-12-11)
+**Document Version:** Full 6-Zone Seasonal Build + Narration (`RainRunnerMain.unity`, Last updated: 2026-12-12)
 
 ---
 
@@ -43,8 +43,10 @@
 
 ### Core Mechanics (Playable in `RainRunnerMain.unity`)
 
-- **Combined Intro Cutscene (`combined_video.mp4`):** Clicking `PLAY` on the Title Screen plays the combined opening video (`Assets/Videos/combined_video.mp4` — clouds → leaf → soil pores → groundwater → stream, skippable via `SKIP >>` or `Space`/`Enter`/`Esc`), then drops straight into the 3-lane river (`startingFlow = 55`).
-- **6-Zone, 320-Unit Downhill River (`y = 0` to `-320`):** Gravity-driven `-Y` movement (`7.0` u/s) with falling rain particles, camera look-ahead (`-3.5`), `A`/`D`/Arrow/Touch-Swipe lane switching, Flow-scaled `TrailRenderer`, and changing bank terrain/props/banners across **Ananthagiri Forest → Rural Villages → Towns → Hyderabad City & Dry Stretch → Downstream Villages & Eastern Ghats → Bay of Bengal Coast**.
+- **Combined Intro Cutscene (`combined_video.mp4` + `intro_narration.mp3`):** Clicking `PLAY` plays the portrait-native `720×1280` intro video (`FitInParent`) and waits until `intro_narration.mp3` finishes completely before starting gameplay (`SKIP >>` or `Space`/`Enter`/`Esc` skips both immediately).
+- **6-Zone, 320-Unit Downhill River & Indian Seasons (`y = 0` to `-320`):** Gravity-driven `-Y` movement (`7.0` u/s) with portrait-aware camera framing, `-3.5` look-ahead, `A`/`D`/Arrow/Touch-Swipe lane switching, zone-specific bank edges (`Zone_BankEdges_Sheet.png`) & side scenery (`Zone_Banks_Sheet.png`), and seasonal lighting/particle effects (`SeasonAtmosphereController`: Monsoon rain, Autumn leaves, Winter mist, Summer dry-heat dust, Spring blossom petals).
+- **Full 3-Lane Flow Growth + Single-Lane Collision:** `FullChannelFlowTrail` expands across **all 3 lanes** (`0.8` → `6.5` units) as Flow approaches `100`, while `Player`'s `BoxCollider2D` stays single-lane (`0.85 × 0.85`).
+- **Audio & Narration:** Looping procedural pentatonic background music (Menu, Gameplay, ducked on Pause), rain ambience, SFX, and 5 `edge-tts` narration clips (`Assets/Audio/`), all controlled by synced Mute/Unmute speaker icons on Menu, HUD, and Pause.
 - **Choice Row (`y = -80`) & Zone Hazards:**
   - **Forest (`0` to `-50`):** `Hazard_LogDebris`, tributary & water clusters.
   - **Villages (`-50` to `-105`):** `Hazard_FarmRunoff`, Choice Row (`ImmediateWater` `+28`, `Hazard_ErodedBank`, `BankInlet` `45` stored with `Prop_RestoredBank_Roots`), `Hazard_Boulder`.
@@ -99,10 +101,11 @@
 
 Per Section 6 of the Game Jam Hyderabad 2026 Rules & Conditions:
 
-- **Tools Used:** Antigravity (Gemini AI coding assistant), ChatGPT (2D sprite sheet generation), Gemini AI Video Generator (`rainfall_intro.mp4`).
+- **Tools Used:** Antigravity (Gemini AI coding assistant), ChatGPT (2D sprite sheet generation), Gemini AI Video Generator (`combined_video.mp4`), `edge-tts` (`en-IN-NeerjaExpressiveNeural` narration voice clips).
 - **Purpose & Scope of Assistance:**
-  - **Code:** Antigravity assisted in authoring the C# gameplay scripts, procedural audio, video player wrapper, and Unity Editor scene-builder scripts.
-  - **2D Visuals & Video:** ChatGPT generated the transparent-background 2D sprite sheets in `Assets/Sprites/` and title backdrop (`UI_Menu_Backdrop.png`), which the team sliced and configured in Unity. Gemini AI Video Generator produced the opening rainfall cutscene (`Assets/Videos/rainfall_intro.mp4`).
+  - **Code:** Antigravity assisted in authoring the C# gameplay scripts, procedural audio/music, video player wrapper, Python TTS generator (`Assets/py tools/generate_tts.py`), and Unity Editor scene-builder scripts.
+  - **2D Visuals & Video:** ChatGPT generated the transparent-background 2D sprite sheets in `Assets/Sprites/` and title/epilogue backdrops, which the team sliced and configured in Unity. Gemini AI Video Generator produced the opening cutscene (`Assets/Videos/combined_video.mp4`).
+  - **Voice Narration:** `edge-tts` (`en-IN-NeerjaExpressiveNeural`) synthesized the 5 narration `.mp3` clips in `Assets/Audio/` (`intro_narration`, `dry_stretch_tip`, `bridge_crossed`, `outro_narration`, `retry_encouragement`).
   - **Documentation:** Antigravity assisted in structuring and drafting this submission brief from the team's design documents (`Rain Runner.docx`, `corePrincipals`).
 - **Team Verification:** All generated code, sliced sprites, video playback, and gameplay paths were compiled, executed, and verified in Unity Play Mode by the team.
 
