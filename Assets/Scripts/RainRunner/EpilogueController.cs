@@ -57,11 +57,12 @@ namespace RainRunner
             }
 
             _timer += Time.deltaTime;
-            float t = Mathf.Clamp01(_timer / 3.5f);
+            // Loop the evaporation-to-cloud cycle smoothly so it remains visible on the Win screen
+            float t = (_timer % 3.2f) / 3.2f;
 
             if (evaporationRect != null)
             {
-                evaporationRect.anchoredPosition = _evapStartPos + new Vector2(0f, t * 70f);
+                evaporationRect.anchoredPosition = _evapStartPos + new Vector2(0f, t * 75f);
             }
 
             if (evaporationImage != null && evaporationFrames != null && evaporationFrames.Length > 0)
@@ -69,7 +70,7 @@ namespace RainRunner
                 int frame = Mathf.FloorToInt(_timer * 4f) % evaporationFrames.Length;
                 evaporationImage.sprite = evaporationFrames[frame];
                 Color c = evaporationImage.color;
-                c.a = Mathf.Sin(t * Mathf.PI);
+                c.a = Mathf.Clamp01(Mathf.Sin(t * Mathf.PI) * 1.35f);
                 evaporationImage.color = c;
             }
 

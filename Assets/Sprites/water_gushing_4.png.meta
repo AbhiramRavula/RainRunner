@@ -1,0 +1,422 @@
+fileFormatVersion: 2
+guid: bf7baef45e8d4734a8003589971498cc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8800143151475838404
+    second: water_gushing_4_0
+  - first:
+      213: 1882740312040128101
+    second: water_gushing_4_1
+  - first:
+      213: -3498282528283721792
+    second: water_gushing_4_2
+  - first:
+      213: -1846606069322557852
+    second: water_gushing_4_3
+  - first:
+      213: -5667442650846250493
+    second: water_gushing_4_4
+  - first:
+      213: 4853553465205317215
+    second: water_gushing_4_5
+  - first:
+      213: 8623275109560171556
+    second: water_gushing_4_6
+  - first:
+      213: -4731742395382521665
+    second: water_gushing_4_7
+  - first:
+      213: -3195048005329038843
+    second: water_gushing_4_8
+  - first:
+      213: 5013427573424070347
+    second: water_gushing_4_9
+  - first:
+      213: -9214435729821208013
+    second: water_gushing_4_10
+  - first:
+      213: -1328012842998817066
+    second: water_gushing_4_11
+  - first:
+      213: 3157485477754889280
+    second: water_gushing_4_12
+  - first:
+      213: 2491516965503847429
+    second: water_gushing_4_13
+  - first:
+      213: 3799938274245467220
+    second: water_gushing_4_14
+  - first:
+      213: 5515112896162179644
+    second: water_gushing_4_15
+  - first:
+      213: -2024388455428838822
+    second: water_gushing_4_16
+  - first:
+      213: -8440490702383531080
+    second: water_gushing_4_17
+  - first:
+      213: 5586461030605159923
+    second: water_gushing_4_18
+  - first:
+      213: 8941118067130288147
+    second: water_gushing_4_19
+  - first:
+      213: -5179570039334455736
+    second: water_gushing_4_20
+  - first:
+      213: -842900762714943455
+    second: water_gushing_4_21
+  - first:
+      213: -6267625794929080354
+    second: water_gushing_4_22
+  - first:
+      213: -3369449949508603135
+    second: water_gushing_4_23
+  - first:
+      213: 2981142170776703109
+    second: water_gushing_4_24
+  - first:
+      213: 4065138275236889851
+    second: water_gushing_4_25
+  - first:
+      213: -4410858774030177057
+    second: water_gushing_4_26
+  - first:
+      213: -6988540473051964532
+    second: water_gushing_4_27
+  - first:
+      213: -651803468765852849
+    second: water_gushing_4_28
+  - first:
+      213: -2086196470135965530
+    second: water_gushing_4_29
+  - first:
+      213: 2250757720007361768
+    second: water_gushing_4_30
+  - first:
+      213: 6352381937383351302
+    second: water_gushing_4_31
+  - first:
+      213: -3163130811090721629
+    second: water_gushing_4_32
+  - first:
+      213: 492683013765846558
+    second: water_gushing_4_33
+  - first:
+      213: -4317993586023272699
+    second: water_gushing_4_34
+  - first:
+      213: -7081284587228684725
+    second: water_gushing_4_35
+  - first:
+      213: -4780681717471760839
+    second: water_gushing_4_36
+  - first:
+      213: 3441132541653239833
+    second: water_gushing_4_37
+  - first:
+      213: -3879083541515055942
+    second: water_gushing_4_38
+  - first:
+      213: 548085888571446043
+    second: water_gushing_4_39
+  - first:
+      213: 1809580358659805812
+    second: water_gushing_4_40
+  - first:
+      213: 7378774563290226163
+    second: water_gushing_4_41
+  - first:
+      213: -2890737258832196593
+    second: water_gushing_4_42
+  - first:
+      213: -4914695567072648771
+    second: water_gushing_4_43
+  - first:
+      213: 3883216682294067627
+    second: water_gushing_4_44
+  - first:
+      213: -2087262233348910986
+    second: water_gushing_4_45
+  - first:
+      213: -7618116206738934688
+    second: water_gushing_4_46
+  - first:
+      213: -5125666362717655989
+    second: water_gushing_4_47
+  - first:
+      213: -6746581452782891551
+    second: water_gushing_4_48
+  - first:
+      213: -8880752022506812524
+    second: water_gushing_4_49
+  - first:
+      213: -6753884438120714904
+    second: water_gushing_4_50
+  - first:
+      213: -3515196165822100129
+    second: water_gushing_4_51
+  - first:
+      213: -8224851829086811527
+    second: water_gushing_4_52
+  - first:
+      213: 6471301851919738578
+    second: water_gushing_4_53
+  - first:
+      213: 5836530485269986604
+    second: water_gushing_4_54
+  - first:
+      213: -30351123963764211
+    second: water_gushing_4_55
+  - first:
+      213: -702460384525797435
+    second: water_gushing_4_56
+  - first:
+      213: -1946164367004978106
+    second: water_gushing_4_57
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: water_gushing_4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 599
+        width: 656
+        height: 599
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f7aeeb2a4c43ec4ebf656de7e4c333e
+      internalID: -8800143151475838404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: water_gushing_4_1
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 599
+        width: 656
+        height: 599
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 749312a5c6671b248a2a0de297cea7c8
+      internalID: 1882740312040128101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: water_gushing_4_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 656
+        height: 599
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2925c93b1d3b8d244a82a2f987171a97
+      internalID: -3498282528283721792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: water_gushing_4_3
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 0
+        width: 656
+        height: 599
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e37a82f38480dc847be5c63a5bcb24d4
+      internalID: -1846606069322557852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8243c380994313b4e813630f91bb6b13
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      water_gushing_4_0: -8800143151475838404
+      water_gushing_4_1: 1882740312040128101
+      water_gushing_4_2: -3498282528283721792
+      water_gushing_4_3: -1846606069322557852
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

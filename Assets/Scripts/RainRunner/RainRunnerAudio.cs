@@ -9,9 +9,9 @@ namespace RainRunner
     public class RainRunnerAudio : MonoBehaviour
     {
         [Header("Volume")]
-        [SerializeField] private float masterVolume = 0.70f;
-        [SerializeField] private float musicVolume = 0.28f;
-        [SerializeField] private float pausedMusicMultiplier = 0.45f;
+        [SerializeField] private float masterVolume = 0.90f;
+        [SerializeField] private float musicVolume = 0.62f;
+        [SerializeField] private float pausedMusicMultiplier = 0.35f;
         [SerializeField] private float ambienceVolume = 0.14f;
 
         [Header("Optional Custom Audio Overrides")]
@@ -224,64 +224,83 @@ namespace RainRunner
         }
 
         /// <summary>
-        /// Calm, looping 8-second Indian-pentatonic river theme with soft drone,
-        /// shimmer pad, plucked water melody, and gentle tabla-like rhythmic pulse.
+        /// Upbeat, high-energy 136 BPM Indian-pentatonic runner theme with driving octave bass,
+        /// crisp plucked lead melody, and punchy kick + tabla/shaker percussion.
         /// </summary>
         private static AudioClip CreateBackgroundMusicClip()
         {
             int sampleRate = 22050;
-            float duration = 8.0f;
+            float stepDur = 60f / 136f * 0.5f; // 136 BPM eighth-note (~0.2206s)
+            int steps = 32;                    // 4 bars of 4/4 (7.06s seamless loop)
+            float duration = steps * stepDur;
             int samples = Mathf.RoundToInt(sampleRate * duration);
             float[] data = new float[samples];
 
-            // Calm C-major pentatonic / Bhupali-style melody (Hz)
+            // Upbeat Bhupali / C-major pentatonic runner hook (Hz)
             float[] melody =
             {
-                261.63f, 293.66f, 329.63f, 392.00f,
-                440.00f, 392.00f, 329.63f, 293.66f,
-                329.63f, 392.00f, 523.25f, 440.00f,
-                392.00f, 329.63f, 293.66f, 261.63f
+                523.25f, 0f,      587.33f, 659.25f, 783.99f, 0f,      659.25f, 587.33f,
+                523.25f, 659.25f, 783.99f, 0f,      880.00f, 783.99f, 659.25f, 587.33f,
+                523.25f, 0f,      659.25f, 783.99f, 1046.50f,0f,      880.00f, 783.99f,
+                659.25f, 783.99f, 880.00f, 783.99f, 659.25f, 587.33f, 523.25f, 392.00f
             };
-            float noteDur = duration / melody.Length; // 0.5s per beat
+            // Driving bass root per bar (C3 -> A2 -> F2 -> G2)
+            float[] bassRoots = { 130.81f, 110.00f, 87.31f, 98.00f };
             System.Random rng = new System.Random(108);
 
             for (int i = 0; i < samples; i++)
             {
                 float t = (float)i / sampleRate;
+                int stepIdx = Mathf.Min(steps - 1, Mathf.FloorToInt(t / stepDur));
+                float localT = t - stepIdx * stepDur;
+                float normT = localT / stepDur;
+                int bar = stepIdx / 8;
 
-                // Soft tanpura-like C3/G3 drone + airy octave shimmer
-                float drone = (Mathf.Sin(2f * Mathf.PI * 130.81f * t) * 0.20f +
-                               Mathf.Sin(2f * Mathf.PI * 196.00f * t) * 0.13f +
-                               Mathf.Sin(2f * Mathf.PI * 523.25f * t) * 0.03f * (0.5f + 0.5f * Mathf.Sin(2f * Mathf.PI * 0.5f * t))) *
-                              (0.84f + 0.16f * Mathf.Sin(2f * Mathf.PI * 0.25f * t));
+                // 1. Driving octave bass pulse on every eighth note
+                float root = bassRoots[bar];
+                float bassFreq = (stepIdx % 2 == 1) ? root * 2f : root;
+                float bassEnv = Mathf.Clamp01(localT * 45f) * Mathf.Pow(1f - normT, 1.3f);
+                float bass = (Mathf.Sin(2f * Mathf.PI * bassFreq * localT) * 0.65f +
+                              Mathf.Sin(2f * Mathf.PI * bassFreq * 2f * localT) * 0.25f) * bassEnv * 0.42f;
 
-                // Plucked water-drop melody note
-                int noteIdx = Mathf.Min(melody.Length - 1, Mathf.FloorToInt(t / noteDur));
-                float localT = t - noteIdx * noteDur;
-                float normT = localT / noteDur;
-                float env = Mathf.Clamp01(localT * 28f) * Mathf.Pow(1f - normT, 1.8f);
-                float freq = melody[noteIdx];
-                float note = (Mathf.Sin(2f * Mathf.PI * freq * localT) * 0.72f +
-                              Mathf.Sin(2f * Mathf.PI * freq * 2f * localT) * 0.16f) * env * 0.40f;
+                // 2. Crisp plucked pentatonic lead + bright shimmer pad
+                float lead = 0f;
+                float freq = melody[stepIdx];
+                if (freq > 0f)
+                {
+                    float env = Mathf.Clamp01(localT * 55f) * Mathf.Pow(1f - normT, 1.45f);
+                    lead = (Mathf.Sin(2f * Mathf.PI * freq * localT) * 0.68f +
+                            Mathf.Sin(2f * Mathf.PI * freq * 2f * localT) * 0.24f +
+                            Mathf.Sin(2f * Mathf.PI * freq * 3f * localT) * 0.08f) * env * 0.44f;
+                }
+                float pad = Mathf.Sin(2f * Mathf.PI * root * 2f * t) * 0.08f +
+                            Mathf.Sin(2f * Mathf.PI * (root * 3f) * t) * 0.05f;
 
-                // Soft tabla-like rhythmic pulse (warm low hit on beats 0,4,8,12; light tap on 2,6,10,14)
+                // 3. Punchy kick on quarter beats (even steps), snappy tabla/snare on backbeats (2, 6), crisp hat on off-beats
                 float perc = 0f;
-                if (noteIdx % 4 == 0 && localT < 0.22f)
+                if (stepIdx % 2 == 0 && localT < 0.14f)
                 {
-                    float pEnv = Mathf.Exp(-localT * 18f);
-                    float pFreq = Mathf.Lerp(135f, 72f, localT / 0.22f);
-                    perc = Mathf.Sin(2f * Mathf.PI * pFreq * localT) * pEnv * 0.22f;
+                    float kEnv = Mathf.Exp(-localT * 24f);
+                    float kFreq = Mathf.Lerp(155f, 52f, localT / 0.14f);
+                    perc += Mathf.Sin(2f * Mathf.PI * kFreq * localT) * kEnv * 0.42f;
                 }
-                else if (noteIdx % 2 == 1 && localT < 0.09f)
+                if (stepIdx % 4 == 2 && localT < 0.10f)
                 {
-                    float sEnv = Mathf.Exp(-localT * 42f);
+                    float snEnv = Mathf.Exp(-localT * 34f);
                     float noise = (float)(rng.NextDouble() * 2.0 - 1.0);
-                    perc = (Mathf.Sin(2f * Mathf.PI * 360f * localT) * 0.18f + noise * 0.08f) * sEnv * 0.16f;
+                    perc += (Mathf.Sin(2f * Mathf.PI * 240f * localT) * 0.35f + noise * 0.45f) * snEnv * 0.34f;
+                }
+                if (stepIdx % 2 == 1 && localT < 0.045f)
+                {
+                    float hEnv = Mathf.Exp(-localT * 70f);
+                    float noise = (float)(rng.NextDouble() * 2.0 - 1.0);
+                    perc += noise * hEnv * 0.14f;
                 }
 
-                // Gentle loop boundary fade to prevent clicks
-                float edgeFade = Mathf.Clamp01(t * 20f) * Mathf.Clamp01((duration - t) * 20f);
-                data[i] = (drone + note + perc) * edgeFade * 0.56f;
+                // Soft-clip saturation + clean loop boundary fade
+                float edgeFade = Mathf.Clamp01(t * 30f) * Mathf.Clamp01((duration - t) * 30f);
+                float mixed = (bass + lead + pad + perc) * 0.92f;
+                data[i] = Mathf.Clamp(mixed, -0.95f, 0.95f) * edgeFade;
             }
 
             AudioClip clip = AudioClip.Create("RainRunnerMusic", samples, 1, sampleRate, false);

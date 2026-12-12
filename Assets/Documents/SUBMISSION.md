@@ -38,15 +38,15 @@
 
 ### Player Objective
 
-- **Win Condition:** Pass under the **Bridge** (`y = 64`) with **Flow > 0**.
-- **Lose Condition:** If **Flow** reaches **0** at any point (e.g., inside the Dry Stretch), the river dries up, movement stops, and a **Retry** button appears to immediately reset the scene.
+- **Win Condition:** Cross the Hyderabad bridge (`y = -225`) and reach the **Bay of Bengal (`y = -320`)** with **RIVER WATER > 0%**.
+- **Lose Condition:** If **Flow** reaches **0** at any point (e.g., inside the Dry Stretch), the riverbed dries to cracked earth, movement stops, and a **Retry** button appears to immediately reset the scene.
 
 ### Core Mechanics (Playable in `RainRunnerMain.unity`)
 
-- **Combined Intro Cutscene (`combined_video.mp4` + `intro_narration.mp3`):** Clicking `PLAY` plays the portrait-native `720×1280` intro video (`FitInParent`) and waits until `intro_narration.mp3` finishes completely before starting gameplay (`SKIP >>` or `Space`/`Enter`/`Esc` skips both immediately).
-- **6-Zone, 320-Unit Downhill River & Indian Seasons (`y = 0` to `-320`):** Gravity-driven `-Y` movement (`7.0` u/s) with portrait-aware camera framing, `-3.5` look-ahead, `A`/`D`/Arrow/Touch-Swipe lane switching, zone-specific bank edges (`Zone_BankEdges_Sheet.png`) & side scenery (`Zone_Banks_Sheet.png`), and seasonal lighting/particle effects (`SeasonAtmosphereController`: Monsoon rain, Autumn leaves, Winter mist, Summer dry-heat dust, Spring blossom petals).
-- **Full 3-Lane Flow Growth + Single-Lane Collision:** `FullChannelFlowTrail` expands across **all 3 lanes** (`0.8` → `6.5` units) as Flow approaches `100`, while `Player`'s `BoxCollider2D` stays single-lane (`0.85 × 0.85`).
-- **Audio & Narration:** Looping procedural pentatonic background music (Menu, Gameplay, ducked on Pause), rain ambience, SFX, and 5 `edge-tts` narration clips (`Assets/Audio/`), all controlled by synced Mute/Unmute speaker icons on Menu, HUD, and Pause.
+- **Combined Intro Cutscene (`combined_video.mp4` + `intro_narration.mp3`):** Clicking `PLAY` plays the portrait-native `720×1280` intro video (`FitInParent`, hidden until frame 0 decodes to prevent white-box flashes) synced with `intro_narration.mp3` (`SKIP >>` or `Space`/`Enter`/`Esc` skips both immediately).
+- **6-Zone, 320-Unit Downhill River & Indian Seasons (`y = 0` to `-320`):** Gravity-driven `-Y` movement (`4.0 → 7.2` u/s smooth ramp) with tight 3-lane camera zoom (`3.65` portrait half-width), `-3.5` look-ahead, `A`/`D`/Arrow/Touch-Swipe lane switching, muted/spotlighted side scenery (`SideFocusCurtains`), and seasonal lighting/particle effects (`SeasonAtmosphereController`: Monsoon rain, Autumn leaves, Winter mist, Summer dry-heat dust, Spring blossom petals).
+- **Animated Wave Crest, Drying Riverbed & Zero-Audio Signposting:** `Player` leads with a 4-frame animated wave crest (`water_gushing_4.png`) into a UV-scrolling feathered wake (`WaterTrail_Soft.png` + `FullChannelFlowTrail` widening `0.8` → `6.5` units), while `RiverVitalityController` visually fades the river water over cracked earth as Flow drops. Every pickup and hazard displays a color-coded pulsing ground ring, contact shadow, and world badge (`+FLOW`, `SAVE`, `!`) via `PickupVisualCue`, paired with `RIVER WATER: X%`, `SAVED IN BANK: X`, labeled `JourneyProgressBar` milestones, and `SwipeOnboardingHint`.
+- **High-Energy Audio, Narration & Reactions:** `136 BPM` procedural Indian-pentatonic runner music (Menu, Gameplay, ducked on Pause & narration), rain ambience, SFX, `5` `edge-tts` narration clips (`Assets/Audio/`), and `12` first-encounter reaction clips (`Assets/Audio/Reactions/`) + `ReactionToast`, all controlled by synced Mute/Unmute speaker icons.
 - **Choice Row (`y = -80`) & Zone Hazards:**
   - **Forest (`0` to `-50`):** `Hazard_LogDebris`, tributary & water clusters.
   - **Villages (`-50` to `-105`):** `Hazard_FarmRunoff`, Choice Row (`ImmediateWater` `+28`, `Hazard_ErodedBank`, `BankInlet` `45` stored with `Prop_RestoredBank_Roots`), `Hazard_Boulder`.
@@ -76,14 +76,15 @@
   - **Tuning & Rendering Assets:** `Assets/Settings/RainRunnerConfig.asset`, `Assets/Settings/RainRunnerVolumeProfile.asset` (URP 2D Bloom), `Assets/Art/Atlas/RainRunnerAtlas.spriteatlas`.
   - **2D Art & Video:** Sliced 2D sprite sheets in `Assets/Sprites/` and combined opening cutscene `Assets/Videos/combined_video.mp4`.
   - **Runtime Scripts (`Assets/Scripts/RainRunner/`):**
-    - `RainRunnerConfig.cs` — Exposed `ScriptableObject` for all movement, Flow, leaf/chute, and camera parameters.
-    - `RainRunnerController.cs` — 3-phase state machine (`LeafSteer`, `ChuteAuto`, `RiverLane`), Flow & Bank Reserve state, animated leaf/stream sprites, Flow-scaled `TrailRenderer`, win/lose triggers.
-    - `RainRunnerCamera.cs` — 2D orthographic follow camera with Leaf-to-River zoom pullback and hazard hit shake.
-    - `RiverPickup.cs` — Trigger handling for `LeafDroplet`, `ImmediateWater`, `BankInlet`, `TrickleDroplet`, and `DebrisHazard`/`Hazard_Boulder`.
+    - `RainRunnerConfig.cs` — Exposed `ScriptableObject` for movement, speed ramp, Flow, leaf/chute, and camera parameters.
+    - `RainRunnerController.cs` — Phase state machine (`LeafSteer`, `SoilCutaway`, `ChuteAuto`, `RiverLane`), Flow & Bank Reserve state, Flow-scaled `TrailRenderer` & drop scale, low-flow tint pulse, win/lose triggers.
+    - `RainRunnerCamera.cs` — 2D orthographic follow camera with portrait 3-lane zoom (`3.65` half-width), `-3.5` look-ahead, and hazard hit shake.
+    - `RiverVitalityController.cs` — Dynamic receding/drying riverbed underlay, low-flow warning vignette (`< 25%`), `SideFocusCurtains`, and UV-scrolling `WaterTrail_Soft` wake.
+    - `RiverPickup.cs` & `PickupVisualCue.cs` — Trigger handling, contact shadows, pulsing Cyan/Green/Red ground rings, and `+FLOW` / `SAVE` / `!` world badges.
     - `RainRunnerGameManager.cs` — Title screen flow, intro cutscene handoff, phase banners, Dry Stretch drain & trickle spawning, Pause & Mute toggles, splash VFX, Dried-Up Marker, Flow HUD, Win & Retry overlays.
     - `SpriteFrameAnimator.cs` — Frame-by-frame 2D sprite & one-shot FX animator (`Player_LeafDrop`, `Player_Stream`, `FX_Splash`, `FX_DryRing`).
-    - `RainRunnerAudio.cs` — Procedural rain ambience and SFX (pickup, bank inlet, hazard thud, win chord, dry-up) with HUD mute toggle.
-    - `RainRunnerIntroPlayer.cs` — Skippable `VideoPlayer` cutscene (`rainfall_intro.mp4`) between Title Screen and gameplay.
+    - `RainRunnerAudio.cs` — `136 BPM` procedural runner BGM, rain ambience, SFX, `5` narration clips, and `12` reaction voice clips with cooldown & music ducking.
+    - `RainRunnerIntroPlayer.cs` — Skippable `VideoPlayer` cutscene (`combined_video.mp4`) with `frameReady` reveal.
   - **Editor Tooling (`Assets/Editor/`):**
     - `BuildRainRunnerScene.cs`, `BuildRainRunnerMainScene.cs`, `BuildRainRunnerArtScene.cs` — Scene builders, SpriteAtlas packer, and URP Bloom setup.
 
@@ -93,7 +94,7 @@
 
 - **Unity Built-in & Official Packages:** URP 2D, Input System, uGUI, built-in `LegacyRuntime.ttf` font.
 - **Design & Scope Framework:** `Assets/Documents/MastercalsssGameJamSKILL_V2.md` (Game Jam Hyderabad 2026 scoping guidelines).
-- **Art / Audio Assets:** None external yet (current scene uses procedurally generated greybox square/circle sprites).
+- **Art / Audio Assets:** Custom sliced 2D sprite sheets in `Assets/Sprites/` (plus `WaterTrail_Soft.png`), `combined_video.mp4` in `Assets/Videos/`, procedural `136 BPM` music/SFX in `RainRunnerAudio.cs`, and `edge-tts` voice clips in `Assets/Audio/`.
 
 ---
 
@@ -103,9 +104,9 @@ Per Section 6 of the Game Jam Hyderabad 2026 Rules & Conditions:
 
 - **Tools Used:** Antigravity (Gemini AI coding assistant), ChatGPT (2D sprite sheet generation), Gemini AI Video Generator (`combined_video.mp4`), `edge-tts` (`en-IN-NeerjaExpressiveNeural` narration voice clips).
 - **Purpose & Scope of Assistance:**
-  - **Code:** Antigravity assisted in authoring the C# gameplay scripts, procedural audio/music, video player wrapper, Python TTS generator (`Assets/py tools/generate_tts.py`), and Unity Editor scene-builder scripts.
-  - **2D Visuals & Video:** ChatGPT generated the transparent-background 2D sprite sheets in `Assets/Sprites/` and title/epilogue backdrops, which the team sliced and configured in Unity. Gemini AI Video Generator produced the opening cutscene (`Assets/Videos/combined_video.mp4`).
-  - **Voice Narration:** `edge-tts` (`en-IN-NeerjaExpressiveNeural`) synthesized the 5 narration `.mp3` clips in `Assets/Audio/` (`intro_narration`, `dry_stretch_tip`, `bridge_crossed`, `outro_narration`, `retry_encouragement`).
+  - **Code:** Antigravity assisted in authoring the C# gameplay scripts, procedural `136 BPM` audio/music, video player wrapper, Python TTS generators (`Assets/py tools/generate_tts.py`, `generate_reaction_tts.py`), and Unity Editor scene-builder scripts.
+  - **2D Visuals & Video:** ChatGPT generated the transparent-background 2D sprite sheets in `Assets/Sprites/` (including `water_gushing_4.png`) and title/epilogue backdrops, which the team sliced and configured in Unity. Gemini AI Video Generator produced the opening cutscene (`Assets/Videos/combined_video.mp4`).
+  - **Voice Narration:** `edge-tts` (`en-IN-NeerjaExpressiveNeural`) synthesized the `5` narration `.mp3` clips in `Assets/Audio/` and `12` short reaction clips in `Assets/Audio/Reactions/`.
   - **Documentation:** Antigravity assisted in structuring and drafting this submission brief from the team's design documents (`Rain Runner.docx`, `corePrincipals`).
 - **Team Verification:** All generated code, sliced sprites, video playback, and gameplay paths were compiled, executed, and verified in Unity Play Mode by the team.
 
@@ -113,8 +114,8 @@ Per Section 6 of the Game Jam Hyderabad 2026 Rules & Conditions:
 
 ## 8. Build Status & Setup Requirements
 
-- **Current State:** Downhill River + Zone Hazards Build (`RainRunnerMain.unity`).
-- **Verification:** Verified in Unity Editor Play Mode (`0` compile errors, `0` console errors) — Title screen (`gameplayActive: false`), skippable `rainfall_intro.mp4` cutscene, downhill `-Y` river movement with camera look-ahead (`-3.5`) and falling rain particles, Bank Inlet + Dry Stretch trickle + Bridge win (`Flow > 0`), and `ResetScene()` direct restart (`TitlePanel` hidden, `gameplayActive: true`) confirmed.
+- **Current State:** Final 6-Zone Seasonal + Zero-Audio Signposting Build (`RainRunnerMain.unity`).
+- **Verification:** Verified in Unity Editor Play Mode (`0` compile errors, `0` console errors/warnings) — Title screen (`TitleTaglineBg`, `gameplayActive: false`), skippable `combined_video.mp4` cutscene (no white-box flash), downhill `-Y` river movement with `water_gushing_4` wave crest, UV-scrolling feathered wake, `RiverVitalityController` receding riverbed, `PickupVisualCue` rings/badges, Bank Inlet + Dry Stretch trickle + Ocean win (`Flow > 0`) with `WinPanel` tap-through fix, and `ResetScene()` direct restart confirmed.
 - **Setup Requirements:**
   - Runs offline; no internet connection, external account, or special controller required.
   - Standard keyboard (`WASD` / `A`/`D` / Arrow keys / `Space` / `Esc`) and mouse.

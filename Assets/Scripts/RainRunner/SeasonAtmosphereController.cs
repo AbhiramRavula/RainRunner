@@ -45,27 +45,27 @@ namespace RainRunner
 
             _monsoonRain = CreateWeatherPS("Season_MonsoonRain", camTransform, rainMat,
                 new Vector3(0f, 9f, 5f), new Vector3(14f, 1f, 1f),
-                new Color(0.72f, 0.92f, 1f, 0.50f), 0.16f, 1.2f, 45f,
-                new Vector2(-1.2f, -14f), stretch: true, lengthScale: 3.5f);
+                new Color(0.72f, 0.92f, 1f, 0.28f), 0.13f, 1.15f, 22f,
+                new Vector2(-1.2f, -14f), stretch: true, lengthScale: 3.2f);
 
             _autumnLeaves = CreateWeatherPS("Season_AutumnLeaves", camTransform, leafMat,
                 new Vector3(0f, 9f, 5f), new Vector3(14f, 1f, 1f),
-                new Color(0.92f, 0.58f, 0.18f, 0.85f), 0.30f, 4.0f, 12f,
+                new Color(0.92f, 0.58f, 0.18f, 0.52f), 0.22f, 3.8f, 6f,
                 new Vector2(1.4f, -3.5f), stretch: false, lengthScale: 1f, spin: true);
 
             _winterMist = CreateWeatherPS("Season_WinterMist", camTransform, softMat,
                 new Vector3(0f, 0f, 5f), new Vector3(14f, 16f, 1f),
-                new Color(0.88f, 0.94f, 1f, 0.14f), 2.8f, 3.8f, 7f,
+                new Color(0.88f, 0.94f, 1f, 0.10f), 2.8f, 3.8f, 5f,
                 new Vector2(0.7f, -0.35f), stretch: false, lengthScale: 1f);
 
             _summerDust = CreateWeatherPS("Season_SummerHeat", camTransform, softMat,
                 new Vector3(0f, -6f, 5f), new Vector3(14f, 8f, 1f),
-                new Color(1.00f, 0.82f, 0.42f, 0.35f), 0.22f, 2.8f, 16f,
+                new Color(1.00f, 0.82f, 0.42f, 0.22f), 0.18f, 2.6f, 9f,
                 new Vector2(0.4f, 1.8f), stretch: false, lengthScale: 1f);
 
             _springPetals = CreateWeatherPS("Season_SpringPetals", camTransform, leafMat,
                 new Vector3(0f, 9f, 5f), new Vector3(14f, 1f, 1f),
-                new Color(1.00f, 0.80f, 0.88f, 0.85f), 0.24f, 4.2f, 14f,
+                new Color(1.00f, 0.80f, 0.88f, 0.52f), 0.19f, 4.0f, 7f,
                 new Vector2(-1.1f, -3.2f), stretch: false, lengthScale: 1f, spin: true);
         }
 

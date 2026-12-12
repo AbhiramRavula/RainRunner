@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a6c430b5a2c23f348a821db92e23b35d
+guid: e563efa38d45cdc44b38ec5ffc28dc0e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3202463412586340966
-    second: SoilCutaway_0
+      213: 2293119648393594223
+    second: WaterTrail_Soft_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -40,9 +40,9 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapU: 1
-    wrapV: 1
-    wrapW: 1
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
@@ -57,7 +57,7 @@ TextureImporter:
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 8
+  textureType: 0
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SoilCutaway_0
+      name: WaterTrail_Soft_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1280
-        height: 720
+        x: 34
+        y: 18
+        width: 186
+        height: 93
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 662e461a18f617c20800000000000000
-      internalID: 3202463412586340966
+      spriteID: f6508f5bb2cc2df10800000000000000
+      internalID: 2293119648393594223
       vertices: []
       indices: 
       edges: []
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SoilCutaway_0: 3202463412586340966
+      WaterTrail_Soft_0: 2293119648393594223
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -95,6 +95,9 @@ namespace RainRunner
         private int _totalHazardsInScene;
         private float _reactionToastTimer;
         private Sprite _dropletSprite;
+        private GameObject _swipeHintGo;
+        private float _swipeHintTimer;
+        private int _initialLane;
         private const string BestFlowPrefKey = "RainRunner_BestFlow";
 
         private static readonly System.Collections.Generic.Dictionary<string, string> ReactionTexts =
@@ -180,6 +183,8 @@ namespace RainRunner
 
             RefreshHud();
             UpdateMuteIcon();
+            BuildJourneyMilestones();
+            CreateSwipeHint();
 
             if (titlePanel != null && !s_SkipTitleOnReload)
             {
@@ -220,6 +225,14 @@ namespace RainRunner
             audioManager?.SetMusicPausedDuck(false);
             audioManager?.StartAmbience();
             UpdatePhaseBanner();
+
+            if (reactionToastPanel != null && reactionToastText != null)
+            {
+                reactionToastText.text = "GOAL: REACH THE SEA WITH FLOW > 0!";
+                reactionToastText.color = new Color(0.55f, 0.96f, 1f, 1f);
+                reactionToastPanel.SetActive(true);
+                _reactionToastTimer = 3.5f;
+            }
         }
 
         private void OnMuteClicked()
@@ -300,6 +313,15 @@ namespace RainRunner
             {
                 UpdatePhaseBanner();
                 return;
+            }
+
+            if (_swipeHintGo != null && _swipeHintGo.activeSelf)
+            {
+                _swipeHintTimer += Time.deltaTime;
+                if (player.CurrentLane != _initialLane || _swipeHintTimer > 4.5f)
+                {
+                    _swipeHintGo.SetActive(false);
+                }
             }
 
             if (_reactionToastTimer > 0f)
@@ -489,6 +511,18 @@ namespace RainRunner
         private void ReleaseStoredTrickle()
         {
             float stored = player.ConsumeAllStoredFlow();
+            if (reactionToastPanel != null && reactionToastText != null)
+            {
+                reactionToastText.text = stored > 0f
+                    ? "SAVED WATER RETURNING -> RIGHT LANE!"
+                    : "DRY SEASON — DODGE HAZARDS TO SURVIVE!";
+                reactionToastText.color = stored > 0f
+                    ? new Color(0.55f, 1f, 0.68f, 1f)
+                    : new Color(1f, 0.78f, 0.35f, 1f);
+                reactionToastPanel.SetActive(true);
+                _reactionToastTimer = 3.2f;
+            }
+
             if (stored <= 0f || TrickleCount <= 0)
             {
                 return;
@@ -561,12 +595,13 @@ namespace RainRunner
 
             if (flowValueText != null)
             {
-                flowValueText.text = $"FLOW: {Mathf.CeilToInt(player.CurrentFlow)} / {Mathf.RoundToInt(player.MaxFlow)}";
+                int pct = Mathf.RoundToInt(ratio * 100f);
+                flowValueText.text = $"RIVER WATER: {pct}%";
             }
 
             if (storedFlowText != null)
             {
-                storedFlowText.text = $"BANK STORED: {Mathf.RoundToInt(player.StoredFlow)}";
+                storedFlowText.text = $"SAVED IN BANK: {Mathf.RoundToInt(player.StoredFlow)}";
             }
         }
 
@@ -647,6 +682,114 @@ namespace RainRunner
             s_SkipTitleOnReload = false;
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        private void BuildJourneyMilestones()
+        {
+            if (journeyMarker == null || journeyMarker.parent == null || winAtBridge || Mathf.Abs(OceanY) < 1f)
+            {
+                return;
+            }
+
+            Transform track = journeyMarker.parent;
+            if (track.Find("MilestoneTicks") != null) return;
+
+            GameObject holder = new GameObject("MilestoneTicks", typeof(RectTransform));
+            holder.transform.SetParent(track, false);
+            holder.transform.SetAsFirstSibling();
+            RectTransform hrt = holder.GetComponent<RectTransform>();
+            hrt.anchorMin = new Vector2(0f, 1f);
+            hrt.anchorMax = new Vector2(1f, 1f);
+            hrt.pivot = new Vector2(0.5f, 1f);
+            hrt.anchoredPosition = Vector2.zero;
+            hrt.sizeDelta = new Vector2(0f, journeyTrackHeight);
+
+            (string label, float yPos, Color col)[] ticks =
+            {
+                ("Choice", -80f, new Color(0.55f, 1f, 0.65f, 0.95f)),
+                ("Dry", -165f, new Color(1f, 0.72f, 0.32f, 0.95f)),
+                ("Bridge", BridgeY, new Color(1f, 0.88f, 0.45f, 0.95f)),
+                ("Sea", OceanY, new Color(0.35f, 0.92f, 1f, 0.95f)),
+            };
+
+            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            foreach (var (label, yPos, col) in ticks)
+            {
+                float norm = Mathf.Clamp01(yPos / OceanY);
+                GameObject tick = new GameObject($"Tick_{label}", typeof(RectTransform), typeof(Image));
+                tick.transform.SetParent(holder.transform, false);
+                RectTransform trt = tick.GetComponent<RectTransform>();
+                trt.anchorMin = new Vector2(0.5f, 1f);
+                trt.anchorMax = new Vector2(0.5f, 1f);
+                trt.pivot = new Vector2(0.5f, 0.5f);
+                trt.anchoredPosition = new Vector2(0f, -norm * journeyTrackHeight);
+                trt.sizeDelta = new Vector2(20f, 3f);
+                tick.GetComponent<Image>().color = col;
+
+                GameObject lbl = new GameObject("LabelBg", typeof(RectTransform), typeof(Image));
+                lbl.transform.SetParent(tick.transform, false);
+                RectTransform lrt = lbl.GetComponent<RectTransform>();
+                lrt.anchorMin = new Vector2(0f, 0.5f);
+                lrt.anchorMax = new Vector2(0f, 0.5f);
+                lrt.pivot = new Vector2(1f, 0.5f);
+                lrt.anchoredPosition = new Vector2(-14f, 0f);
+                lrt.sizeDelta = new Vector2(88f, 26f);
+                Image lbg = lbl.GetComponent<Image>();
+                lbg.color = new Color(0.03f, 0.09f, 0.16f, 0.78f);
+                lbg.raycastTarget = false;
+
+                GameObject txtGo = new GameObject("Label", typeof(RectTransform), typeof(Text));
+                txtGo.transform.SetParent(lbl.transform, false);
+                RectTransform trt2 = txtGo.GetComponent<RectTransform>();
+                trt2.anchorMin = Vector2.zero;
+                trt2.anchorMax = Vector2.one;
+                trt2.sizeDelta = new Vector2(-8f, -2f);
+                Text t = txtGo.GetComponent<Text>();
+                t.font = font;
+                t.text = label;
+                t.fontSize = 19;
+                t.fontStyle = FontStyle.Bold;
+                t.alignment = TextAnchor.MiddleCenter;
+                t.resizeTextForBestFit = true;
+                t.resizeTextMinSize = 14;
+                t.resizeTextMaxSize = 20;
+                t.color = col;
+                Shadow sh = txtGo.AddComponent<Shadow>();
+                sh.effectColor = new Color(0f, 0f, 0f, 0.9f);
+                sh.effectDistance = new Vector2(1f, -1f);
+            }
+        }
+
+        private void CreateSwipeHint()
+        {
+            if (hudRoot == null || player == null) return;
+            _initialLane = player.CurrentLane;
+
+            _swipeHintGo = new GameObject("SwipeOnboardingHint", typeof(RectTransform), typeof(Image));
+            _swipeHintGo.transform.SetParent(hudRoot.transform, false);
+            RectTransform rt = _swipeHintGo.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.34f);
+            rt.anchorMax = new Vector2(0.5f, 0.34f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = Vector2.zero;
+            rt.sizeDelta = new Vector2(380f, 48f);
+            Image bg = _swipeHintGo.GetComponent<Image>();
+            bg.color = new Color(0.03f, 0.12f, 0.22f, 0.86f);
+            bg.raycastTarget = false;
+
+            GameObject txtGo = new GameObject("Text", typeof(RectTransform), typeof(Text));
+            txtGo.transform.SetParent(_swipeHintGo.transform, false);
+            RectTransform trt = txtGo.GetComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.sizeDelta = new Vector2(-16f, -4f);
+            Text txt = txtGo.GetComponent<Text>();
+            txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            txt.text = "<-  A / D  or  SWIPE TO STEER  ->";
+            txt.fontSize = 18;
+            txt.fontStyle = FontStyle.Bold;
+            txt.alignment = TextAnchor.MiddleCenter;
+            txt.color = new Color(0.68f, 0.96f, 1f, 1f);
         }
 
         private static Sprite CreateCircleSprite(int size)

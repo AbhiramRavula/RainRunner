@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: bb41860a94ebdfd4eb0e531f20aa9693
+guid: 3b923336bbd0c8c40a259be46ae3c8a0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8891698081332789055
-    second: OceanWin_0
+      213: 522713017684577593
+    second: Fix_15_OceanWin_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: OceanWin_0
+      name: Fix_15_OceanWin_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1280
-        height: 720
+        width: 540
+        height: 1170
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f3ffcd37b48a56b70800000000000000
-      internalID: 8891698081332789055
+      spriteID: 93dcf8a58bc014700800000000000000
+      internalID: 522713017684577593
       vertices: []
       indices: 
       edges: []
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      OceanWin_0: 8891698081332789055
+      Fix_15_OceanWin_0: 522713017684577593
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

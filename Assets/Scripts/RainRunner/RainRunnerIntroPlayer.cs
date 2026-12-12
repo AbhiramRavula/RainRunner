@@ -48,6 +48,11 @@ namespace RainRunner
             {
                 introPanel.SetActive(true);
             }
+            if (videoSurface != null)
+            {
+                // Keep RawImage hidden until the first video frame is decoded (prevents white box flash)
+                videoSurface.enabled = false;
+            }
 
             videoPlayer.enabled = true;
             videoPlayer.renderMode = VideoRenderMode.RenderTexture;
@@ -90,6 +95,10 @@ namespace RainRunner
                         Destroy(_rt);
                     }
                     _rt = new RenderTexture(w, h, 0);
+                    RenderTexture prev = RenderTexture.active;
+                    RenderTexture.active = _rt;
+                    GL.Clear(true, true, Color.black);
+                    RenderTexture.active = prev;
                     vp.targetTexture = _rt;
                     if (videoSurface != null)
                     {
@@ -110,7 +119,23 @@ namespace RainRunner
 
             if (_playing && vp != null)
             {
+                vp.sendFrameReadyEvents = true;
+                vp.frameReady -= OnFirstFrameReady;
+                vp.frameReady += OnFirstFrameReady;
                 vp.Play();
+            }
+        }
+
+        private void OnFirstFrameReady(VideoPlayer vp, long frameIdx)
+        {
+            if (vp != null)
+            {
+                vp.frameReady -= OnFirstFrameReady;
+                vp.sendFrameReadyEvents = false;
+            }
+            if (videoSurface != null)
+            {
+                videoSurface.enabled = true;
             }
         }
 

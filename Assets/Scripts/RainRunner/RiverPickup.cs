@@ -26,6 +26,7 @@ namespace RainRunner
         [SerializeField] private float flowAmount = 28f;
 
         private bool _consumed;
+        private PickupVisualCue _visualCue;
 
         private void Awake()
         {
@@ -37,12 +38,23 @@ namespace RainRunner
                     gameObject.AddComponent<PickupIdleBob>();
                 }
             }
+
+            _visualCue = GetComponent<PickupVisualCue>();
+            if (_visualCue == null)
+            {
+                _visualCue = gameObject.AddComponent<PickupVisualCue>();
+            }
+            _visualCue.Initialize(kind);
         }
 
         public void Configure(PickupKind pickupKind, float amount)
         {
             kind = pickupKind;
             flowAmount = amount;
+            if (_visualCue != null)
+            {
+                _visualCue.Initialize(kind);
+            }
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -104,6 +116,7 @@ namespace RainRunner
                         c.a = 0.4f;
                         sr.color = c;
                     }
+                    _visualCue?.DimOnHit();
                     break;
             }
         }

@@ -433,10 +433,9 @@ namespace RainRunner
             pos.y += sign * currentSpeed * Time.deltaTime;
             transform.position = pos;
 
-            // Gentle banking tilt while switching lanes (stream head points downhill at 180 deg)
-            float baseAngle = sign < 0f ? 180f : 0f;
-            float targetTilt = Mathf.Clamp(dx * (sign < 0f ? 10f : -10f), -18f, 18f);
-            float nextZ = Mathf.LerpAngle(transform.eulerAngles.z, baseAngle + targetTilt, 12f * Time.deltaTime);
+            // Gentle banking tilt while switching lanes (Hero_Raindrop has rounded head down, pointed tail up)
+            float targetTilt = Mathf.Clamp(dx * -10f, -18f, 18f);
+            float nextZ = Mathf.LerpAngle(transform.eulerAngles.z, targetTilt, 12f * Time.deltaTime);
             transform.rotation = Quaternion.Euler(0f, 0f, nextZ);
 
             if (fullChannelTrail != null)
@@ -455,14 +454,30 @@ namespace RainRunner
 
         private void UpdateSpriteFlash()
         {
-            if (_spriteRenderer == null || _flashTimer <= 0f)
+            if (_spriteRenderer == null)
             {
                 return;
             }
 
-            _flashTimer -= Time.unscaledDeltaTime;
-            float t = Mathf.Clamp01(_flashTimer / _flashDuration);
-            _spriteRenderer.color = Color.Lerp(_baseSpriteColor, _flashColor, t);
+            if (_flashTimer > 0f)
+            {
+                _flashTimer -= Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(_flashTimer / _flashDuration);
+                _spriteRenderer.color = Color.Lerp(_baseSpriteColor, _flashColor, t);
+                return;
+            }
+
+            // #2: Below 25% Flow in river phase, gently pulse the droplet warning tint
+            float ratio = MaxFlow > 0f ? Mathf.Clamp01(CurrentFlow / MaxFlow) : 0f;
+            if (Phase == PlayerPhase.RiverLane && State == RunState.Playing && ratio < 0.25f)
+            {
+                float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 7f);
+                _spriteRenderer.color = Color.Lerp(_baseSpriteColor, new Color(1f, 0.42f, 0.34f, 1f), pulse * 0.72f);
+            }
+            else
+            {
+                _spriteRenderer.color = _baseSpriteColor;
+            }
         }
 
         public void AddFlow(float amount)
@@ -561,6 +576,13 @@ namespace RainRunner
                 float cMax = config != null ? config.fullChannelMaxWidth : 6.5f;
                 // Smoothly spread across all 3 lanes as Flow approaches MaxFlow
                 fullChannelTrail.widthMultiplier = Mathf.Lerp(cMin, cMax, ratio);
+            }
+
+            // #2: Visually grow/shrink the Hero Raindrop itself in RiverLane phase so volume is felt immediately
+            if (Phase == PlayerPhase.RiverLane)
+            {
+                float dropScale = Mathf.Lerp(0.66f, 1.34f, ratio);
+                transform.localScale = _baseScale * dropScale;
             }
         }
     }

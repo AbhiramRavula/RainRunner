@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a34abf3f5c9bb2f43a04801f32048303
+guid: 1385f988006b22647959e7c7b6ee2288
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1408437573596956881
-    second: TitleScreen_0
+      213: 5480271335817260377
+    second: Hero_Raindrop_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: TitleScreen_0
+      name: Hero_Raindrop_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1280
-        height: 720
+        x: 44
+        y: 22
+        width: 168
+        height: 217
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f27b0713d79347ce0800000000000000
-      internalID: -1408437573596956881
+      spriteID: 95da4248eb5dd0c40800000000000000
+      internalID: 5480271335817260377
       vertices: []
       indices: 
       edges: []
@@ -164,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      TitleScreen_0: -1408437573596956881
+      Hero_Raindrop_0: 5480271335817260377
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
