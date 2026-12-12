@@ -43,7 +43,7 @@ MonoBehaviour:
   fullChannelMinWidth: 0.8
   fullChannelMaxWidth: 6.5
   leafCameraSize: 4.8
-  riverCameraSize: 7.5
+  riverCameraSize: 6.2
   cameraZoomSpeed: 4
   shakeDuration: 0.18
   shakeMagnitude: 0.22

@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 3f28f7c7b8f0e6e4b9931bc29a9c235c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8669960623310990181
+    second: Cursor_WaterDrop_0
+  - first:
+      213: -7345202098127412157
+    second: Cursor_WaterDrop_1
+  - first:
+      213: -3306753188247694174
+    second: Cursor_WaterDrop_2
+  - first:
+      213: -1845579834076136553
+    second: Cursor_WaterDrop_3
+  - first:
+      213: -6963052028351020085
+    second: Cursor_WaterDrop_4
+  - first:
+      213: -2715980151393146668
+    second: Cursor_WaterDrop_5
+  - first:
+      213: -3252199169594795380
+    second: Cursor_WaterDrop_6
+  - first:
+      213: 2608665008128468080
+    second: Cursor_WaterDrop_7
+  - first:
+      213: -22128518638070193
+    second: Cursor_WaterDrop_8
+  - first:
+      213: -133819685526983614
+    second: Cursor_WaterDrop_9
+  - first:
+      213: -8128144743515850096
+    second: Cursor_WaterDrop_10
+  - first:
+      213: 4259519009593741759
+    second: Cursor_WaterDrop_11
+  - first:
+      213: -4286858813325687633
+    second: Cursor_WaterDrop_12
+  - first:
+      213: -7258651888149077061
+    second: Cursor_WaterDrop_13
+  - first:
+      213: -2572579134494390253
+    second: Cursor_WaterDrop_14
+  - first:
+      213: 380187117196429584
+    second: Cursor_WaterDrop_15
+  - first:
+      213: 2536264922010295391
+    second: Cursor_WaterDrop_16
+  - first:
+      213: 1556988797130434357
+    second: Cursor_WaterDrop_17
+  - first:
+      213: -6789699342465201038
+    second: Cursor_WaterDrop_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 900
+        width: 220
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b63116043e15870800000000000000
+      internalID: 8669960623310990181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_1
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 1198
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34469a9bb99901a90800000000000000
+      internalID: -7345202098127412157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1268
+        height: 1152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a41b96ce7d0c12d0800000000000000
+      internalID: -3306753188247694174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_3
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 1101
+        width: 12
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b74415bee2366e0800000000000000
+      internalID: -1845579834076136553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 729
+        width: 64
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3039172154e5f90800000000000000
+      internalID: -6963052028351020085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_5
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 693
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d823333176ee4ad0800000000000000
+      internalID: -2715980151393146668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_6
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 685
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a5b7d061eddd2d0800000000000000
+      internalID: -3252199169594795380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_7
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 675
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0742d7be007d33420800000000000000
+      internalID: 2608665008128468080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_8
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 618
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f461c23ca3261bff0800000000000000
+      internalID: -22128518638070193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_9
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 516
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ca53c74b3942ef0800000000000000
+      internalID: -133819685526983614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_10
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 268
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a77c7ab67033f80800000000000000
+      internalID: -8128144743515850096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_11
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 158
+        width: 58
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1dbd8a8f9dc1b30800000000000000
+      internalID: 4259519009593741759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_12
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 200
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa4487d3f940284c0800000000000000
+      internalID: -4286858813325687633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_13
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 194
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb3e7a2d096144b90800000000000000
+      internalID: -7258651888149077061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_14
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 128
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31841e348ec5c4cd0800000000000000
+      internalID: -2572579134494390253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_15
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 79
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0194ca43b22b64500800000000000000
+      internalID: 380187117196429584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_16
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 61
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c15b4428f923320800000000000000
+      internalID: 2536264922010295391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_17
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 22
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 537e83ccf098b9510800000000000000
+      internalID: 1556988797130434357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cursor_WaterDrop_18
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 36
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c88a0eb6426c1a0800000000000000
+      internalID: -6789699342465201038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cursor_WaterDrop_0: 8669960623310990181
+      Cursor_WaterDrop_1: -7345202098127412157
+      Cursor_WaterDrop_10: -8128144743515850096
+      Cursor_WaterDrop_11: 4259519009593741759
+      Cursor_WaterDrop_12: -4286858813325687633
+      Cursor_WaterDrop_13: -7258651888149077061
+      Cursor_WaterDrop_14: -2572579134494390253
+      Cursor_WaterDrop_15: 380187117196429584
+      Cursor_WaterDrop_16: 2536264922010295391
+      Cursor_WaterDrop_17: 1556988797130434357
+      Cursor_WaterDrop_18: -6789699342465201038
+      Cursor_WaterDrop_2: -3306753188247694174
+      Cursor_WaterDrop_3: -1845579834076136553
+      Cursor_WaterDrop_4: -6963052028351020085
+      Cursor_WaterDrop_5: -2715980151393146668
+      Cursor_WaterDrop_6: -3252199169594795380
+      Cursor_WaterDrop_7: 2608665008128468080
+      Cursor_WaterDrop_8: -22128518638070193
+      Cursor_WaterDrop_9: -133819685526983614
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -60,6 +60,8 @@ namespace RainRunner
         [SerializeField] private Text flowValueText;
         [SerializeField] private Text storedFlowText;
         [SerializeField] private Text statusBannerText;
+        [SerializeField] private RectTransform journeyMarker;
+        [SerializeField] private float journeyTrackHeight = 200f;
         [SerializeField] private Button pauseButton;
         [SerializeField] private Button muteButton;
         [SerializeField] private Image muteButtonImage;
@@ -86,7 +88,11 @@ namespace RainRunner
         private bool _trickleReleased;
         private bool _bridgeCrossed;
         private bool _isPaused;
+        private int _waterPickupsCollected;
+        private int _hazardsHit;
+        private int _totalHazardsInScene;
         private Sprite _dropletSprite;
+        private const string BestFlowPrefKey = "RainRunner_BestFlow";
 
         public bool HasSoilCutaway => soilCutaway != null;
         public bool BridgeCrossed => _bridgeCrossed;
@@ -131,6 +137,17 @@ namespace RainRunner
             if (winPanel != null) winPanel.SetActive(false);
             if (pausePanel != null) pausePanel.SetActive(false);
             if (driedUpMarker != null) driedUpMarker.SetActive(false);
+
+            // Count hazards placed in the scene for end-of-run "Hazards Dodged" stat
+            foreach (RiverPickup rp in FindObjectsByType<RiverPickup>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (rp != null && rp.name.Contains("Debris") || rp.name.Contains("Runoff") || rp.name.Contains("Sewage") ||
+                    rp.name.Contains("Waste") || rp.name.Contains("Toxic") || rp.name.Contains("Encroach") ||
+                    rp.name.Contains("Boulder") || rp.name.Contains("Silt") || rp.name.Contains("Eroded"))
+                {
+                    _totalHazardsInScene++;
+                }
+            }
         }
 
         private void Start()
@@ -203,6 +220,7 @@ namespace RainRunner
 
         public void NotifyPickupCollected(Vector3 position, bool isBankInlet)
         {
+            _waterPickupsCollected++;
             if (isBankInlet) audioManager?.PlayInlet();
             else audioManager?.PlayPickup();
 
@@ -211,6 +229,7 @@ namespace RainRunner
 
         public void NotifyHazardHit(Vector3 position)
         {
+            _hazardsHit++;
             audioManager?.PlayHazard();
         }
 
@@ -248,6 +267,11 @@ namespace RainRunner
             }
 
             float playerY = player.transform.position.y;
+            if (journeyMarker != null && !winAtBridge)
+            {
+                float progress = Mathf.Clamp01(playerY / OceanY); // OceanY is negative (-320)
+                journeyMarker.anchoredPosition = new Vector2(0f, -progress * journeyTrackHeight);
+            }
             float minDryY = Mathf.Min(DryStartY, DryEndY);
             float maxDryY = Mathf.Max(DryStartY, DryEndY);
             bool inDryStretch = playerY >= minDryY && playerY <= maxDryY;
@@ -544,9 +568,18 @@ namespace RainRunner
 
             if (winDetailsText != null && player != null)
             {
+                int flowLeft = Mathf.CeilToInt(player.CurrentFlow);
+                int bestFlow = PlayerPrefs.GetInt(BestFlowPrefKey, 0);
+                if (flowLeft > bestFlow)
+                {
+                    bestFlow = flowLeft;
+                    PlayerPrefs.SetInt(BestFlowPrefKey, bestFlow);
+                    PlayerPrefs.Save();
+                }
+                int dodged = Mathf.Max(0, _totalHazardsInScene - _hazardsHit);
                 winDetailsText.text = winAtBridge
-                    ? $"Passed under the bridge with {Mathf.CeilToInt(player.CurrentFlow)} Flow!"
-                    : $"Reached the Bay of Bengal with {Mathf.CeilToInt(player.CurrentFlow)} Flow!";
+                    ? $"Flow: {flowLeft} (Best: {bestFlow})\nPickups: {_waterPickupsCollected}  |  Dodged: {dodged}"
+                    : $"Flow: {flowLeft}  |  Best Flow: {bestFlow}\nWater Pickups: {_waterPickupsCollected}  |  Dodged: {dodged}";
             }
 
             if (winPanel != null)

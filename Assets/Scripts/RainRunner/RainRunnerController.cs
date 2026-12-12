@@ -69,10 +69,20 @@ namespace RainRunner
         private bool _touchSwipeHandled;
         private RainRunnerGameManager _gameManager;
         private RainRunnerCamera _runnerCamera;
+        private SpriteRenderer _spriteRenderer;
+        private Color _baseSpriteColor = Color.white;
+        private float _flashTimer;
+        private float _flashDuration;
+        private Color _flashColor;
 
         private void Awake()
         {
             _baseScale = transform.localScale;
+            _spriteRenderer = GetComponent<SpriteRenderer>();
+            if (_spriteRenderer != null)
+            {
+                _baseSpriteColor = _spriteRenderer.color;
+            }
             if (riverTrail == null)
             {
                 riverTrail = GetComponent<TrailRenderer>();
@@ -134,6 +144,8 @@ namespace RainRunner
 
         private void Update()
         {
+            UpdateSpriteFlash();
+
             if (!GameplayActive || State != RunState.Playing || Time.timeScale == 0f)
             {
                 return;
@@ -398,15 +410,41 @@ namespace RainRunner
             float sign = config != null ? config.downhillSign : downhillSign;
 
             Vector3 pos = transform.position;
+            float dx = _targetX - pos.x;
             pos.x = Mathf.MoveTowards(pos.x, _targetX, switchSpeed * Time.deltaTime);
             pos.y += sign * fwdSpeed * Time.deltaTime;
             transform.position = pos;
+
+            // Gentle banking tilt while switching lanes (stream head points downhill at 180 deg)
+            float baseAngle = sign < 0f ? 180f : 0f;
+            float targetTilt = Mathf.Clamp(dx * (sign < 0f ? 10f : -10f), -18f, 18f);
+            float nextZ = Mathf.LerpAngle(transform.eulerAngles.z, baseAngle + targetTilt, 12f * Time.deltaTime);
+            transform.rotation = Quaternion.Euler(0f, 0f, nextZ);
 
             if (fullChannelTrail != null)
             {
                 // Keep the expanding river surge centered on x=0 while trailing downhill behind the player
                 fullChannelTrail.transform.position = new Vector3(0f, pos.y, pos.z + 0.15f);
             }
+        }
+
+        public void FlashTint(Color color, float duration = 0.22f)
+        {
+            _flashColor = color;
+            _flashDuration = Mathf.Max(0.05f, duration);
+            _flashTimer = _flashDuration;
+        }
+
+        private void UpdateSpriteFlash()
+        {
+            if (_spriteRenderer == null || _flashTimer <= 0f)
+            {
+                return;
+            }
+
+            _flashTimer -= Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(_flashTimer / _flashDuration);
+            _spriteRenderer.color = Color.Lerp(_baseSpriteColor, _flashColor, t);
         }
 
         public void AddFlow(float amount)

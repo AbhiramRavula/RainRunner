@@ -49,6 +49,7 @@ namespace RainRunner.Editor
             config.oceanY = -320f;
             config.dryStretchDrainPerSecond = 11f;
             config.trickleDropletCount = 5;
+            config.riverCameraSize = 6.2f;
             EditorUtility.SetDirty(config);
 
             CreateSpriteAtlas();
@@ -151,10 +152,10 @@ namespace RainRunner.Editor
                         : (y > -280f ? edgeHills : edgeCoast)));
 
                     CreateWorldSprite($"BankL_{y:F0}", river.transform, zoneEdge,
-                        new Vector3(-4.2f, y, -0.05f), 5.2f, Color.white, 2);
+                        new Vector3(-4.2f, y, -0.05f), 5.75f, Color.white, 2);
 
                     GameObject bR = CreateWorldSprite($"BankR_{y:F0}", river.transform, zoneEdge,
-                        new Vector3(4.2f, y, -0.05f), 5.2f, Color.white, 2);
+                        new Vector3(4.2f, y, -0.05f), 5.75f, Color.white, 2);
                     bR.GetComponent<SpriteRenderer>().flipX = true;
                 }
             }
@@ -514,6 +515,45 @@ namespace RainRunner.Editor
             PlacePair(parent, "CityProps", city, new[] { -170f, -190f, -210f }, 3.6f);
             PlacePair(parent, "HillsProps", hills, new[] { -236f, -254f, -272f }, 3.6f);
             PlacePair(parent, "CoastProps", coast, new[] { -288f, -304f }, 3.6f);
+
+            // Outer scenery rows (2nd & 3rd layers for landscape fill with depth tinting)
+            Sprite bushes = GetSprite(sprites, "Prop_BankBushes");
+            Sprite reeds = GetSprite(sprites, "Prop_ReedsFlowers");
+            Sprite crop = GetSprite(sprites, "Prop_CropFieldEdge");
+
+            PlaceOuterZone(parent, "OuterForest", forest, bushes, 2f, -48f, 11f);
+            PlaceOuterZone(parent, "OuterVillage", village, crop ?? bushes, -52f, -104f, 11.5f);
+            PlaceOuterZone(parent, "OuterTown", town, bushes, -106f, -158f, 11.5f);
+            PlaceOuterZone(parent, "OuterCity", city, bushes, -162f, -222f, 12f);
+            PlaceOuterZone(parent, "OuterHills", hills, bushes ?? reeds, -226f, -278f, 12f);
+            PlaceOuterZone(parent, "OuterCoast", coast, reeds ?? bushes, -282f, -326f, 11.5f);
+        }
+
+        private static void PlaceOuterZone(Transform parent, string prefix, Sprite mainSp, Sprite accentSp, float startY, float endY, float stepY)
+        {
+            if (mainSp == null) return;
+            Color midTint = new Color(0.84f, 0.86f, 0.84f, 1f);
+            Color farTint = new Color(0.70f, 0.74f, 0.72f, 1f);
+            int idx = 0;
+
+            for (float y = startY; y >= endY; y -= stepY)
+            {
+                bool flip = (idx % 2) == 1;
+                Sprite s2 = (idx % 3 == 2 && accentSp != null) ? accentSp : mainSp;
+                Sprite s3 = (idx % 2 == 0 && accentSp != null) ? accentSp : mainSp;
+
+                var l2 = CreateWorldSprite($"{prefix}_M_L_{idx}", parent, s2, new Vector3(-7.4f, y - (idx % 2) * 2.5f, 0.01f), 4.6f + (idx % 2) * 0.5f, midTint, 1);
+                var r2 = CreateWorldSprite($"{prefix}_M_R_{idx}", parent, s2, new Vector3(7.4f, y - 3.5f, 0.01f), 4.6f + ((idx + 1) % 2) * 0.5f, midTint, 1);
+                l2.GetComponent<SpriteRenderer>().flipX = flip;
+                r2.GetComponent<SpriteRenderer>().flipX = !flip;
+
+                var l3 = CreateWorldSprite($"{prefix}_F_L_{idx}", parent, s3, new Vector3(-11.0f, y - 4.5f, 0.02f), 5.3f, farTint, 0);
+                var r3 = CreateWorldSprite($"{prefix}_F_R_{idx}", parent, s3, new Vector3(11.0f, y - 1.5f, 0.02f), 5.3f, farTint, 0);
+                l3.GetComponent<SpriteRenderer>().flipX = !flip;
+                r3.GetComponent<SpriteRenderer>().flipX = flip;
+
+                idx++;
+            }
         }
 
         private static void PlacePair(Transform parent, string prefix, Sprite sprite, float[] yPositions, float size)

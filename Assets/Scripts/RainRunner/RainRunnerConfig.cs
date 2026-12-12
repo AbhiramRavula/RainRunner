@@ -51,7 +51,7 @@ namespace RainRunner
         public float fullChannelMinWidth = 0.8f;
         public float fullChannelMaxWidth = 6.5f;
         public float leafCameraSize = 4.8f;
-        public float riverCameraSize = 7.5f;
+        public float riverCameraSize = 6.2f;
         public float cameraZoomSpeed = 4f;
         public float shakeDuration = 0.18f;
         public float shakeMagnitude = 0.22f;

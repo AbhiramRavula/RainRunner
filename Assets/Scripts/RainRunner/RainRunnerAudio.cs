@@ -42,8 +42,11 @@ namespace RainRunner
         private AudioClip _winClip;
         private AudioClip _dryUpClip;
 
+        private bool _isMusicPausedDuck;
+
         public bool IsMuted { get; private set; }
         public bool IsNarrationPlaying => _voiceSource != null && _voiceSource.isPlaying;
+        public float IntroNarrationDuration => introNarrationClip != null ? introNarrationClip.length : 0f;
 
         private void Awake()
         {
@@ -97,11 +100,28 @@ namespace RainRunner
 
         public void SetMusicPausedDuck(bool paused)
         {
-            if (_musicSource != null)
+            _isMusicPausedDuck = paused;
+        }
+
+        private void Update()
+        {
+            if (_musicSource == null || !_musicSource.isPlaying)
             {
-                float mult = paused ? pausedMusicMultiplier : 1f;
-                _musicSource.volume = musicVolume * masterVolume * mult;
+                return;
             }
+
+            float targetMult = 1f;
+            if (_isMusicPausedDuck)
+            {
+                targetMult = pausedMusicMultiplier;
+            }
+            else if (IsNarrationPlaying)
+            {
+                targetMult = 0.35f;
+            }
+
+            float targetVol = musicVolume * masterVolume * targetMult;
+            _musicSource.volume = Mathf.Lerp(_musicSource.volume, targetVol, 5f * Time.unscaledDeltaTime);
         }
 
         public void StartAmbience()
@@ -170,7 +190,8 @@ namespace RainRunner
         }
 
         /// <summary>
-        /// Calm, looping 8-second pentatonic river theme (soft drone + plucked water melody).
+        /// Calm, looping 8-second Indian-pentatonic river theme with soft drone,
+        /// shimmer pad, plucked water melody, and gentle tabla-like rhythmic pulse.
         /// </summary>
         private static AudioClip CreateBackgroundMusicClip()
         {
@@ -187,16 +208,18 @@ namespace RainRunner
                 329.63f, 392.00f, 523.25f, 440.00f,
                 392.00f, 329.63f, 293.66f, 261.63f
             };
-            float noteDur = duration / melody.Length; // 0.5s per note
+            float noteDur = duration / melody.Length; // 0.5s per beat
+            System.Random rng = new System.Random(108);
 
             for (int i = 0; i < samples; i++)
             {
                 float t = (float)i / sampleRate;
 
-                // Soft tanpura-like C2/G2 drone pad
-                float drone = (Mathf.Sin(2f * Mathf.PI * 130.81f * t) * 0.22f +
-                               Mathf.Sin(2f * Mathf.PI * 196.00f * t) * 0.14f) *
-                              (0.82f + 0.18f * Mathf.Sin(2f * Mathf.PI * 0.25f * t));
+                // Soft tanpura-like C3/G3 drone + airy octave shimmer
+                float drone = (Mathf.Sin(2f * Mathf.PI * 130.81f * t) * 0.20f +
+                               Mathf.Sin(2f * Mathf.PI * 196.00f * t) * 0.13f +
+                               Mathf.Sin(2f * Mathf.PI * 523.25f * t) * 0.03f * (0.5f + 0.5f * Mathf.Sin(2f * Mathf.PI * 0.5f * t))) *
+                              (0.84f + 0.16f * Mathf.Sin(2f * Mathf.PI * 0.25f * t));
 
                 // Plucked water-drop melody note
                 int noteIdx = Mathf.Min(melody.Length - 1, Mathf.FloorToInt(t / noteDur));
@@ -205,11 +228,26 @@ namespace RainRunner
                 float env = Mathf.Clamp01(localT * 28f) * Mathf.Pow(1f - normT, 1.8f);
                 float freq = melody[noteIdx];
                 float note = (Mathf.Sin(2f * Mathf.PI * freq * localT) * 0.72f +
-                              Mathf.Sin(2f * Mathf.PI * freq * 2f * localT) * 0.18f) * env * 0.42f;
+                              Mathf.Sin(2f * Mathf.PI * freq * 2f * localT) * 0.16f) * env * 0.40f;
+
+                // Soft tabla-like rhythmic pulse (warm low hit on beats 0,4,8,12; light tap on 2,6,10,14)
+                float perc = 0f;
+                if (noteIdx % 4 == 0 && localT < 0.22f)
+                {
+                    float pEnv = Mathf.Exp(-localT * 18f);
+                    float pFreq = Mathf.Lerp(135f, 72f, localT / 0.22f);
+                    perc = Mathf.Sin(2f * Mathf.PI * pFreq * localT) * pEnv * 0.22f;
+                }
+                else if (noteIdx % 2 == 1 && localT < 0.09f)
+                {
+                    float sEnv = Mathf.Exp(-localT * 42f);
+                    float noise = (float)(rng.NextDouble() * 2.0 - 1.0);
+                    perc = (Mathf.Sin(2f * Mathf.PI * 360f * localT) * 0.18f + noise * 0.08f) * sEnv * 0.16f;
+                }
 
                 // Gentle loop boundary fade to prevent clicks
                 float edgeFade = Mathf.Clamp01(t * 20f) * Mathf.Clamp01((duration - t) * 20f);
-                data[i] = (drone + note) * edgeFade * 0.55f;
+                data[i] = (drone + note + perc) * edgeFade * 0.56f;
             }
 
             AudioClip clip = AudioClip.Create("RainRunnerMusic", samples, 1, sampleRate, false);
