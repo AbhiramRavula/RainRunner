@@ -12,6 +12,11 @@ Guide a single raindrop from the Ananthagiri Hills into the Musi River, manage *
 
 ## Gameplay Showcase
 
+
+https://github.com/user-attachments/assets/09d8045a-58ae-44e6-b25d-25d2c346fe1a
+
+
+
 ### Gameplay Demo Video
 <video src="Assets/Documents/media_gamplay/demo_video.mp4" controls width="720"></video>
 
