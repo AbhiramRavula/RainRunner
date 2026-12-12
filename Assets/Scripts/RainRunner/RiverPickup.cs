@@ -60,6 +60,8 @@ namespace RainRunner
 
             _consumed = true;
 
+            string reactionKey = ResolveReactionKey();
+
             switch (kind)
             {
                 case PickupKind.LeafDroplet:
@@ -67,6 +69,7 @@ namespace RainRunner
                     player.FlashTint(new Color(0.35f, 1f, 1f, 1f), 0.18f);
                     FloatingFeedback.Spawn(transform.position, $"+{Mathf.RoundToInt(flowAmount)}", new Color(0.35f, 0.95f, 1f, 1f));
                     RainRunnerGameManager.Instance?.NotifyPickupCollected(transform.position, isBankInlet: false);
+                    RainRunnerGameManager.Instance?.NotifyReaction(reactionKey, isHazard: false, isBankInlet: false);
                     gameObject.SetActive(false);
                     break;
 
@@ -76,6 +79,7 @@ namespace RainRunner
                     player.FlashTint(new Color(0.35f, 1f, 1f, 1f), 0.2f);
                     FloatingFeedback.Spawn(transform.position, $"+{Mathf.RoundToInt(flowAmount)}", new Color(0.35f, 0.95f, 1f, 1f));
                     RainRunnerGameManager.Instance?.NotifyPickupCollected(transform.position, isBankInlet: false);
+                    RainRunnerGameManager.Instance?.NotifyReaction(reactionKey, isHazard: false, isBankInlet: false);
                     gameObject.SetActive(false);
                     break;
 
@@ -84,6 +88,7 @@ namespace RainRunner
                     player.FlashTint(new Color(0.45f, 1f, 0.55f, 1f), 0.24f);
                     FloatingFeedback.Spawn(transform.position, $"BANKED +{Mathf.RoundToInt(flowAmount)}", new Color(0.45f, 1f, 0.55f, 1f));
                     RainRunnerGameManager.Instance?.NotifyPickupCollected(transform.position, isBankInlet: true);
+                    RainRunnerGameManager.Instance?.NotifyReaction(reactionKey, isHazard: false, isBankInlet: true);
                     gameObject.SetActive(false);
                     break;
 
@@ -91,6 +96,7 @@ namespace RainRunner
                     player.DrainFlow(flowAmount, isHazardHit: true);
                     player.FlashTint(new Color(1f, 0.35f, 0.3f, 1f), 0.26f);
                     FloatingFeedback.Spawn(transform.position, $"-{Mathf.RoundToInt(flowAmount)}", new Color(1f, 0.38f, 0.3f, 1f));
+                    RainRunnerGameManager.Instance?.NotifyReaction(reactionKey, isHazard: true, isBankInlet: false);
                     SpriteRenderer sr = GetComponent<SpriteRenderer>();
                     if (sr != null)
                     {
@@ -100,6 +106,28 @@ namespace RainRunner
                     }
                     break;
             }
+        }
+
+        private string ResolveReactionKey()
+        {
+            if (kind == PickupKind.BankInlet) return "bank_inlet";
+            if (kind == PickupKind.TrickleDroplet || kind == PickupKind.LeafDroplet) return "trickle_drop";
+
+            SpriteRenderer sr = GetComponent<SpriteRenderer>();
+            string n = (sr != null && sr.sprite != null ? sr.sprite.name : gameObject.name).ToLowerInvariant();
+
+            if (n.Contains("trickle")) return "trickle_drop";
+            if (n.Contains("water")) return "water_cluster";
+            if (n.Contains("toxic")) return "industrial_toxic";
+            if (n.Contains("encroach")) return "land_encroachment";
+            if (n.Contains("sewage")) return "sewage_drain";
+            if (n.Contains("waste")) return "municipal_waste";
+            if (n.Contains("runoff") || n.Contains("farm")) return "farm_runoff";
+            if (n.Contains("eroded")) return "eroded_bank";
+            if (n.Contains("silt")) return "silt_bar";
+            if (n.Contains("boulder")) return "boulder";
+            if (n.Contains("log") || n.Contains("debris")) return "log_debris";
+            return kind == PickupKind.DebrisHazard ? "log_debris" : "water_cluster";
         }
     }
 }

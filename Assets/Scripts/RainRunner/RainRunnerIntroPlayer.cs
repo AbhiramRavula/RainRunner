@@ -67,7 +67,7 @@ namespace RainRunner
             }
 
             videoPlayer.enabled = true;
-            videoPlayer.isLooping = true;
+            videoPlayer.isLooping = false;
             videoPlayer.loopPointReached -= OnVideoEnded;
             videoPlayer.loopPointReached += OnVideoEnded;
             videoPlayer.prepareCompleted -= OnVideoPrepared;
@@ -102,21 +102,10 @@ namespace RainRunner
                     videoAspectFitter.aspectRatio = (float)w / h;
                 }
 
-                // Match video playback speed smoothly to narration length so it never freezes
-                float narrationLen = (_audioManager != null && !_audioManager.IsMuted)
-                    ? _audioManager.IntroNarrationDuration
-                    : 0f;
-                if (narrationLen > 0.1f && vp.length > 0.1)
-                {
-                    vp.playbackSpeed = Mathf.Clamp((float)(vp.length / narrationLen), 0.45f, 1.0f);
-                    vp.isLooping = true;
-                    _waitingForNarration = true;
-                }
-                else
-                {
-                    vp.playbackSpeed = 1f;
-                    vp.isLooping = false;
-                }
+                // Play video at natural 1.0x speed (narration is sized to match clip length)
+                vp.playbackSpeed = 1f;
+                vp.isLooping = false;
+                _waitingForNarration = false;
             }
 
             if (_playing && vp != null)

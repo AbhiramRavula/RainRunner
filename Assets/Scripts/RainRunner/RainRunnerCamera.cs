@@ -63,7 +63,8 @@ namespace RainRunner
             float targetOffset = _riverMode ? riverOffset : leafOffset;
             Vector3 pos = transform.position;
             float desiredY = target.position.y + targetOffset;
-            pos.y = Mathf.Lerp(pos.y, desiredY, smoothSpeed * Time.deltaTime);
+            // Lock tightly to player Y in river mode to prevent micro-stutter on mobile
+            pos.y = _riverMode ? desiredY : Mathf.Lerp(pos.y, desiredY, smoothSpeed * Time.deltaTime);
 
             if (_shakeTimer > 0f)
             {

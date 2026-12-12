@@ -23,6 +23,13 @@ namespace RainRunner
         [SerializeField] private AudioClip customWinClip;
         [SerializeField] private AudioClip customDryUpClip;
 
+        [System.Serializable]
+        public struct ReactionEntry
+        {
+            public string key;
+            public AudioClip clip;
+        }
+
         [Header("Narration Clips (Optional TTS)")]
         [SerializeField] private AudioClip introNarrationClip;
         [SerializeField] private AudioClip dryStretchTipClip;
@@ -31,10 +38,16 @@ namespace RainRunner
         [SerializeField] private AudioClip retryEncouragementClip;
         [SerializeField] private float narrationVolume = 0.95f;
 
+        [Header("Reaction Clips (First Encounter + 4s Cooldown)")]
+        [SerializeField] private ReactionEntry[] reactionClips;
+        [SerializeField] private float reactionCooldown = 4.0f;
+
         private AudioSource _musicSource;
         private AudioSource _ambienceSource;
         private AudioSource _sfxSource;
         private AudioSource _voiceSource;
+        private readonly System.Collections.Generic.HashSet<string> _playedReactionKeys = new System.Collections.Generic.HashSet<string>();
+        private float _lastReactionTime = -99f;
 
         private AudioClip _pickupClip;
         private AudioClip _inletClip;
@@ -169,6 +182,27 @@ namespace RainRunner
             if (_voiceSource != null && _voiceSource.isPlaying)
             {
                 _voiceSource.Stop();
+            }
+        }
+
+        public void PlayReaction(string key)
+        {
+            if (IsMuted || string.IsNullOrEmpty(key) || _voiceSource == null || reactionClips == null) return;
+            if (IsNarrationPlaying) return;
+            if (_playedReactionKeys.Contains(key)) return;
+            if (Time.unscaledTime - _lastReactionTime < reactionCooldown) return;
+
+            for (int i = 0; i < reactionClips.Length; i++)
+            {
+                if (reactionClips[i].key == key && reactionClips[i].clip != null)
+                {
+                    _playedReactionKeys.Add(key);
+                    _lastReactionTime = Time.unscaledTime;
+                    _voiceSource.clip = reactionClips[i].clip;
+                    _voiceSource.volume = narrationVolume * 0.9f;
+                    _voiceSource.Play();
+                    return;
+                }
             }
         }
 

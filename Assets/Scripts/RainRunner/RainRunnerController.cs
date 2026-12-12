@@ -77,6 +77,10 @@ namespace RainRunner
 
         private void Awake()
         {
+            // Unlock smooth 60 FPS on Android (defaults to 30 FPS otherwise)
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = 60;
+
             _baseScale = transform.localScale;
             _spriteRenderer = GetComponent<SpriteRenderer>();
             if (_spriteRenderer != null)
@@ -86,6 +90,14 @@ namespace RainRunner
             if (riverTrail == null)
             {
                 riverTrail = GetComponent<TrailRenderer>();
+            }
+            if (riverTrail != null)
+            {
+                riverTrail.minVertexDistance = 0.28f;
+            }
+            if (fullChannelTrail != null)
+            {
+                fullChannelTrail.minVertexDistance = 0.35f;
             }
 
             float initFlow = config != null ? config.startingFlow : startingFlow;
@@ -406,13 +418,19 @@ namespace RainRunner
         private void MovePlayerInRiver()
         {
             float switchSpeed = config != null ? config.laneSwitchSpeed : laneSwitchSpeed;
-            float fwdSpeed = config != null ? config.forwardSpeed : forwardSpeed;
+            float maxSpeed = config != null ? config.forwardSpeed : forwardSpeed;
+            float startSpeed = config != null ? config.startForwardSpeed : 4.0f;
+            float oceanY = config != null ? config.oceanY : -320f;
             float sign = config != null ? config.downhillSign : downhillSign;
+
+            // Gradually accelerate from a calm start in the forest to full speed downstream
+            float progress = Mathf.Abs(oceanY) > 1f ? Mathf.Clamp01(transform.position.y / oceanY) : 0f;
+            float currentSpeed = Mathf.Lerp(startSpeed, maxSpeed, Mathf.SmoothStep(0f, 1f, progress));
 
             Vector3 pos = transform.position;
             float dx = _targetX - pos.x;
             pos.x = Mathf.MoveTowards(pos.x, _targetX, switchSpeed * Time.deltaTime);
-            pos.y += sign * fwdSpeed * Time.deltaTime;
+            pos.y += sign * currentSpeed * Time.deltaTime;
             transform.position = pos;
 
             // Gentle banking tilt while switching lanes (stream head points downhill at 180 deg)

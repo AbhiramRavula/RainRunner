@@ -26,8 +26,9 @@ namespace RainRunner
         [Header("River Movement & Lanes")]
         public float laneWidth = 2.2f;
         public float laneSwitchSpeed = 14f;
-        public float forwardSpeed = 7.0f;
-        public float touchSwipeThresholdPx = 50f;
+        public float startForwardSpeed = 4.0f;
+        public float forwardSpeed = 7.2f;
+        public float touchSwipeThresholdPx = 45f;
 
         [Header("Flow & Choices")]
         public float maxFlow = 100f;

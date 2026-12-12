@@ -60,6 +60,8 @@ namespace RainRunner
         [SerializeField] private Text flowValueText;
         [SerializeField] private Text storedFlowText;
         [SerializeField] private Text statusBannerText;
+        [SerializeField] private GameObject reactionToastPanel;
+        [SerializeField] private Text reactionToastText;
         [SerializeField] private RectTransform journeyMarker;
         [SerializeField] private float journeyTrackHeight = 200f;
         [SerializeField] private Button pauseButton;
@@ -91,8 +93,26 @@ namespace RainRunner
         private int _waterPickupsCollected;
         private int _hazardsHit;
         private int _totalHazardsInScene;
+        private float _reactionToastTimer;
         private Sprite _dropletSprite;
         private const string BestFlowPrefKey = "RainRunner_BestFlow";
+
+        private static readonly System.Collections.Generic.Dictionary<string, string> ReactionTexts =
+            new System.Collections.Generic.Dictionary<string, string>
+            {
+                { "water_cluster", "Small streams build a river!" },
+                { "trickle_drop", "Every single drop counts!" },
+                { "bank_inlet", "Trees hold the banks steady!" },
+                { "log_debris", "Debris chokes the current." },
+                { "boulder", "Steer around river rocks." },
+                { "silt_bar", "Silt makes rivers shallow." },
+                { "eroded_bank", "Trees hold banks together!" },
+                { "farm_runoff", "Too much fertilizer harms water." },
+                { "sewage_drain", "Stop untreated sewage!" },
+                { "municipal_waste", "Keep trash out of rivers!" },
+                { "industrial_toxic", "No toxic waste in rivers!" },
+                { "land_encroachment", "Rivers need room to flow!" },
+            };
 
         public bool HasSoilCutaway => soilCutaway != null;
         public bool BridgeCrossed => _bridgeCrossed;
@@ -137,6 +157,7 @@ namespace RainRunner
             if (winPanel != null) winPanel.SetActive(false);
             if (pausePanel != null) pausePanel.SetActive(false);
             if (driedUpMarker != null) driedUpMarker.SetActive(false);
+            if (reactionToastPanel != null) reactionToastPanel.SetActive(false);
 
             // Count hazards placed in the scene for end-of-run "Hazards Dodged" stat
             foreach (RiverPickup rp in FindObjectsByType<RiverPickup>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
@@ -227,6 +248,21 @@ namespace RainRunner
             SpawnSplash(position);
         }
 
+        public void NotifyReaction(string key, bool isHazard, bool isBankInlet)
+        {
+            if (reactionToastPanel != null && reactionToastText != null && ReactionTexts.TryGetValue(key, out string msg))
+            {
+                reactionToastText.text = msg;
+                reactionToastText.color = isHazard
+                    ? new Color(1f, 0.55f, 0.48f, 1f)
+                    : (isBankInlet ? new Color(0.55f, 1f, 0.65f, 1f) : new Color(0.55f, 0.94f, 1f, 1f));
+                reactionToastPanel.SetActive(true);
+                _reactionToastTimer = 2.4f;
+            }
+
+            audioManager?.PlayReaction(key);
+        }
+
         public void NotifyHazardHit(Vector3 position)
         {
             _hazardsHit++;
@@ -264,6 +300,15 @@ namespace RainRunner
             {
                 UpdatePhaseBanner();
                 return;
+            }
+
+            if (_reactionToastTimer > 0f)
+            {
+                _reactionToastTimer -= Time.unscaledDeltaTime;
+                if (_reactionToastTimer <= 0f && reactionToastPanel != null)
+                {
+                    reactionToastPanel.SetActive(false);
+                }
             }
 
             float playerY = player.transform.position.y;

@@ -21,7 +21,7 @@ import edge_tts
 
 # Change voice here if you want to compare alternatives
 VOICE = "en-IN-NeerjaExpressiveNeural"
-RATE = "-6%"   # slightly slower for clear, warm storytelling
+RATE = "+10%"   # crisp natural pace so intro finishes cleanly inside the 10s video
 PITCH = "+2Hz" # slightly softer, brighter tone
 
 # Output folder inside Unity Assets
@@ -31,10 +31,8 @@ OUTPUT_DIR = REPO_ROOT / "Assets" / "Audio"
 # Narration clips to generate
 CLIPS = {
     "intro_narration.mp3": (
-        "Every mighty river starts with something small. One raindrop falls onto healthy soil, "
-        "slips down into hidden aquifers, and gathers into little streams that grow into the Musi. "
-        "And when the rains stop, the river doesn't—because living soil holds that rain, "
-        "slowly releasing it all through the year."
+        "One small raindrop falls into living soil, recharging groundwater below. "
+        "Even when the rains stop, that stored rain keeps the river flowing."
     ),
     "dry_stretch_tip.mp3": (
         "Summer has arrived and the river is thinning. "
