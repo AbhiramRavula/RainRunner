@@ -3,15 +3,31 @@
 **Event:** Game Jam Hyderabad 2026 (11–13 December 2026 · Bharat Future City, Hyderabad)  
 **Organised by:** Outlook Respawn  
 **Theme:** SMALL BEGINNINGS  
-**Document Version:** Full 6-Zone Seasonal Build + Narration (`RainRunnerMain.unity`, Last updated: 2026-12-12)
+**Document Version:** Final 6-Zone Seasonal Build + Narration (`RainRunnerMain.unity`, Last updated: 2026-12-12)
+
+---
+
+## Submission Checklist Table (Section 7 Compliance)
+
+| Item | What to provide | Rain Runner Summary |
+| :--- | :--- | :--- |
+| **Team details** | Team name, participating members and their roles | **Team YALP** — **Abhiram Ravula** (Game Design, Unity 2D Programming, Asset Slicing, Audio/Video Integration) |
+| **Game overview** | Game title, genre and a short description | **Rain Runner** · Top-Down 2D River-Conservation Runner · Guide a small rain-fed stream down a 3-lane river from Ananthagiri Forest through Hyderabad to the Bay of Bengal while keeping `RIVER WATER > 0%`. |
+| **Theme interpretation** | How the announced theme shapes the game | **SMALL BEGINNINGS:** One raindrop soaking into living soil sets the Musi River in motion; small early choices (saving water in a restored riverbank at `y = -80`) return downstream as a life-saving trickle during Hyderabad's parched Summer Dry Stretch. |
+| **Gameplay** | Core mechanics, player objective and controls | **Objective:** Reach the Bay of Bengal (`y = -320`) with `RIVER WATER > 0%`. **Mechanics:** 3-lane switching, Choice Row (`+FLOW` now vs. `SAVE` in bank), 9 pollution/debris hazards, receding riverbed visual as Flow drops, looping Evaporation Epilogue. **Controls:** `A`/`D`, Arrow keys, or Touch Swipe; `Esc`/button Pause; Mute toggle; `Space`/`Enter`/Skip on intro. |
+| **Development** | Engine used and what was built during the jam | **Unity `6000.0.85f2` (2D URP)** · Built `RainRunnerMain.unity` (6 seasonal zones, `320` units), `17` C# runtime scripts (`Assets/Scripts/RainRunner/`), `3` Editor builder scripts, procedural `136 BPM` BGM & SFX, `RainRunnerAtlas.spriteatlas`, and `edge-tts` Python voice tools. |
+| **External resources** | Reused code, assets and their sources | Unity URP 2D (`17.0.4`), Unity Input System (`1.20.0`), uGUI (`2.0.0`), `LegacyRuntime.ttf`, `edge-tts` (`en-IN-NeerjaExpressiveNeural`), and `Assets/Documents/MastercalsssGameJamSKILL_V2.md`. |
+| **AI disclosure** | Tools used and the assistance or content generated | **Antigravity** (C# scripts, scene-builder tooling, docs), **ChatGPT** (transparent-BG 2D sprite sheets & backdrops in `Assets/Sprites/`), **Gemini AI Video Generator** (`Assets/Videos/combined_video.mp4`), **`edge-tts`** (`5` narration + `12` reaction `.mp3` clips). |
+| **Build status** | Known issues and any setup requirements | Verified in Unity Play Mode (`0` compile/console errors) and tested on Android APK + Windows/Web. Runs 100% offline; no accounts, internet, or special hardware required. |
+| **Screenshots** | One or two images showing the playable game | Included below from `Assets/Documents/media_gamplay/` (`menu_screeen.png`, `phone_gameplay.png`, `webwindowsGameplay.png`) + `demo_video.mp4`. |
 
 ---
 
 ## 1. Team Details
 
-- **Team Name:** `: YALP `
+- **Team Name:** `YALP`
 - **Participating Members & Roles:**
-  - `Abhiram ravula`
+  - `Abhiram Ravula` — Solo Developer (Game Design, Unity 2D Implementation, Asset Slicing, Audio/Video Integration, Playtesting)
 
 ---
 
@@ -124,8 +140,14 @@ Per Section 6 of the Game Jam Hyderabad 2026 Rules & Conditions:
 
 ---
 
-## 9. Screenshots
+## 9. Screenshots & Gameplay Media
 
-- **Title Screen:** `Assets/Documents/Screenshots/TitleScreen.png`
-- **Active River Gameplay:** `Assets/Documents/Screenshots/RiverGameplay.png`
-- _(Concept visual reference: `Assets/Documents/gameplay_Demo_image.png`)_
+| Title Screen (Mobile) | Phone Gameplay (Forest · Monsoon) | Desktop / Landscape Gameplay |
+| :---: | :---: | :---: |
+| ![Title Screen](media_gamplay/menu_screeen.png) | ![Phone Gameplay](media_gamplay/phone_gameplay.png) | ![Desktop Gameplay](media_gamplay/webwindowsGameplay.png) |
+
+- **Title Screen:** [menu_screeen.png](media_gamplay/menu_screeen.png)
+- **Mobile Portrait Gameplay:** [phone_gameplay.png](media_gamplay/phone_gameplay.png)
+- **Desktop / Landscape Gameplay:** [webwindowsGameplay.png](media_gamplay/webwindowsGameplay.png)
+- **Gameplay Demo Video:** [demo_video.mp4](media_gamplay/demo_video.mp4)
+- *(Concept visual reference: [gameplay_Demo_image.png](gameplay_Demo_image.png))*

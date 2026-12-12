@@ -10,6 +10,33 @@ Guide a single raindrop from the Ananthagiri Hills into the Musi River, manage *
 
 ---
 
+## Gameplay Showcase
+
+### Gameplay Demo Video
+<video src="Assets/Documents/media_gamplay/demo_video.mp4" controls width="720"></video>
+
+- Direct link: [Watch Gameplay Demo Video (demo_video.mp4)](Assets/Documents/media_gamplay/demo_video.mp4)
+
+### Screenshots
+
+| Title Screen (Mobile Portrait) | Phone Gameplay (Forest · Monsoon) | Desktop / Landscape Gameplay |
+| :---: | :---: | :---: |
+| <img src="Assets/Documents/media_gamplay/menu_screeen.png" alt="Rain Runner Title Screen" width="220" /> | <img src="Assets/Documents/media_gamplay/phone_gameplay.png" alt="Rain Runner Mobile Portrait Gameplay" width="220" /> | <img src="Assets/Documents/media_gamplay/webwindowsGameplay.png" alt="Rain Runner Villages Autumn Gameplay" width="440" /> |
+| *Title screen with tagline, animated logo, and Play button.* | *Zoomed 3-lane mobile view with wave crest, safe-area HUD, and milestone pills.* | *Landscape view showing `+FLOW` pickup, farm runoff hazard, and milestone bar.* |
+
+---
+
+## About the Game & How It Plays
+
+**Rain Runner** is a top-down 2D river-conservation runner inspired by Hyderabad's **Musi River** and the Game Jam theme **SMALL BEGINNINGS** (*"Something small sets something bigger in motion"*).
+
+1. **Start With One Drop:** After a short opening cutscene (`combined_video.mp4`) showing rain soaking into healthy living soil, you guide the emerging current downhill across a continuous **3-lane river**.
+2. **Keep the River Alive (`RIVER WATER > 0%`):** Collect water clusters (`+FLOW`) to swell the river across all three lanes, and dodge debris, eroded banks, farm runoff, sewage, municipal waste, industrial toxins, and land encroachment (`!`). If `RIVER WATER` drops low, the river visibly dries out to cracked earth underneath you.
+3. **Save Water for the Dry Season:** At the **Villages Choice Row**, choose between taking **immediate water** on the left or diverting rain into a **restored vegetated riverbank (`SAVE`)** on the right. Whatever you bank returns as a life-saving **collectible trickle** during Hyderabad's parched **Summer Dry Stretch**.
+4. **Forest to Sea:** Survive through **6 seasonal zones** (*Forest · Monsoon → Villages · Autumn → Towns · Winter → Hyderabad City · Summer Dry Stretch & Bridge → Eastern Ghats · Spring → Bay of Bengal Coast*) and reach the **Bay of Bengal** with Flow remaining to complete the water cycle.
+
+---
+
 ## Current Build (What's Playable Today)
 
 - **Primary Scene (`Build Index 0`):** `Assets/Scenes/RainRunnerMain.unity`
