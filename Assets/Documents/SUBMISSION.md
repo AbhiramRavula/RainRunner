@@ -3,7 +3,9 @@
 **Event:** Game Jam Hyderabad 2026 (11–13 December 2026 · Bharat Future City, Hyderabad)  
 **Organised by:** Outlook Respawn  
 **Theme:** SMALL BEGINNINGS  
-**Document Version:** Final 6-Zone Seasonal Build + Narration (`RainRunnerMain.unity`, Last updated: 2026-12-12)
+**Document Version:** Final 6-Zone Seasonal Build + Narration (`RainRunnerMain.unity`, Last updated: 2026-12-12)  
+**Playable Web Build (Unity Play):** https://play.unity.com/en/games/2433979a-7edf-4a8c-b203-c9a3d60533c5/rainrunner  
+**Source Repository (GitHub):** https://github.com/AbhiramRavula/RainRunner
 
 ---
 
@@ -35,6 +37,8 @@
 
 - **Title:** Rain Runner
 - **Genre:** Top-Down 2D Endless/Course Runner
+- **Playable Web Link:** https://play.unity.com/en/games/2433979a-7edf-4a8c-b203-c9a3d60533c5/rainrunner
+- **GitHub Repository:** https://github.com/AbhiramRavula/RainRunner
 - **Short Description:**  
   _Rain Runner_ is a top-down 2D runner inspired by the Musi River. You guide a small rain-fed current down a continuous three-lane river channel, making tactical water-management choices—taking immediate water or diverting rain into a restored riverbank inlet—so the river survives a dry stretch and reaches the Hyderabad bridge with **Flow** above zero.
 

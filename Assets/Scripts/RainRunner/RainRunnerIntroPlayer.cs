@@ -17,6 +17,7 @@ namespace RainRunner
         [SerializeField] private AspectRatioFitter videoAspectFitter;
         [SerializeField] private VideoPlayer videoPlayer;
         [SerializeField] private Button skipButton;
+        [SerializeField] private string webGlVideoFileName = "combined_video.mp4";
 
         private Action _onFinished;
         private RainRunnerAudio _audioManager;
@@ -38,11 +39,18 @@ namespace RainRunner
             _audioManager = audioManager;
             _waitingForNarration = false;
 
-            if (videoPlayer == null || videoPlayer.clip == null)
+            if (videoPlayer == null)
             {
                 FinishIntro();
                 return;
             }
+#if !(UNITY_WEBGL && !UNITY_EDITOR)
+            if (videoPlayer.clip == null)
+            {
+                FinishIntro();
+                return;
+            }
+#endif
 
             if (introPanel != null)
             {
@@ -50,12 +58,19 @@ namespace RainRunner
             }
             if (videoSurface != null)
             {
-                // Keep RawImage hidden until the first video frame is decoded (prevents white box flash)
+                // Keep RawImage hidden until video is ready (prevents white box flash)
                 videoSurface.enabled = false;
             }
 
             videoPlayer.enabled = true;
             videoPlayer.renderMode = VideoRenderMode.RenderTexture;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            videoPlayer.source = VideoSource.Url;
+            string basePath = Application.streamingAssetsPath.TrimEnd('/');
+            videoPlayer.url = $"{basePath}/{webGlVideoFileName}";
+            // Mute video track on WebGL so browser autoplay never blocks playback (narration plays via AudioManager)
+            videoPlayer.audioOutputMode = VideoAudioOutputMode.None;
+#endif
 
             _playing = true;
             StopAllCoroutines();
@@ -77,6 +92,8 @@ namespace RainRunner
             videoPlayer.loopPointReached += OnVideoEnded;
             videoPlayer.prepareCompleted -= OnVideoPrepared;
             videoPlayer.prepareCompleted += OnVideoPrepared;
+            videoPlayer.errorReceived -= OnVideoError;
+            videoPlayer.errorReceived += OnVideoError;
             videoPlayer.Prepare();
         }
 
@@ -119,10 +136,27 @@ namespace RainRunner
 
             if (_playing && vp != null)
             {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                // WebGL HTML5 <video> does not emit frameReady; reveal RawImage once prepared
+                if (videoSurface != null)
+                {
+                    videoSurface.enabled = true;
+                }
+#else
                 vp.sendFrameReadyEvents = true;
                 vp.frameReady -= OnFirstFrameReady;
                 vp.frameReady += OnFirstFrameReady;
+#endif
                 vp.Play();
+            }
+        }
+
+        private void OnVideoError(VideoPlayer vp, string message)
+        {
+            Debug.LogWarning($"[RainRunnerIntroPlayer] Video error: {message}");
+            if (_playing && (_audioManager == null || !_audioManager.IsNarrationPlaying))
+            {
+                CompleteIntro();
             }
         }
 

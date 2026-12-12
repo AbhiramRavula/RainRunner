@@ -1,5 +1,7 @@
 # Rain Runner: Keep the Musi Flowing
 
+**Play Now (Web):** https://play.unity.com/en/games/2433979a-7edf-4a8c-b203-c9a3d60533c5/rainrunner
+
 A top-down 2D runner built in **Unity `6000.0.85f2` (2D URP)** for **Game Jam Hyderabad 2026** (*Theme: SMALL BEGINNINGS*).
 
 Guide a single raindrop from the Ananthagiri Hills into the Musi River, manage **Flow** across a continuous three-lane channel, and pass under the Hyderabad bridge before the river runs dry.

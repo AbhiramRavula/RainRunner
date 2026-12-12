@@ -78,6 +78,7 @@ SpriteAtlas:
     - bf7baef45e8d4734a8003589971498cc: -8800143151475838404
     - bf7baef45e8d4734a8003589971498cc: 1882740312040128101
     - 1b2a7f054b73fc84ab6c0ecaf5e863dc: -4382773894667090939
+    - 1f3dac75ddb228c4fa6618791f40a9c7: -618612018064168953
     - e1f0cc952c5d2a14a8fee23c61b5726c: 657119284260245639
     - 42d14f26b9432a34ab8da311de2e5720: 516547834530550862
     - 42d14f26b9432a34ab8da311de2e5720: 5056565604422810681
@@ -187,6 +188,7 @@ SpriteAtlas:
   - {fileID: -8800143151475838404, guid: bf7baef45e8d4734a8003589971498cc, type: 3}
   - {fileID: 1882740312040128101, guid: bf7baef45e8d4734a8003589971498cc, type: 3}
   - {fileID: -4382773894667090939, guid: 1b2a7f054b73fc84ab6c0ecaf5e863dc, type: 3}
+  - {fileID: -618612018064168953, guid: 1f3dac75ddb228c4fa6618791f40a9c7, type: 3}
   - {fileID: 657119284260245639, guid: e1f0cc952c5d2a14a8fee23c61b5726c, type: 3}
   - {fileID: 516547834530550862, guid: 42d14f26b9432a34ab8da311de2e5720, type: 3}
   - {fileID: 5056565604422810681, guid: 42d14f26b9432a34ab8da311de2e5720, type: 3}
@@ -295,6 +297,7 @@ SpriteAtlas:
   - water_gushing_4_0
   - water_gushing_4_1
   - Epilogue_Sea_Backdrop_0
+  - AppIcon_RainRunner (Small)_0
   - UI_Menu_Backdrop_portrait_0
   - BankEdge_Coast
   - BankEdge_Hills
